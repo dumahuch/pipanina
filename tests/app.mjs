@@ -58,20 +58,11 @@ async function open(size, opts = {}, clock = false) {
   return page;
 }
 const DESK = { width: 1366, height: 768 };
+/** ноутбук 1366×768 с масштабом 125 %, за вычетом рамки окна и панели задач */
+const LOW = { width: 1093, height: 534 };
 const PHONE = { width: 390, height: 844 };
 const NOTE = { до: 0, ре: 2, ми: 4, фа: 5, соль: 7, ля: 9, си: 11 };
 const FROM = { малая: 48, малой: 48, первая: 60, первой: 60, вторая: 72 };
-
-async function connect(p) {
-  await p.tap('Подключить пианино');
-  await p.tap('Подключить');
-  await p.play(28);
-  await p.play(103);
-  await p.evaluate(() => window.piano.pedal(127));
-  await p.tap('Да, из пианино');
-  await p.tap('Сыграть');
-  p.clock && (await p.waitForTimeout(1500));
-}
 
 async function testCheck() {
   const p = await open(DESK);
@@ -298,9 +289,15 @@ async function testSteps() {
         for (let i = 0; i < 40; i++) {
           const n = await p.evaluate(() => Number(document.querySelector('.keys .hint, .keys .hint-l')?.dataset.n ?? 0));
           if (!n) break;
-          if (!legato && held) await p.evaluate((n) => window.piano.off(n), held), await p.clock.runFor(100);
+          if (!legato && held) {
+            await p.evaluate((n) => window.piano.off(n), held);
+            await p.clock.runFor(100);
+          }
           await p.evaluate((n) => window.piano.on(n), n);
-          if (legato && held) await p.clock.runFor(15), await p.evaluate((n) => window.piano.off(n), held);
+          if (legato && held) {
+            await p.clock.runFor(15);
+            await p.evaluate((n) => window.piano.off(n), held);
+          }
           await p.clock.runFor(600);
           held = n;
         }
@@ -318,6 +315,99 @@ async function testSteps() {
     await p.waitForSelector('.today');
   }
   ok('шаги без ошибок в консоли', !p.errors.length, p.errors.join('; '));
+}
+
+async function testSturdy() {
+  // адреса, «назад», перезагрузка посреди занятия, отказ хранилища
+  const p = await open(DESK, {}, true);
+  const h1 = () => p.locator('h1').first().innerText();
+  await p.goto(`${url}#istoriya`);
+  await p.getByText('Здесь появится первое занятие').waitFor();
+  ok('история открывается по адресу', true);
+  await p.goto(`${url}#net-takogo`);
+  ok('незнакомый адрес ведёт на главную', await p.locator('.today').isVisible());
+  await p.goto(`${url}#zanyatie`);
+  await p.waitForSelector('.today');
+  ok('адрес занятия сам занятие не начинает', !p.url().includes('zanyatie'));
+  await p.tap('Начать занятие');
+  await p.waitForSelector('.roll');
+  const first = await h1();
+  const second = await (async () => {
+    await p.getByRole('button', { name: 'Следующая часть ›' }).dblclick();
+    return h1();
+  })();
+  await p.clock.runFor(70_000);
+  await p.reload();
+  await p.waitForSelector('.work');
+  ok('двойное нажатие переключает одну часть, перезагрузка её не теряет', second !== first && (await h1()) === second, `${first} / ${second} / ${await h1()}`);
+  await p.goBack();
+  await p.waitForSelector('.today');
+  ok('«назад» ведёт на главную, там «Продолжить занятие»', await p.getByRole('button', { name: 'Продолжить занятие' }).isVisible());
+  await p.screenshot({ path: `${shots}/prodolzhit.png` });
+  await p.tap('Продолжить занятие');
+  await p.waitForSelector('.work');
+  ok('продолжает с той же части', (await h1()) === second, await h1());
+  for (let i = 0; i < 20 && !(await p.locator('.summary').count()); i++) await p.tap('Следующая часть ›');
+  await p.reload();
+  await p.waitForSelector('.today');
+  ok('после итога новое занятие само не начинается', await p.getByRole('button', { name: 'Начать занятие' }).isVisible());
+  await p.getByRole('button', { name: /История/ }).click();
+  await p.waitForSelector('.history li');
+  ok('прерванное занятие в истории одно', (await p.locator('.history li').count()) === 1);
+
+  // чужая копия: мусор в настройках не должен ничего сломать
+  const bad = (body) => ({ name: 'k.json', mimeType: 'application/json', buffer: Buffer.from(body) });
+  await p.locator('input[type=file]').setInputFiles(bad('не json'));
+  await p.waitForFunction(() => document.querySelector('[role=status]').textContent.length > 5);
+  ok('испорченная копия объяснена', !/SyntaxError|JSON/.test(await p.locator('[role=status]').innerText()), await p.locator('[role=status]').innerText());
+  ok('без ошибок в консоли (устойчивость)', !p.errors.length, p.errors.join('; '));
+
+  const q = await open(DESK, {}, false);
+  await q.addInitScript(() => {
+    IDBFactory.prototype.open = () => {
+      throw new DOMException('нет', 'SecurityError');
+    };
+  });
+  await q.reload();
+  await q.waitForSelector('.today');
+  await q.tap('Начать занятие');
+  await q.waitForSelector('.roll');
+  ok('без хранилища занятие всё равно идёт', true);
+
+  // «Остановить», пока звук ещё загружается
+  await q.goto(`${url}#urok-puls`);
+  await q.waitForSelector('.lane');
+  await q.tap('Послушать');
+  await q.tap('Остановить');
+  await q.waitForTimeout(1200);
+  ok('«Остановить» действует и до начала звука', await q.getByRole('button', { name: 'Послушать' }).isVisible() && !(await q.locator('.lane i').count()));
+
+  // кнопки урока не должны уходить под клавиатуру ни при какой обычной высоте окна
+  for (const height of [534, 600, 659, 661, 700, 768, 860]) {
+    await q.setViewportSize({ width: 1366, height });
+    for (const id of ['puls', 'skripichny', 'melodiya', 'klaviatura', 'bukvy']) {
+      await q.goto(`${url}#urok-${id}`);
+      await q.waitForTimeout(60);
+      const hidden = await q.evaluate(() =>
+        [...document.querySelectorAll('.work .actions button')].filter((b) => {
+          const r = b.getBoundingClientRect();
+          return !b.contains(document.elementFromPoint(r.x + r.width / 2, r.bottom - 3));
+        }).length,
+      );
+      if (hidden) ok(`урок ${id}, высота ${height}: кнопки видны`, false, `закрыто ${hidden}`);
+    }
+  }
+
+  const s = await open(LOW, {}, true);
+  await s.screenshot({ path: `${shots}/w-glavnaya.png` });
+  await s.tap('Начать занятие');
+  await s.waitForSelector('.roll');
+  for (let i = 0; i < 20 && !(await s.locator('.summary').count()); i++) {
+    const over = await s.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+    ok(`невысокое окно: «${await s.locator('h1').first().innerText()}» без прокрутки`, over <= 0, `лишних ${over}`);
+    await s.screenshot({ path: `${shots}/w-${i}.png` });
+    await s.tap('Следующая часть ›');
+  }
 }
 
 async function testPhone() {
@@ -343,7 +433,7 @@ async function testPhone() {
 }
 
 const only = process.argv[2];
-const all = { check: testCheck, lessons: testLessons, session: testSession, steps: testSteps, phone: testPhone };
+const all = { check: testCheck, lessons: testLessons, session: testSession, steps: testSteps, sturdy: testSturdy, phone: testPhone };
 await Promise.all(Object.entries(all).filter(([k]) => !only || only.split(',').includes(k)).map(([k, f]) => f().catch((e) => ok(`${k}: прогон дошёл до конца`, false, e.message.slice(0, 600)))));
 await browser.close();
 console.log(failed ? `Не прошло: ${failed}` : 'Всё прошло');

@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { DrillRun, type KeyIn } from '../src/core/drill';
-import { makeTune } from '../src/core/melody';
-import { degree, explainWrong, letter, natural, noteName, plural } from '../src/core/notes';
-import { advance, buildSession, playingSeconds } from '../src/core/plan';
-import { judgeRhythm, parsePattern } from '../src/core/rhythm';
-import { STEPS } from '../src/core/steps';
-import { parseMidi } from '../src/io/keys';
-import { parseBackup } from '../src/io/store';
-import { LENGTHS, METER, PULSE } from '../src/lessons/ritm';
+import { DrillRun, type KeyIn } from '../src/features/session/drill-rules';
+import { makeTune } from '../src/core/music/melody';
+import { degree, explainWrong, letter, natural, noteName, plural } from '../src/core/music/notes';
+import { advance, buildSession, playingSeconds } from '../src/features/session/plan';
+import { judgeRhythm, parsePattern } from '../src/core/music/rhythm';
+import { STEPS } from '../src/features/session/steps';
+import { parseMidi } from '../src/core/io/keys';
+import { parseBackup } from '../src/core/io/store';
+import { LENGTHS, METER, PULSE } from '../src/features/lessons/ritm';
 
 describe('ноты', () => {
   it('клавиша и место на стане совпадают на всей клавиатуре', () => {
