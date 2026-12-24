@@ -1,0 +1,56 @@
+/* Лак и свет — generated from tokens.json */
+@font-face{font-family:"Old Standard TT";src:url(./assets/fonts/OldStandardTT-Bold-cyrillic.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:"Old Standard TT";src:url(./assets/fonts/OldStandardTT-Bold-latin.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2212}
+@font-face{font-family:"Golos Text";src:url(./assets/fonts/GolosText-cyrillic.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:"Golos Text";src:url(./assets/fonts/GolosText-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2212}
+:root{
+  --lacquer-0:#08070a;
+  --lacquer-1:#100d10;
+  --lacquer-2:#1b1619;
+  --lacquer-3:#30272c;
+  --glass:rgba(255,240,222,0.07);
+  --glass-edge:rgba(255,240,222,0.42);
+  --gleam:rgba(255,240,222,0.20);
+  --lamp:rgba(255,205,135,0.12);
+  --ivory:#f4ecdc;
+  --ivory-shade:#cdbfa8;
+  --ivory-ink:#1f1712;
+  --ivory-ink-soft:#5a4c41;
+  --text:#f4ecdf;
+  --text-soft:#bfb2a3;
+  --brass:#ecbe62;
+  --brass-light:#ffe3a6;
+  --brass-shade:#a8772e;
+  --steel:#a3c9e8;
+  --steel-light:#dcefff;
+  --string:rgba(226,221,214,0.34);
+  --felt:#8c1c2f;
+  --miss:#e0909c;
+  --score-line:var(--text);
+  --score-note:var(--text);
+  --score-right:var(--brass);
+  --score-left:var(--steel);
+  --score-ok:var(--brass);
+  --score-miss:var(--miss);
+  --score-done:var(--text-soft);
+  --score-now:rgba(255,240,222,0.20);
+  --space-1:4px;
+  --space-2:8px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-7:28px;
+  --touch:44px;
+  --radius-bar:4px;
+  --radius-key:6px;
+  --radius-control:9px;
+  --radius-panel:14px;
+  --shadow-bar:0 5px 10px rgba(0,0,0,0.55);
+  --shadow-key:2px 5px 6px rgba(0,0,0,0.55);
+  --shadow-body:0 18px 40px rgba(0,0,0,0.65);
+  --glow-brass:0 0 22px rgba(236,190,98,0.45);
+  --motion-press:60ms;
+  --motion-move:280ms;
+  --motion-ring:800ms;
+  --motion-ease:cubic-bezier(.2,.7,.2,1);
+  --font-score:"Old Standard TT", "Times New Roman", serif;
+  --font-ui:"Golos Text", system-ui, sans-serif}
