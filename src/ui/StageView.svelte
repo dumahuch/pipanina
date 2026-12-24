@@ -23,7 +23,7 @@
 {#if stage.lane}<Lane view={stage.lane} playhead={stage.playhead} />{/if}
 <div class="actions">
   {#each stage.actions as a (a.label)}
-    <button class:go={a.primary} aria-pressed={a.on} onclick={a.run}>{a.label}</button>
+    <button class={{ go: a.primary }} aria-pressed={a.on} onclick={a.run}>{a.label}</button>
   {/each}
 </div>
 <Keyboard lo={stage.lo} marks={stage.marks} bricks={stage.bricks} dots={stage.dots} roll={stage.roll} rollPos={stage.rollPos} names={stage.names} />

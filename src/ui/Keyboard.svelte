@@ -93,7 +93,7 @@
   const last = $derived(app.range[1]);
   const wide = $derived(whitesBefore(first, last + 1) * 20);
   const at = (n: number) => whitesBefore(first, n) * 20;
-  const MAP = { on: 'var(--brass)', lo: 'var(--steel)', hint: 'var(--brass-light)', bad: 'var(--miss)' };
+  const MAP = { on: 'var(--brass)', lo: 'var(--steel)', hint: 'var(--brass-light)', 'hint-l': 'var(--steel)', bad: 'var(--miss)' };
   const fill = (n: number, base: string) => (n === outside ? 'var(--brass)' : marks[n] ? MAP[marks[n]] : base);
   const ROW = 34;
 </script>
@@ -101,12 +101,12 @@
 <svelte:window onpointerup={up} onpointercancel={up} />
 
 <div class="board" bind:this={board}>
-  <div class="air" class:tall={!!roll} aria-hidden="true">
+  <div class={['air', { tall: !!roll }]} aria-hidden="true">
     {#each range as n (n)}<u data-s={n} style:left="{x(n)}%"></u>{/each}
     {#if roll}
       <div class="roll" style:transform="translateY({rollPos * ROW}px)">
         {#each roll as r, i (i)}
-          <b class={r.hand} class:gone={i < rollPos} style:left="{middle(r.n) - WHITE * 0.42}%" style:width="{WHITE * 0.84}%" style:bottom="{i * ROW + 4}px" style:height="{ROW - 5}px">{r.finger}</b>
+          <b class={[r.hand, { gone: i < rollPos }]} style:left="{middle(r.n) - WHITE * 0.42}%" style:width="{WHITE * 0.84}%" style:bottom="{i * ROW + 4}px" style:height="{ROW - 5}px">{r.finger}</b>
         {/each}
       </div>
     {/if}
@@ -138,7 +138,7 @@
     </svg>
     <p>
       {#each OCTAVES as [n, name] (n)}
-        {#if n >= first && n + 6 <= last}<span class:in={n >= lo && n < lo + 19} style:left="{(at(n) / wide) * 100}%" style:width="{(140 / wide) * 100}%">{name}</span>{/if}
+        {#if n >= first && n + 6 <= last}<span class={{ in: n >= lo && n < lo + 19 }} style:left="{(at(n) / wide) * 100}%" style:width="{(140 / wide) * 100}%">{name}</span>{/if}
       {/each}
     </p>
   </div>

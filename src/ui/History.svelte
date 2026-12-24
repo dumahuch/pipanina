@@ -11,6 +11,7 @@
   const day = new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 
   async function download() {
+    if (self !== top) return void (note = 'Внутри claude.ai файл сохранить нельзя. Копия работает в приложении на компьютере.');
     const b = await makeBackup();
     const url = URL.createObjectURL(new Blob([JSON.stringify(b, null, 1)], { type: 'application/json' }));
     const a = document.createElement('a');

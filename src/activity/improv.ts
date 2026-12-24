@@ -44,7 +44,7 @@ export class ImprovActivity implements Activity {
     s.lo = this.left ? 48 : 60;
     s.lane = { pattern: TWO_BARS, trace: [] };
     s.playhead = null;
-    s.marks = Object.fromEntries(this.mine.map((n) => [n, this.left ? 'lo' : 'hint']));
+    s.marks = Object.fromEntries(this.mine.map((n) => [n, this.left ? 'hint-l' : 'hint']));
     s.actions = [
       { label: 'Начать', primary: true, run: () => void this.go() },
       { label: 'Правая рука', on: !this.left, run: () => this.swap(false) },

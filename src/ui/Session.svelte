@@ -213,14 +213,14 @@
 {:else if segment && activity}
   <nav class="line" aria-label="Ход занятия">
     {#each groups as g, i (g.id)}
-      <span class:past={i < groupAt} class:now={i === groupAt} style:flex-grow={Math.max(2.4, groupSec(g.id) / 60)}>{g.title}</span>
+      <span class={{ past: i < groupAt, now: i === groupAt }} style:flex-grow={Math.max(2.4, groupSec(g.id) / 60)}>{g.title}</span>
     {/each}
   </nav>
   <main class="work">
     <div class="bar">
-      <output class:late={expired}>{expired ? 'Время вышло' : clockText}</output>
+      <output class={{ late: expired }}>{expired ? 'Время вышло' : clockText}</output>
       <button class="quiet" aria-pressed={paused} onclick={() => ((paused = !paused), paused && stage.stopAll())}>{paused ? 'Дальше играть' : 'Пауза'}</button>
-      <button class="quiet" class:go={expired} onclick={next}>Следующая часть ›</button>
+      <button class={['quiet', { go: expired }]} onclick={next}>Следующая часть ›</button>
     </div>
     {#if activity instanceof Lesson}<LessonHead lesson={activity} {mode} {setMode} />
     {:else}<div class="head"><h1>{activity.title}</h1><p>{activity.about}</p></div>{/if}

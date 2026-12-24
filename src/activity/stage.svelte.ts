@@ -5,7 +5,8 @@ import { ghosts, type KeyEvent } from '../io/keys';
 import * as sound from '../io/sound';
 
 /** Всё, что занятие показывает на экране. Занятия пишут сюда, компонент Stage.svelte рисует. */
-export type Mark = 'on' | 'lo' | 'hint' | 'bad';
+/** on и lo красят клавишу целиком, hint и hint-l ставят на неё точку цвета правой или левой руки */
+export type Mark = 'on' | 'lo' | 'hint' | 'hint-l' | 'bad';
 export interface Action {
   label: string;
   primary?: boolean;

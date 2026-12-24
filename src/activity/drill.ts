@@ -51,7 +51,7 @@ export class DrillActivity implements Activity {
   private showNext() {
     this.stage.rollPos = this.run.pos;
     const need = this.notes[this.run.pos];
-    this.stage.marks = need ? { [need.n]: need.hand === 'l' ? 'lo' : 'hint' } : {};
+    this.stage.marks = need ? { [need.n]: need.hand === 'l' ? 'hint-l' : 'hint' } : {};
   }
   private nextName() {
     const need = this.notes[this.run.pos];
@@ -74,7 +74,7 @@ export class DrillActivity implements Activity {
       this.skipLift.add(e.n);
       const need = this.notes[this.run.pos]!;
       const n = s.fold(e.n);
-      s.marks = { [need.n]: need.hand === 'l' ? 'lo' : 'hint', [n]: 'bad' };
+      s.marks = { [need.n]: need.hand === 'l' ? 'hint-l' : 'hint', [n]: 'bad' };
       s.say('Не эта', explainWrong(e.n, [need.n]) + (isWhite(e.n) ? '' : ' Белые клавиши стоят между чёрными.'));
       return;
     }

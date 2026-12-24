@@ -23,7 +23,7 @@
   const drawn = $derived.by(() => {
     const heads: Head[] = [];
     const bars: number[] = [];
-    let x = single ? 104 : view.meter ? 74 : 60;
+    let x = single ? 104 : view.meter ? 86 : 60;
     view.steps.forEach((s, i) => {
       if (i && s.bar !== view.steps[i - 1]!.bar) {
         bars.push(x - 6);
@@ -45,13 +45,12 @@
   <path transform="translate({x} {y}) scale({Z} {-Z})" {fill} d={(glyphs as Record<string, string>)[name]} />
 {/snippet}
 
-<svg class="staff" class:single viewBox="0 {top} {drawn.width} 96" role="img" aria-label="Нотный стан">
+<svg class={['staff', { single }]} viewBox="0 {top} {drawn.width} 96" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Нотный стан">
   {#if view.pos !== undefined && drawn.heads[view.pos]}
     <rect x={drawn.heads[view.pos]!.x - 7} y={top + 2} width="28" height="92" rx="4" fill="var(--score-now)" />
   {/if}
   {#each [0, 2, 4, 6, 8] as k (k)}
-    {@const hot = view.anchor === low + k}
-    <path d="M4 {Y(low + k)}H{drawn.width - 4}" stroke={hot ? 'var(--steel)' : 'var(--score-line)'} stroke-width={hot ? 2.6 : 1.1} />
+    <path d="M4 {Y(low + k)}H{drawn.width - 4}" stroke={view.anchor === low + k ? 'var(--steel)' : 'var(--score-line)'} stroke-width={view.anchor === low + k ? 2.6 : 1.1} />
   {/each}
   {@render glyph(view.clef === 'g' ? 'clef' : 'fclef', 8, Y(low + (view.clef === 'g' ? 2 : 6)))}
   {#if view.meter}{@render glyph(`t${view.meter}`, 46, Y(low + 6))}{@render glyph('t4', 46, Y(low + 2))}{/if}
