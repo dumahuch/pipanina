@@ -4,6 +4,10 @@
 
 Команды запуска и карта документов: [CLAUDE.md](CLAUDE.md). Что строим: [docs/PROJECT.md](docs/PROJECT.md).
 
+## Лицензия
+
+Код открыт под [MIT](LICENSE). Чужие материалы и библиотеки остаются под своими лицензиями, полный список с текстами в [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+
 ## Чужие материалы
 
 - Записи рояля: Salamander Grand Piano V3, Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Укорочены, сведены в моно и сжаты.
