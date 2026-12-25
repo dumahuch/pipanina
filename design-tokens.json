@@ -1,0 +1,425 @@
+{
+ "name": "Лак и свет",
+ "version": 1,
+ "color": {
+  "themes": [
+   {
+    "id": "hall",
+    "name": "Тёмный зал"
+   }
+  ],
+  "tokens": [
+   {
+    "name": "lacquer-0",
+    "value": {
+     "hall": "#08070a"
+    },
+    "usage": "Самый глубокий лак: чёрные клавиши, щели, тень под инструментом."
+   },
+   {
+    "name": "lacquer-1",
+    "value": {
+     "hall": "#100d10"
+    },
+    "usage": "Фон страницы."
+   },
+   {
+    "name": "lacquer-2",
+    "value": {
+     "hall": "#1b1619"
+    },
+    "usage": "Корпус инструмента, приподнятые поверхности."
+   },
+   {
+    "name": "lacquer-3",
+    "value": {
+     "hall": "#30272c"
+    },
+    "usage": "Наведение и выбранный вариант среди кнопок."
+   },
+   {
+    "name": "glass",
+    "value": {
+     "hall": "rgba(255,240,222,0.07)"
+    },
+    "usage": "Стекло: панели и обычные кнопки. Без размытия."
+   },
+   {
+    "name": "glass-edge",
+    "value": {
+     "hall": "rgba(255,240,222,0.42)"
+    },
+    "usage": "Граница кнопки на стекле."
+   },
+   {
+    "name": "gleam",
+    "value": {
+     "hall": "rgba(255,240,222,0.20)"
+    },
+    "usage": "Блик по верхнему краю стекла и лака, тонкие разделители."
+   },
+   {
+    "name": "lamp",
+    "value": {
+     "hall": "rgba(255,205,135,0.12)"
+    },
+    "usage": "Свет сцены, падает сверху. Один на экран."
+   },
+   {
+    "name": "ivory",
+    "value": {
+     "hall": "#f4ecdc"
+    },
+    "usage": "Белые клавиши, главная кнопка, выбранный режим, нейтральные полосы."
+   },
+   {
+    "name": "ivory-shade",
+    "value": {
+     "hall": "#cdbfa8"
+    },
+    "usage": "Тень на белой клавише у войлока, щели между клавишами."
+   },
+   {
+    "name": "ivory-ink",
+    "value": {
+     "hall": "#1f1712"
+    },
+    "usage": "Текст на слоновой кости, латуни и стали."
+   },
+   {
+    "name": "ivory-ink-soft",
+    "value": {
+     "hall": "#5a4c41"
+    },
+    "usage": "Буквы C D E под названием ноты на клавише."
+   },
+   {
+    "name": "text",
+    "value": {
+     "hall": "#f4ecdf"
+    },
+    "usage": "Основной текст, ноты и линейки на тёмном."
+   },
+   {
+    "name": "text-soft",
+    "value": {
+     "hall": "#bfb2a3"
+    },
+    "usage": "Второстепенный текст на тёмном."
+   },
+   {
+    "name": "brass",
+    "value": {
+     "hall": "#ecbe62"
+    },
+    "usage": "Только музыка: активная нота, правая рука, тон, большая терция, верный ритм."
+   },
+   {
+    "name": "brass-light",
+    "value": {
+     "hall": "#ffe3a6"
+    },
+    "usage": "Верхняя, освещённая часть латуни."
+   },
+   {
+    "name": "brass-shade",
+    "value": {
+     "hall": "#a8772e"
+    },
+    "usage": "Теневая часть латуни, рама над струнами."
+   },
+   {
+    "name": "steel",
+    "value": {
+     "hall": "#a3c9e8"
+    },
+    "usage": "Только музыка: нижняя нота, левая рука, полутон, малая терция. Обводка фокуса."
+   },
+   {
+    "name": "steel-light",
+    "value": {
+     "hall": "#dcefff"
+    },
+    "usage": "Верхняя, освещённая часть стали."
+   },
+   {
+    "name": "string",
+    "value": {
+     "hall": "rgba(226,221,214,0.34)"
+    },
+    "usage": "Струна в покое."
+   },
+   {
+    "name": "felt",
+    "value": {
+     "hall": "#8c1c2f"
+    },
+    "usage": "Красный войлок: полоска над клавишами. Крупных красных полей не делать."
+   },
+   {
+    "name": "miss",
+    "value": {
+     "hall": "#e0909c"
+    },
+    "usage": "Неверная клавиша, всегда вместе со знаком или словом."
+   },
+   {
+    "name": "score-line",
+    "value": {
+     "hall": "{text}"
+    },
+    "usage": "Линейки нотного стана на тёмном. Не тоньше 1,1 px."
+   },
+   {
+    "name": "score-note",
+    "value": {
+     "hall": "{text}"
+    },
+    "usage": "Ноты без роли."
+   },
+   {
+    "name": "score-right",
+    "value": {
+     "hall": "{brass}"
+    },
+    "usage": "Ноты правой руки."
+   },
+   {
+    "name": "score-left",
+    "value": {
+     "hall": "{steel}"
+    },
+    "usage": "Ноты левой руки."
+   },
+   {
+    "name": "score-ok",
+    "value": {
+     "hall": "{brass}"
+    },
+    "usage": "Сыграно верно."
+   },
+   {
+    "name": "score-miss",
+    "value": {
+     "hall": "{miss}"
+    },
+    "usage": "Сыграно неверно, рядом знак × или слово."
+   },
+   {
+    "name": "score-done",
+    "value": {
+     "hall": "{text-soft}"
+    },
+    "usage": "Уже сыгранное, место пройдено."
+   },
+   {
+    "name": "score-now",
+    "value": {
+     "hall": "rgba(255,240,222,0.20)"
+    },
+    "usage": "Полоса под текущим местом в нотах."
+   }
+  ]
+ },
+ "type": {
+  "fonts": [
+   {
+    "family": "Old Standard TT",
+    "file": "fonts/OldStandardTT-Bold-cyrillic.woff2",
+    "weight": "700",
+    "unicodeRange": "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116"
+   },
+   {
+    "family": "Old Standard TT",
+    "file": "fonts/OldStandardTT-Bold-latin.woff2",
+    "weight": "700",
+    "unicodeRange": "U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2212"
+   },
+   {
+    "family": "Golos Text",
+    "file": "fonts/GolosText-cyrillic.woff2",
+    "weight": "400 900",
+    "unicodeRange": "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116"
+   },
+   {
+    "family": "Golos Text",
+    "file": "fonts/GolosText-latin.woff2",
+    "weight": "400 900",
+    "unicodeRange": "U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2212"
+   }
+  ],
+  "families": {
+   "score": "\"Old Standard TT\", \"Times New Roman\", serif",
+   "ui": "\"Golos Text\", system-ui, sans-serif"
+  },
+  "groups": [
+   {
+    "name": "Афиша",
+    "family": "score",
+    "styles": [
+     {
+      "name": "title",
+      "fontSize": "29px",
+      "lineHeight": "32px",
+      "fontWeight": 700
+     },
+     {
+      "name": "note-name",
+      "fontSize": "38px",
+      "lineHeight": "42px",
+      "fontWeight": 700
+     },
+     {
+      "name": "heading",
+      "fontSize": "22px",
+      "lineHeight": "26px",
+      "fontWeight": 700
+     }
+    ]
+   },
+   {
+    "name": "Текст",
+    "family": "ui",
+    "styles": [
+     {
+      "name": "body",
+      "fontSize": "17px",
+      "lineHeight": "26px",
+      "fontWeight": 400
+     },
+     {
+      "name": "hint",
+      "fontSize": "16px",
+      "lineHeight": "23px",
+      "fontWeight": 400
+     },
+     {
+      "name": "control",
+      "fontSize": "16px",
+      "lineHeight": "22px",
+      "fontWeight": 500
+     },
+     {
+      "name": "key-label",
+      "fontSize": "17px",
+      "lineHeight": "20px",
+      "fontWeight": 600
+     },
+     {
+      "name": "caption",
+      "fontSize": "14px",
+      "lineHeight": "19px",
+      "fontWeight": 400
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "tokens": [
+   {
+    "name": "space-1",
+    "value": "4px",
+    "usage": "Между подписью и числом."
+   },
+   {
+    "name": "space-2",
+    "value": "8px",
+    "usage": "Между кнопками."
+   },
+   {
+    "name": "space-4",
+    "value": "16px",
+    "usage": "Поля телефона, внутри стеклянной панели."
+   },
+   {
+    "name": "space-5",
+    "value": "20px",
+    "usage": "Поля на компьютере."
+   },
+   {
+    "name": "space-7",
+    "value": "28px",
+    "usage": "Между разделами."
+   },
+   {
+    "name": "touch",
+    "value": "44px",
+    "usage": "Наименьшая высота того, что нажимают."
+   }
+  ]
+ },
+ "radius": {
+  "tokens": [
+   {
+    "name": "radius-bar",
+    "value": "4px",
+    "usage": "Полосы интервалов и длительностей."
+   },
+   {
+    "name": "radius-key",
+    "value": "6px",
+    "usage": "Нижние углы клавиш."
+   },
+   {
+    "name": "radius-control",
+    "value": "9px",
+    "usage": "Кнопки."
+   },
+   {
+    "name": "radius-panel",
+    "value": "14px",
+    "usage": "Стеклянная панель, корпус инструмента."
+   }
+  ]
+ },
+ "shadow": {
+  "tokens": [
+   {
+    "name": "shadow-bar",
+    "value": "0 5px 10px rgba(0,0,0,0.55)",
+    "usage": "Полоса лежит на струнах."
+   },
+   {
+    "name": "shadow-key",
+    "value": "2px 5px 6px rgba(0,0,0,0.55)",
+    "usage": "Чёрная клавиша над белыми."
+   },
+   {
+    "name": "shadow-body",
+    "value": "0 18px 40px rgba(0,0,0,0.65)",
+    "usage": "Корпус инструмента над сценой."
+   },
+   {
+    "name": "glow-brass",
+    "value": "0 0 22px rgba(236,190,98,0.45)",
+    "usage": "Свет от активной клавиши."
+   }
+  ]
+ },
+ "timing": {
+  "note": "Движутся только transform и opacity.",
+  "tokens": [
+   {
+    "name": "motion-press",
+    "value": "60ms",
+    "usage": "Клавиша или кнопка уходит вниз."
+   },
+   {
+    "name": "motion-move",
+    "value": "280ms",
+    "usage": "Полоса переезжает на новое место."
+   },
+   {
+    "name": "motion-ring",
+    "value": "800ms",
+    "usage": "Струна звенит и гаснет."
+   },
+   {
+    "name": "motion-ease",
+    "value": "cubic-bezier(.2,.7,.2,1)",
+    "usage": "Одна кривая на всё."
+   }
+  ]
+ }
+}
