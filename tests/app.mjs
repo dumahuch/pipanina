@@ -482,6 +482,16 @@ async function testPhone() {
     const bad = await p.clash();
     ok(`телефон: урок ${id}, ничего не налезает`, !bad.length, bad.join('; '));
   }
+  // настоящие телефоны: часть высоты занята браузером, телефон лежит на боку
+  for (const [width, height] of [[390, 664], [360, 640], [844, 390], [740, 340]]) {
+    await p.setViewportSize({ width, height });
+    for (const id of ['klaviatura', 'puls', 'bukvy', 'dlitelnosti', 'skripichny', 'basovy', 'schet', 'melodiya']) {
+      await p.goto(`${url}#urok-${id}`);
+      await p.waitForTimeout(250);
+      const bad = await p.clash();
+      ok(`телефон ${width}×${height}: урок ${id}, ничего не налезает`, !bad.length, bad.join('; '));
+    }
+  }
   ok('телефон: без ошибок', !p.errors.length, p.errors.join('; '));
   const d = await open(DESK, { noPiano: true });
   await d.screenshot({ path: `${shots}/glavnaya.png`, fullPage: true });
