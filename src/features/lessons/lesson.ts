@@ -27,14 +27,19 @@ export abstract class Lesson implements Activity {
     this.stage = stage;
     this.asked = 0;
     this.right = 0;
+    this.mode = 'look';
     this.setMode('look');
   }
   setMode(mode: 'look' | 'test') {
+    // вопрос, который бросили, в счёт не идёт
+    if (this.mode === 'test' && !this.solved) this.asked--;
     this.mode = mode;
     this.stage.clear();
     this.solved = false;
-    if (mode === 'look') this.look();
-    else this.next();
+    if (mode === 'look') {
+      this.look();
+      this.stage.introduce(this.title, this.about);
+    } else this.next();
   }
   protected next = () => {
     this.stage.stopAll();
@@ -47,7 +52,7 @@ export abstract class Lesson implements Activity {
     this.solved = true;
     if (this.clean) this.right++;
     this.stage.say(big, `${small} ${rightOf(this.right, this.asked)} с первого раза.`.trim());
-    this.stage.actions = [{ label: 'Следующий вопрос', primary: true, run: this.next }, ...extra];
+    this.stage.actions = [{ label: 'Следующий вопрос', primary: true, edge: 'next', run: this.next }, ...extra];
   }
   protected missed(big: string, small: string) {
     this.clean = false;

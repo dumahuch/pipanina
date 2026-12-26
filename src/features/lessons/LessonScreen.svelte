@@ -1,24 +1,26 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { app } from '../../core/app.svelte';
+  import { edgePress } from '../../core/stage/edges';
   import { Stage } from '../../core/stage/stage.svelte';
   import { keys } from '../../core/io/keys';
+  import Seat from '../../core/stage/Seat.svelte';
   import { LESSONS, makeLesson } from './index';
-  import LessonHead from './LessonHead.svelte';
-  import StageView from '../../core/stage/StageView.svelte';
+  import LessonView from './LessonView.svelte';
 
   const { id }: { id: string } = $props();
   const stage = new Stage();
   stage.german = app.german;
   // svelte-ignore state_referenced_locally
   const lesson = makeLesson(id);
-  let mode = $state<'look' | 'test'>('look');
-  const setMode = (m: 'look' | 'test') => lesson.setMode((mode = m));
   const following = $derived(LESSONS[LESSONS.indexOf(id) + 1]);
+  const next = $derived(
+    stage.next ?? (following ? { label: 'Следующий урок', run: () => app.go({ name: 'lesson', id: following }) } : { label: 'Все уроки', run: () => app.go({ name: 'path' }) }),
+  );
 
   onMount(() => {
     lesson.start(stage);
-    const off = keys.on((e) => lesson.key(e));
+    const off = keys.on((e) => edgePress(e, stage, stage.example, next) || lesson.key(e));
     return () => {
       off();
       lesson.stop();
@@ -26,12 +28,8 @@
   });
 </script>
 
-<main class="work">
-  <LessonHead {lesson} {mode} {setMode} />
-  <StageView {stage} />
-</main>
-<section class="below">
-  <div><h2>Запомнить</h2><p>{lesson.remember}</p></div>
-  <div><h2>Приём</h2><p>{lesson.trick}</p></div>
-  {#if following}<button onclick={() => app.go({ name: 'lesson', id: following })}>Следующий урок</button>{/if}
-</section>
+<Seat {stage} label={lesson.title} play={stage.example} {next}>
+  {#snippet left()}<button onclick={() => app.go({ name: 'path' })}>Назад</button>{/snippet}
+  {#snippet right()}{lesson.tab}{/snippet}
+  <LessonView {lesson} {stage} />
+</Seat>

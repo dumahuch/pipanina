@@ -32,7 +32,12 @@ export class ClefLesson extends Lesson {
   private get anchor() {
     return degree(this.t.home);
   }
+  /** скрипичный читает правая рука, басовый левая */
+  private get mine() {
+    return this.t.clef === 'g' ? ('on' as const) : ('lo' as const);
+  }
   private staff(n: number) {
+    this.stage.hand = this.t.clef === 'g' ? 'r' : 'l';
     this.stage.staff = { clef: this.t.clef, anchor: this.anchor, steps: [{ notes: [[n, 0]], bar: 0 }] };
   }
   protected look() {
@@ -42,11 +47,11 @@ export class ClefLesson extends Lesson {
   protected lookKey(raw: number) {
     const s = this.stage;
     const { home } = this.t;
-    let n = s.fold(raw);
+    let n = s.near(raw);
     if (!isWhite(n)) n--;
     const d = degree(n);
     const k = d - this.anchor;
-    s.marks = { [home]: 'lo', [n]: 'on' };
+    s.marks = { [home]: 'ref', [n]: this.mine };
     this.staff(n);
     s.say(
       cap(noteName(n)),
@@ -56,7 +61,7 @@ export class ClefLesson extends Lesson {
           ? 'До первой октавы. Его пишут на своей маленькой линейке.'
           : `От ${noteName(home)} ${k > 0 ? 'вверх' : 'вниз'}: ${count(Math.abs(k), 'шаг', 'шага', 'шагов')}. Она ${d % 2 ? 'в промежутке' : 'на линейке'}.`,
     );
-    s.actions = [{ label: 'Послушать', run: () => s.play([[n]]) }];
+    s.actions = [{ label: 'Послушать', edge: 'play', run: () => s.play([[n]]) }];
   }
   protected ask() {
     const s = this.stage;
@@ -65,20 +70,20 @@ export class ClefLesson extends Lesson {
     let d = this.target;
     while (d === this.target) d = this.t.places[Math.floor(Math.random() * this.t.places.length)]!;
     this.target = d;
-    s.marks = { [this.t.home]: 'lo' };
+    s.marks = { [this.t.home]: 'ref' };
     this.staff(natural(d));
     s.actions = [];
-    s.say('Какая это нота?', `Нажми её клавишу. Голубым отмечена ${noteName(this.t.home)}, считай от неё.`);
+    s.say('Какая это нота?', `Нажми её клавишу. Светлой точкой отмечена ${noteName(this.t.home)}, считай от неё.`);
   }
   protected answer(n: number) {
     const s = this.stage;
     const t = natural(this.target);
     if (n === t) {
       s.names = 'all';
-      s.marks = { [n]: 'on' };
+      s.marks = { [n]: this.mine };
       return this.won(`Да, ${noteName(t)}`, `${cap(octave(t))}.`);
     }
-    s.marks = { [this.t.home]: 'lo', [s.fold(n)]: 'bad' };
+    s.marks = { [this.t.home]: 'ref', [s.fold(n)]: 'bad' };
     if ((n - t) % 12 === 0) return this.missed('Нота та, октава другая', `Нужна ${octave(t)}.`);
     const k = this.target - this.anchor;
     this.missed('Пока нет', `Сосчитай от ${noteName(this.t.home)}: ${count(Math.abs(k), 'шаг', 'шага', 'шагов')} ${k > 0 ? 'вверх, вправо' : 'вниз, влево'} по белым.`);

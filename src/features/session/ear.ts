@@ -16,7 +16,8 @@ export class DirectionActivity implements Activity {
     this.stage = stage;
     stage.clear();
     stage.lo = 60;
-    stage.say('Два звука', 'Когда готов, начинай.');
+    stage.names = 'marked';
+    stage.introduce(this.title, this.about);
     stage.actions = [{ label: 'Начать', primary: true, run: () => this.ask() }];
   }
   private ask() {
@@ -31,7 +32,7 @@ export class DirectionActivity implements Activity {
     s.actions = [
       { label: 'Выше', primary: true, run: () => this.answer(true) },
       { label: 'Ниже', primary: true, run: () => this.answer(false) },
-      { label: 'Ещё раз', run: () => this.hear() },
+      { label: 'Ещё раз', edge: 'play', run: () => this.hear() },
     ];
   }
   /** Клавиши на экране не подсвечиваем: иначе ответ видно глазами. */
@@ -46,11 +47,11 @@ export class DirectionActivity implements Activity {
       this.right++;
       this.wide = Math.max(4, this.wide - 2);
     } else this.wide = Math.min(12, this.wide + 4);
-    s.marks = { [a]: 'lo', [b]: 'on' };
+    s.marks = { [a]: 'ref', [b]: 'on' };
     s.say(ok ? 'Верно' : 'Наоборот', `Сначала ${noteName(a)}, потом ${noteName(b)}: звук ушёл ${b > a ? 'вверх, на клавиатуре вправо' : 'вниз, на клавиатуре влево'}.`);
     s.actions = [
-      { label: 'Следующий', primary: true, run: () => this.ask() },
-      { label: 'Послушать с клавишами', run: () => s.play([[a], [b]], 0.8) },
+      { label: 'Следующий', primary: true, edge: 'next', run: () => this.ask() },
+      { label: 'Послушать с клавишами', edge: 'play', run: () => s.play([[a], [b]], 0.8) },
     ];
   }
   key() {}
@@ -79,7 +80,8 @@ export class RepeatActivity implements Activity {
     this.stage = stage;
     stage.clear();
     stage.lo = 60;
-    stage.say('Послушай и повтори', 'Когда готов, начинай.');
+    stage.hand = 'r';
+    stage.introduce(this.title, this.about);
     stage.actions = [{ label: 'Начать', primary: true, run: () => this.ask() }];
   }
   private ask() {
@@ -98,7 +100,7 @@ export class RepeatActivity implements Activity {
     this.stage.marks = { 60: 'hint' };
     this.stage.say('Повтори', `Первая нота до, она отмечена. Всего ${len === 2 ? 'две ноты' : 'три ноты'}.`);
     this.hear();
-    this.stage.actions = [{ label: 'Ещё раз послушать', run: () => this.hear() }];
+    this.stage.actions = [{ label: 'Ещё раз послушать', edge: 'play', run: () => this.hear() }];
   }
   private hear() {
     this.stage.play(this.tune.map((n) => [n]), 0.75, undefined, false);
@@ -106,7 +108,7 @@ export class RepeatActivity implements Activity {
   key(e: KeyEvent) {
     if (e.type !== 'on' || this.solved) return;
     const s = this.stage;
-    const n = s.fold(e.n);
+    const n = s.near(e.n);
     const need = this.tune[this.pos]!;
     if (n !== need) {
       this.miss = true;
@@ -120,7 +122,7 @@ export class RepeatActivity implements Activity {
     this.solved = true;
     if (!this.miss) this.right++;
     s.say(this.miss ? 'Дошёл' : 'С первого раза', cap(this.tune.map(noteName).join(', ')) + `. С первого раза: ${this.right} из ${this.asked}.`);
-    s.actions = [{ label: 'Следующая', primary: true, run: () => this.ask() }];
+    s.actions = [{ label: 'Следующая', primary: true, edge: 'next', run: () => this.ask() }];
   }
   stop() {
     this.stage?.stopAll();

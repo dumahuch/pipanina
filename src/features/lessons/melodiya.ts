@@ -38,12 +38,13 @@ export class MelodyLesson extends Lesson {
   }
   private draw() {
     const s = this.stage;
+    s.hand = this.left ? 'l' : 'r';
     s.staff = { clef: this.left ? 'f' : 'g', meter: this.meter, steps: this.tune, pos: this.pos };
     const swap = (left: boolean) => () => ((this.left = left), this.fresh());
     if (this.mode === 'look')
       s.actions = [
         { label: 'Другая мелодия', primary: true, run: () => this.fresh() },
-        { label: 'Послушать', run: () => s.play(this.tune.map((x) => x.notes.map(([n]) => n)), 0.65) },
+        { label: 'Послушать', edge: 'play', run: () => s.play(this.tune.map((x) => x.notes.map(([n]) => n)), 0.65) },
         { label: 'Правая рука', on: !this.left, run: swap(false) },
         { label: 'Левая рука', on: this.left, run: swap(true) },
       ];

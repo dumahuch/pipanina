@@ -36,11 +36,14 @@ export class ImprovActivity implements Activity {
     this.stage = stage;
     stage.clear();
     this.idle();
-    stage.say('Восемь тактов', 'Правильных и неправильных нот здесь нет. Начни просто и повтори то, что понравилось.');
+    stage.introduce(this.title, `${this.about} Ошибок здесь нет.`);
   }
   private idle() {
     const s = this.stage;
     this.running = false;
+    s.free = true;
+    s.names = 'marked';
+    s.hand = this.left ? 'l' : 'r';
     s.lo = this.left ? 48 : 60;
     s.lane = { pattern: TWO_BARS, trace: [] };
     s.playhead = null;
@@ -59,6 +62,7 @@ export class ImprovActivity implements Activity {
     const s = this.stage;
     s.stopAll();
     this.hits = [];
+    s.free = false;
     s.actions = [{ label: 'Остановить', run: () => this.halt() }];
     s.whenReady(() => this.run());
   }

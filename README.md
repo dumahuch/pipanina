@@ -12,4 +12,5 @@
 
 - Записи рояля: Salamander Grand Piano V3, Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Укорочены, сведены в моно и сжаты.
 - Нотные знаки: шрифт Bravura, Steinberg, SIL OFL 1.1.
-- Шрифты Old Standard TT и Golos Text, SIL OFL 1.1, тексты лицензий в `src/core/assets/fonts`.
+- Шрифт Commissioner, SIL OFL 1.1, текст лицензии в `src/core/assets/fonts`.
+- Картинки рояля и клавиш свои: модель построена и просчитана в Blender для этого приложения.

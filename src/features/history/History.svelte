@@ -52,15 +52,16 @@
   }
 </script>
 
-<main class="home">
-  <h1>История</h1>
-  <p class="lead">Занятия хранятся только на этом компьютере. Браузер может их стереть, поэтому время от времени сохраняй копию.</p>
+<main class="page">
+  <div class="top"><div class="words"><button onclick={() => app.go({ name: 'home' })}>Назад</button></div></div>
+  <h1>Прошлые занятия</h1>
+  <p class="soft">Занятия хранятся только на этом компьютере. Браузер может их стереть, поэтому время от времени сохраняй копию.</p>
   <div class="actions">
-    <button class="go" onclick={() => void download()}>Сохранить копию</button>
-    <label class="button">Открыть копию<input type="file" accept=".json,application/json" onchange={open} /></label>
+    <button class="press" onclick={() => void download()}>Сохранить копию</button>
+    <label class="button word">Открыть копию<input type="file" accept=".json,application/json" onchange={open} /></label>
   </div>
   <p class="soft" role="status">{note}</p>
-  {#if broken}<p>История не открылась.</p><div class="actions"><button onclick={() => void load()}>Повторить</button></div>
+  {#if broken}<p>История не открылась.</p><div class="actions"><button class="word" onclick={() => void load()}>Повторить</button></div>
   {:else if !list}<p class="soft">Открываю…</p>
   {:else if !list.length}<p>Здесь появится первое занятие.</p>{/if}
   <ul class="history">
@@ -71,5 +72,5 @@
       </li>
     {/each}
   </ul>
-  {#if list && list.length > shown}<div class="actions"><button onclick={() => (shown += 30)}>Показать ещё</button></div>{/if}
+  {#if list && list.length > shown}<div class="actions"><button class="word" onclick={() => (shown += 30)}>Показать ещё</button></div>{/if}
 </main>

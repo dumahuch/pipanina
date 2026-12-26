@@ -11,7 +11,7 @@ def add(title,d,extra=''):
         texts.setdefault(k,(len(texts)+1,t)); used.append(str(texts[k][0]))
     out.append(f"\n{title}\n{extra}"+(f"\nТексты лицензий: {', '.join(sorted(set(used),key=int))}" if used else "\nОтдельного файла лицензии в пакете нет, условия по названию лицензии (тексты ниже)."))
     return bool(fs)
-for f,t in [('Bravura','Нотные знаки Bravura, Steinberg, SIL OFL 1.1'),('OldStandardTT','Шрифт Old Standard TT, SIL OFL 1.1'),('GolosText','Шрифт Golos Text, SIL OFL 1.1')]:
+for f,t in [('Bravura','Нотные знаки Bravura, Steinberg, SIL OFL 1.1'),('Commissioner','Шрифт Commissioner, SIL OFL 1.1')]:
     out.append(f"\n{'='*70}\n{t}\n\n"+open(f'src/core/assets/fonts/{f}-LICENSE.txt').read())
 missing=[]; texts={}
 for n in ['svelte','@tauri-apps/api']:

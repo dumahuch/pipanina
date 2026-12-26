@@ -1,3 +1,4 @@
+import { tick } from 'svelte';
 import { keys } from './io/keys';
 import { midi } from './io/midi.svelte';
 import * as sound from './io/sound';
@@ -19,10 +20,10 @@ export interface Unfinished {
   record: SessionRecord;
   state: unknown;
 }
-export type Route = { name: 'home' } | { name: 'check' } | { name: 'session' } | { name: 'history' } | { name: 'lesson'; id: string };
+export type Route = { name: 'home' } | { name: 'check' } | { name: 'session' } | { name: 'history' } | { name: 'path' } | { name: 'settings' } | { name: 'lesson'; id: string };
 
-const SCREENS = { proverka: 'check', zanyatie: 'session', istoriya: 'history' } as const;
-/** Адрес экрана: #proverka, #zanyatie, #istoriya, #urok-puls. Незнакомый адрес ведёт на главную. */
+const SCREENS = { proverka: 'check', zanyatie: 'session', istoriya: 'history', put: 'path', nastroiki: 'settings' } as const;
+/** Адрес экрана: #proverka, #zanyatie, #istoriya, #put, #nastroiki, #urok-puls. Незнакомый адрес ведёт на главную. */
 export function parseHash(hash: string): Route {
   const h = hash.replace(/^#/, '');
   if (h.startsWith('urok-')) return { name: 'lesson', id: h.slice(5) };
@@ -64,11 +65,27 @@ class App {
     return this.profile ? [this.profile.lo, this.profile.hi] : [21, 108];
   }
 
-  async start() {
-    addEventListener('hashchange', () => {
-      this.route = parseHash(location.hash);
+  /** Куда идём. Переход меняет экран не сразу, а адрес за это время мог смениться ещё раз. */
+  private target: Route = this.route;
+  /** Между роялем сверху и местом пианиста вид переходит, как движение камеры. */
+  private show(route: Route) {
+    const seat = (r: Route) => r.name === 'session' || r.name === 'lesson' || r.name === 'check';
+    this.target = route;
+    const put = () => {
+      this.route = this.target;
       scrollTo(0, 0);
+    };
+    const calm = document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm || seat(route) === seat(this.route) || !document.startViewTransition) return put();
+    const move = document.startViewTransition(async () => {
+      put();
+      await tick();
     });
+    // новый переход обрывает прежний, это не ошибка
+    move.ready.catch(() => {});
+  }
+  async start() {
+    addEventListener('hashchange', () => this.show(parseHash(location.hash)));
     addEventListener('pagehide', () => sound.hush());
     this.keeps = await openStore();
     await this.reload();
@@ -113,7 +130,7 @@ class App {
   /** instead: заменить текущий адрес, чтобы «назад» не возвращало на него */
   go(route: Route, instead = false) {
     const hash = toHash(route);
-    if (location.hash === hash || (hash === '#' && !location.hash)) this.route = route;
+    if (location.hash === hash || (hash === '#' && !location.hash)) this.route = this.target = route;
     else if (instead) location.replace(hash);
     else location.hash = hash;
   }

@@ -16,14 +16,14 @@
 
 <div class="lane" bind:clientWidth={width} aria-hidden="true">
   {#each Array.from({ length: p.beats }, (_, b) => b) as b (b)}
-    <div class={p.bars.includes(b) || (view.trace && b === 4) ? 'bar' : 'line'} style:left="{pc(b)}%"></div>
+    {#if p.bars.includes(b) || (view.trace && b === 4)}<div class="bar" style:left="{pc(b)}%"></div>{/if}
     <em class={{ one: b % p.meter === 0 }} style:left="{pc(b)}%">{(b % p.meter) + 1}</em>
   {/each}
   {#if view.trace}
     {#each view.trace as t, i (i)}<s style:left="{pc(t)}%"></s>{/each}
   {:else}
     {#each p.notes as n, i (i)}
-      <svg viewBox="0 6 34 52" style:left="calc({pc(n.at)}% + 2px)">
+      <svg viewBox="0 6 34 52" style:left="calc({pc(n.at)}% - 3px)">
         {#if n.rest}
           <path transform="translate(8 30) scale(.04 -.04)" fill="var(--score-note)" d={g[`r${n.kind}`]} />
           {#if n.kind === 'h'}<path d="M2 30H26" stroke="var(--score-line)" />{/if}
@@ -32,7 +32,7 @@
           {#if n.kind !== 'w'}<path d="M15.2 49V14" stroke="var(--score-note)" stroke-width="1.5" />{/if}
         {/if}
       </svg>
-      <b class={{ rest: n.rest, ok: verdicts[i] === 'ok', no: !!verdicts[i] && verdicts[i] !== 'ok' }} style:left="{pc(n.at)}%" style:width="calc({pc(n.len)}% - 4px)">{verdicts[i] === 'ok' ? '' : (verdicts[i] ?? '')}</b>
+      <b class={{ rest: n.rest, ok: verdicts[i] === 'ok', no: !!verdicts[i] && verdicts[i] !== 'ok' }} style:left="{pc(n.at)}%" style:width="calc({pc(n.len)}% - 9px)">{verdicts[i] === 'ok' ? '' : (verdicts[i] ?? '')}</b>
     {/each}
   {/if}
   {#if playhead !== null}<i style:transform="translateX({playhead * width}px)"></i>{/if}

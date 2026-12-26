@@ -3,7 +3,7 @@ import { cap, explainWrong, isWhite, noteName, plural, type Hand } from '../../c
 import { CLEAN_IN_ROW } from './plan';
 import type { Variant } from './steps';
 import type { KeyEvent } from '../../core/io/keys';
-import type { Activity, Result, Stage } from '../../core/stage/stage.svelte';
+import type { Activity, Finger, Result, Stage } from '../../core/stage/stage.svelte';
 
 const HANDS = { r: 'Правая рука', l: 'Левая рука' } as const;
 
@@ -20,6 +20,8 @@ export class DrillActivity implements Activity {
   private notes: DrillNote[];
   private force: number[] = [];
   private over = false;
+  /** ошибся: до верной ноты на лаке стоит объяснение */
+  private lost = false;
   private skipLift = new Set<number>();
 
   constructor(
@@ -39,19 +41,26 @@ export class DrillActivity implements Activity {
     stage.clear();
     const lowest = Math.min(...this.notes.map((x) => x.n));
     stage.lo = lowest < 60 ? 48 : 60;
+    stage.names = 'marked';
+    stage.hand = this.variant.shared ? null : this.hand;
+    stage.introduce(this.title, this.about);
     this.begin();
-    stage.say(this.nextName(), this.fingerHint());
-    stage.actions = [{ label: 'Послушать', run: () => stage.play(this.notes.map((x) => [x.n]), this.variant.touch === 'single' ? 1.2 : 0.7) }];
+    stage.actions = [{ label: 'Послушать', edge: 'play', run: () => stage.play(this.notes.map((x) => [x.n]), this.variant.touch === 'single' ? 1.2 : 0.7) }];
   }
   private begin() {
     this.run = new DrillRun(this.notes, this.variant.touch);
-    this.stage.roll = this.notes;
     this.showNext();
   }
   private showNext() {
-    this.stage.rollPos = this.run.pos;
     const need = this.notes[this.run.pos];
-    this.stage.marks = need ? { [need.n]: need.hand === 'l' ? 'hint-l' : 'hint' } : {};
+    // подсказка уходит: сначала все пальцы, после первого чистого раза только следующий, после второго никаких
+    const seen = new Map<number, Finger>();
+    for (const x of [...this.notes.slice(this.run.pos), ...this.notes]) {
+      const next = x === need;
+      if (!seen.has(x.n)) seen.set(x.n, { n: x.n, hand: x.hand, finger: x.finger, next, gone: this.streak > 1 || (this.streak === 1 && !next) });
+    }
+    this.stage.fingers = [...seen.values()];
+    this.stage.marks = {};
   }
   private nextName() {
     const need = this.notes[this.run.pos];
@@ -74,16 +83,23 @@ export class DrillActivity implements Activity {
       this.skipLift.add(e.n);
       const need = this.notes[this.run.pos]!;
       const n = s.fold(e.n);
-      s.marks = { [need.n]: need.hand === 'l' ? 'hint-l' : 'hint', [n]: 'bad' };
+      this.lost = true;
+      this.streak = 0;
+      this.showNext();
+      s.marks = { [n]: 'bad' };
       s.say('Не эта', explainWrong(e.n, [need.n]) + (isWhite(e.n) ? '' : ' Белые клавиши стоят между чёрными.'));
       return;
     }
     if (step.kind === 'ok') {
-      if (force !== null) s.force = [...s.force, force / 127].slice(-10);
+      if (force !== null && this.variant.even) s.force = [...s.force, force / 127].slice(-10);
       this.showNext();
-      if (!this.run.finishedPressing) s.say(this.nextName(), this.fingerHint());
-      else if (this.variant.touch === 'single') s.say('Слушай', 'Держи, пока звук не начнёт таять. Потом отпусти.');
-      else s.say('Отпусти', 'Кисть мягко поднимается вместе с последней нотой.');
+      if (this.lost && !this.run.finishedPressing) s.say(this.nextName(), this.fingerHint());
+      this.lost = false;
+      if (!this.run.finishedPressing) return;
+      if (this.variant.touch === 'single') return s.say('Слушай', 'Держи, пока звук не начнёт таять. Потом отпусти.');
+      // последнюю ноту держат слишком долго: напомнить, что её отпускают
+      const run = this.run;
+      s.later(1500, () => run === this.run && !this.over && s.say('Отпусти', 'Кисть мягко поднимается вместе с последней нотой.'));
       return;
     }
     if (step.kind !== 'pass') return;

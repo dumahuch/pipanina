@@ -10,23 +10,18 @@ export class LettersLesson extends Lesson {
   trick = 'Запомни три буквы: C это до, F это фа, G это соль. Остальные стоят рядом по алфавиту.';
   private target = -1;
 
-  private dots() {
-    const s = this.stage;
-    s.dots = Array.from({ length: 20 }, (_, i) => s.lo + i).filter(isWhite).map((n) => ({ n, text: letter(n, s.german) }));
-  }
   protected look() {
     this.stage.lo = 60;
-    this.stage.names = 'syllables';
+    this.stage.names = 'all';
     this.lookKey(60);
   }
   protected lookKey(raw: number) {
     const s = this.stage;
     let n = s.fold(raw);
     if (!isWhite(n)) n--;
-    this.dots();
-    s.marks = { [n]: 'on' };
+    s.marks = { [n]: n < 60 ? 'lo' : 'on' };
     s.say(`${cap(noteName(n))}, ${letter(n, s.german)}`, n % 12 === 9 ? 'Отсюда начинается алфавит: дальше вправо идут следующие буквы.' : 'Та же клавиша, два имени.');
-    s.actions = [{ label: 'Показать порядок букв', run: () => s.play([69, 71, 72, 74, 76, 77, 79].map((k) => [k]), 0.6) }];
+    s.actions = [{ label: 'Послушать по алфавиту', edge: 'play', run: () => s.play([69, 71, 72, 74, 76, 77, 79].map((k) => [k]), 0.6) }];
   }
   protected ask() {
     const s = this.stage;
@@ -35,7 +30,6 @@ export class LettersLesson extends Lesson {
     while (d === this.target) d = Math.floor(Math.random() * 7);
     this.target = d;
     s.marks = {};
-    s.dots = [];
     s.actions = [];
     s.say(letter(natural(d), s.german), 'Нажми эту ноту, октава любая.');
   }

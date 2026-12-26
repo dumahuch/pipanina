@@ -5,7 +5,10 @@
   import { ghosts, keys, type KeyEvent } from '../../core/io/keys';
   import { inProgram, midi } from '../../core/io/midi.svelte';
   import * as sound from '../../core/io/sound';
-  import Keyboard from '../../core/stage/Keyboard.svelte';
+  import Seat from '../../core/stage/Seat.svelte';
+  import { Stage } from '../../core/stage/stage.svelte';
+
+  const stage = new Stage();
 
   type Step = 'connect' | 'low' | 'high' | 'pedal' | 'own' | 'plays' | 'done';
   let step = $state<Step>('connect');
@@ -109,21 +112,18 @@
       await navigator.clipboard.writeText(report);
       copied = 'Скопировано. Вставь этот текст в наш чат.';
     } catch {
-      copied = 'Не вышло скопировать. Выдели текст ниже и скопируй его сам.';
+      copied = 'Не вышло скопировать. Нажми на текст ниже и скопируй его сам.';
     }
   }
   onMount(() => keys.on(heard));
 </script>
 
-<main class="work check">
-  <div class="head">
-    <h1>{step === 'done' ? 'Пианино готово' : 'Подключаем пианино'}</h1>
-    {#if step !== 'done'}<p>Подойдёт любое пианино или клавиатура с MIDI. Шаг {ORDER.indexOf(step) + 1} из {ORDER.length}.</p>{/if}
-  </div>
-
-  <div class="read"><div aria-live="polite">
+<Seat {stage} label={step === 'done' ? 'Пианино готово' : 'Подключаем пианино'}>
+  {#snippet left()}<button onclick={() => app.go({ name: 'home' })}>На главную</button>{/snippet}
+  {#snippet right()}{step === 'done' ? 'Пианино готово' : `Шаг ${ORDER.indexOf(step) + 1} из ${ORDER.length}`}{/snippet}
+  <div class="phrase long" aria-live="polite">
     {#if step === 'connect'}
-      <div class="big">Соедини кабелем USB и включи</div>
+      <h1>Соедини кабелем USB и включи</h1>
       <p>
         {#if midi.state === 'asking'}Браузер спросит разрешение на MIDI вверху окна. Нажми «Разрешить».
         {:else if midi.state === 'none'}Пианино пока не видно. Проверь кабель: некоторые умеют только заряжать. Включи инструмент, я замечу его сам. Если не помогло, поищи на сайте производителя драйвер USB для своей модели.
@@ -132,35 +132,34 @@
         {:else if midi.state === 'unsupported'}Этот браузер не умеет слушать пианино. На компьютере открой приложение в Chrome или Edge. На телефоне можно играть по экранным клавишам.
         {:else}Потом нажми кнопку.{/if}
       </p>
-    {:else if step === 'low'}<div class="big">Нажми самую левую клавишу</div><p>{note || 'Так приложение узнает, сколько у тебя клавиш.'}</p>
-    {:else if step === 'high'}<div class="big">Теперь самую правую</div><p>{note}</p>
-    {:else if step === 'pedal'}<div class="big">Нажми правую педаль</div><p>Если педали нет, просто пропусти.</p>
-    {:else if step === 'own'}<div class="big">Поиграй: тихо, громко, несколько клавиш</div><p>Звук идёт из самого пианино или наушников, включённых в него?</p>
-    {:else if step === 'plays'}<div class="big">Теперь пусть сыграет само</div><p>Нажми «Сыграть». Должны прозвучать до, ми, соль из пианино.</p>
-    {:else}<div class="big">{midi.inputs[0]}</div><p>{count(hi - lo + 1, 'клавиша', 'клавиши', 'клавиш')}, {pedal ? 'педаль есть' : 'без педали'}. Примеры {plays ? 'играет само пианино' : 'звучат из компьютера'}.</p>{/if}
-  </div></div>
+    {:else if step === 'low'}<h1>Нажми самую левую клавишу</h1><p>{note || 'Так приложение узнает, сколько у тебя клавиш.'}</p>
+    {:else if step === 'high'}<h1>Теперь самую правую</h1><p>{note}</p>
+    {:else if step === 'pedal'}<h1>Нажми правую педаль</h1><p>Если педали нет, просто пропусти.</p>
+    {:else if step === 'own'}<h1>Поиграй: тихо, громко, несколько клавиш</h1><p>Звук идёт из самого пианино или наушников, включённых в него?</p>
+    {:else if step === 'plays'}<h1>Теперь пусть сыграет само</h1><p>Нажми «Сыграть». Должны прозвучать до, ми, соль из пианино.</p>
+    {:else}<h1>{midi.inputs[0]}</h1><p>{count(hi - lo + 1, 'клавиша', 'клавиши', 'клавиш')}, {pedal ? 'педаль есть' : 'без педали'}. Примеры {plays ? 'играет само пианино' : 'звучат из компьютера'}.</p>{/if}
+  </div>
 
   <div class="actions">
-    {#if step === 'connect'}<button class="go" disabled={midi.state === 'asking'} onclick={() => void connect()}>{midi.state === 'off' ? 'Подключить' : 'Попробовать снова'}</button>
-    {:else if step === 'low' || step === 'high'}<button onclick={() => ((lo = 21), (hi = 108), (step = 'pedal'))}>Пропустить</button>
-    {:else if step === 'pedal'}<button onclick={() => (step = 'own')}>Педали нет</button>
+    {#if step === 'connect'}<button class="press" disabled={midi.state === 'asking'} onclick={() => void connect()}>{midi.state === 'off' ? 'Подключить' : 'Попробовать снова'}</button>
+    {:else if step === 'low' || step === 'high'}<button class="word" onclick={() => ((lo = 21), (hi = 108), (step = 'pedal'))}>Пропустить</button>
+    {:else if step === 'pedal'}<button class="word" onclick={() => (step = 'own')}>Педали нет</button>
     {:else if step === 'own'}
-      <button class="go" onclick={() => ((own = true), (step = 'plays'))}>Да, из пианино</button>
-      <button onclick={() => ((own = false), finish(false))}>Нет, тишина</button>
+      <button class="press" onclick={() => ((own = true), (step = 'plays'))}>Да, из пианино</button>
+      <button class="word" onclick={() => ((own = false), finish(false))}>Нет, тишина</button>
     {:else if step === 'plays'}
       {#if midi.canPlay}
-        <button class="go" onclick={test}>Сыграть</button>
-        <button onclick={() => finish(true)}>Слышно из пианино</button>
-        <button onclick={() => finish(false)}>Не слышно</button>
-      {:else}<button class="go" onclick={() => finish(false)}>Этот инструмент так не умеет, дальше</button>{/if}
+        <button class="press" onclick={test}>Сыграть</button>
+        <button class="word" onclick={() => finish(true)}>Слышно из пианино</button>
+        <button class="word" onclick={() => finish(false)}>Не слышно</button>
+      {:else}<button class="press" onclick={() => finish(false)}>Этот инструмент так не умеет, дальше</button>{/if}
     {:else}
-      <button class="go" onclick={() => app.go({ name: 'home' })}>К занятиям</button>
-      <button onclick={() => void copy()}>Скопировать отчёт</button>
-      <button onclick={() => (step = 'low')}>Проверить заново</button>
+      <button class="press" onclick={() => app.go({ name: 'home' })}>К занятиям</button>
+      <button class="word" onclick={() => void copy()}>Скопировать отчёт</button>
+      <button class="word" onclick={() => (step = 'low')}>Проверить заново</button>
     {/if}
   </div>
   {#if copied}<p class="soft" role="status">{copied}</p>{/if}
-  {#if step === 'done'}<pre>{report}</pre>{/if}
-  <p class="soft last">{last}{midi.error ? ` Ответ системы: ${midi.error}` : ''}</p>
-  <Keyboard lo={60} />
-</main>
+  {#if step === 'done'}<pre class="report">{report}</pre>{/if}
+  <p class="soft small last">{last}{midi.error ? ` Ответ системы: ${midi.error}` : ''}</p>
+</Seat>

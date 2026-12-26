@@ -43,6 +43,9 @@ export class RhythmLesson extends Lesson {
     const s = this.stage;
     s.marks = {};
     s.playhead = null;
+    s.free = true;
+    s.hand = 'r';
+    s.names = 'none';
     s.lane = { pattern: parsePattern(this.current) };
   }
   protected look() {
@@ -56,8 +59,8 @@ export class RhythmLesson extends Lesson {
       this.look();
     };
     s.actions = [
-      { label: 'Послушать', primary: true, run: () => this.run(false) },
-      { label: 'Сыграть самому', run: () => this.run(true) },
+      { label: 'Послушать', edge: 'play', run: () => this.run(false) },
+      { label: 'Сыграть самому', primary: true, run: () => this.run(true) },
       ...(this.t.patterns.length > 1 ? this.t.patterns.map((p) => ({ label: p.tab, on: p === this.current, run: again(() => (this.current = p)) })) : []),
       ...TEMPO.map((x) => ({ label: x.label, on: x.bpm === this.bpm, run: again(() => (this.bpm = x.bpm)) })),
     ];
@@ -84,6 +87,7 @@ export class RhythmLesson extends Lesson {
     const s = this.stage;
     s.stopAll();
     this.draw();
+    s.free = !record;
     s.actions = [{ label: 'Остановить', run: () => this.halt() }];
     s.whenReady(() => this.count(record));
   }
@@ -100,7 +104,7 @@ export class RhythmLesson extends Lesson {
     s.everyFrame((now) => {
       const at = (now - t0) / beat;
       const word = cap(COUNT[((Math.floor(Math.min(at, p.beats - 0.01)) % p.meter) + p.meter) % p.meter]!);
-      const hint = at < 0 ? (record ? 'Это счёт. Потом начинаешь ты.' : 'Счёт перед началом.') : record ? 'Нажимай в начале каждой светлой полосы и держи до её конца.' : 'Каждая полоса это один звук: где началась, там нажали.';
+      const hint = at < 0 ? (record ? 'Это счёт. Потом начинаешь ты.' : 'Счёт перед началом.') : record ? 'Нажимай у светлой черты и держи, пока тянется струна.' : 'Каждый отрезок струны это один звук: где начался, там нажали.';
       if (word + hint !== shown) s.say(word, hint);
       shown = word + hint;
       if (at >= 0) s.playhead = Math.min(1, at / p.beats);
@@ -114,10 +118,11 @@ export class RhythmLesson extends Lesson {
     const s = this.stage;
     this.taps = null;
     s.playhead = null;
+    s.free = true;
     s.lane = { pattern: parsePattern(this.current), verdicts: r.verdicts };
     const bad = r.verdicts.filter((v) => v !== 'ok').length;
     const ok = !bad && !r.extra;
-    const long = r.short ? ' Долгую ноту отпускаешь рано: держи её до конца полосы.' : '';
+    const long = r.short ? ' Долгую ноту отпускаешь рано: держи её, пока тянется струна.' : '';
     if (ok && this.mode === 'test') return this.won('Ровно, всё на месте', long.trim());
     if (!ok) this.clean = false;
     s.say(
@@ -154,7 +159,7 @@ export const PULSE: RhythmText = {
   id: 'puls',
   tab: 'Ровный пульс',
   title: 'Четверть это один удар пульса',
-  about: 'Полоса показывает время слева направо. Цифры под ней это счёт, сильный удар отмечен жёлтым.',
+  about: 'Струна показывает время слева направо. Цифры под ней это счёт, сильный удар ярче остальных.',
   patterns: [{ title: 'Четверти', tab: 'Четверти', meter: 4, score: 'q q q q | q q q q', say: 'Одна нота на каждый счёт. Чёрная головка с палочкой это четверть.' }],
   remember: 'Пульс не ускоряется и не замедляется, как шаги при спокойной ходьбе. Четверть длится один шаг.',
   trick: 'Считай вслух: раз, два, три, четыре. Голос держит пульс ровнее, чем счёт про себя.',
@@ -162,8 +167,8 @@ export const PULSE: RhythmText = {
 export const LENGTHS: RhythmText = {
   id: 'dlitelnosti',
   tab: 'Половинная и пауза',
-  title: 'Длина полосы это длина звука',
-  about: 'Половинная звучит два счёта, четверть один. Пунктиром показана пауза: счёт идёт, а звука нет.',
+  title: 'Длина струны это длина звука',
+  about: 'Половинная звучит два счёта, четверть один. Пауза это голая тонкая струна: счёт идёт, а звука нет.',
   patterns: [
     { title: 'Половинные и четверти', tab: 'Без пауз', meter: 4, score: 'q q h | h h', say: 'Пустая головка с палочкой это половинная, она держится два счёта.' },
     { title: 'Наоборот', tab: 'Наоборот', meter: 4, score: 'h q q | q q h', say: 'Те же ноты, другой порядок.' },

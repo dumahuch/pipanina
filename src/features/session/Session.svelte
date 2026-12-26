@@ -8,10 +8,14 @@
   import { Stage, type Activity } from '../../core/stage/stage.svelte';
   import { advance, buildSession, GROUPS, type Group, type Segment } from './plan';
   import { stepById } from './steps';
-  import { count, type Hand } from '../../core/music/notes';
+  import { cap, count, type Hand } from '../../core/music/notes';
   import { keys } from '../../core/io/keys';
   import { allSessions, type SessionRecord } from '../../core/io/store';
-  import { Lesson, LessonHead, makeLesson } from '../lessons';
+  import { midi } from '../../core/io/midi.svelte';
+  import { edgePress } from '../../core/stage/edges';
+  import Royal from '../../core/stage/Royal.svelte';
+  import Seat from '../../core/stage/Seat.svelte';
+  import { Lesson, LessonView, makeLesson } from '../lessons';
   import StageView from '../../core/stage/StageView.svelte';
 
   const stage = new Stage();
@@ -38,7 +42,6 @@
   let pain = $state(false);
   let ready = $state(saved?.ready ?? false);
   let activity = $state.raw<Activity | null>(null);
-  let mode = $state<'look' | 'test'>('look');
   let expired = $state(false);
   let spent = 0;
   let best: Record<Hand, number> = saved?.best ?? { r: 0, l: 0 };
@@ -74,6 +77,14 @@
   const segment = $derived(plan[index]);
   const groups = $derived(GROUPS.filter((g) => plan.some((s) => s.group === g.id)));
   const groupSec = (id: Group) => plan.filter((s) => s.group === id).reduce((a, s) => a + s.sec, 0);
+  /** какая доля раздела уже пройдена, 0..1 */
+  const groupDone = $derived.by(() => {
+    if (!segment) return 0;
+    const before = plan.slice(0, index).filter((s) => s.group === segment.group).reduce((a, s) => a + s.sec, 0);
+    return Math.min(1, (before + segment.sec - left) / groupSec(segment.group));
+  });
+  /** справа у края клавиш: следующий вопрос, а когда время вышло, следующая часть */
+  const onward = $derived((!expired && stage.next) || { label: 'Дальше', run: next });
   const groupAt = $derived(groups.findIndex((g) => g.id === segment?.group));
 
   function make(s: Segment): Activity {
@@ -124,7 +135,6 @@
     left = plan[index]!.sec;
     expired = false;
     paused = false;
-    mode = 'look';
     activity = make(plan[index]!);
     activity.start(stage);
     bookmark();
@@ -148,10 +158,6 @@
     close();
     finish();
   }
-  const setMode = (m: 'look' | 'test') => {
-    mode = m;
-    if (activity instanceof Lesson) activity.setMode(m);
-  };
   function feel(text: string) {
     record.feeling = text;
     save();
@@ -182,7 +188,8 @@
     const hidden = () => document.hidden && bookmark(true);
     document.addEventListener('visibilitychange', hidden);
     const off = keys.on((e) => {
-      if (!paused && !over) activity?.key(e);
+      if (paused || over || edgePress(e, stage, stage.example, onward)) return;
+      activity?.key(e);
     });
     let before = performance.now();
     const clock = setInterval(() => {
@@ -216,59 +223,65 @@
 </script>
 
 {#if over}
-  <main class="home done">
-    {#if pain}
-      <h1>На сегодня хватит</h1>
-      <p class="lead">Боль означает стоп. Дай рукам отдохнуть, а в следующий раз играй тише и короче. Если рука немеет, отекает, слабеет или боль не проходит, нужен врач.</p>
-    {:else}
-      <h1>Занятие закончено</h1>
-      <p class="lead">За инструментом: {count(Math.max(1, Math.round(record.sec / 60)), 'минута', 'минуты', 'минут')}.</p>
-    {/if}
-    <ul class="summary">
-      {#if handSum.passes}<li><b>Руки</b><span>{count(handSum.passes, 'повтор', 'повтора', 'повторов')}, чисто {handSum.clean}</span></li>{/if}
-      {#each record.parts.filter((x) => x.data.passes === undefined) as p, i (i)}
-        <li>
-          <b>{p.title}</b>
-          <span>{p.data.asked ? `верно ${p.data.right} из ${p.data.asked}` : p.data.notes ? count(p.data.notes, 'нота', 'ноты', 'нот') : 'без проверки'}</span>
-        </li>
-      {/each}
-    </ul>
-    {#if !pain}
-      <h2>Как руки?</h2>
-      <div class="actions">
-        {#each ['Свободные', 'Немного устали', 'Тяжело'] as f (f)}<button aria-pressed={record.feeling === f} onclick={() => feel(f)}>{f}</button>{/each}
-      </div>
-      <h2>В следующий раз</h2>
-      <div class="actions">
-        {#if ready && stepId < 6}
-          <button class="go" onclick={() => choose(stepId + 1)}>Шаг {stepId + 1}: {stepById(stepId + 1).title.toLowerCase()}</button>
-          <button onclick={() => choose(stepId)}>Повторить шаг {stepId}</button>
-        {:else}
-          <button class="go" onclick={() => choose(stepId)}>Продолжить шаг {stepId}</button>
-        {/if}
-      </div>
-      <p class="soft">{ready ? (stepId < 6 ? 'Все упражнения шага вышли чисто три раза подряд. Если рукам удобно, можно дальше.' : 'Первая ступень для рук пройдена. Руки вместе будут на ступени 2.') : 'Один шаг может занять одно занятие или неделю, это нормально.'}</p>
-    {:else}
-      <div class="actions"><button class="go" onclick={() => choose(stepId)}>На главную</button></div>
-    {/if}
+  <main class="above done">
+    <Royal lit={[0, 7]} />
+    <div class="side">
+      {#if pain}
+        <h1>На сегодня хватит</h1>
+        <p>Боль означает стоп. Дай рукам отдохнуть, а в следующий раз играй тише и короче. Если рука немеет, отекает, слабеет или боль не проходит, нужен врач.</p>
+      {:else}
+        <h1>{cap(count(Math.max(1, Math.round(record.sec / 60)), 'минута', 'минуты', 'минут'))}</h1>
+      {/if}
+      <ul class="facts summary">
+        {#if handSum.passes}<li><b>Руки</b><span>{count(handSum.passes, 'повтор', 'повтора', 'повторов')}, чисто {handSum.clean}</span></li>{/if}
+        {#each record.parts.filter((x) => x.data.passes === undefined) as p, i (i)}
+          <li>
+            <b>{p.title}</b>
+            <span>{p.data.asked ? `верно ${p.data.right} из ${p.data.asked}` : p.data.notes ? count(p.data.notes, 'нота', 'ноты', 'нот') : 'без проверки'}</span>
+          </li>
+        {/each}
+      </ul>
+      {#if !pain}
+        <h2>Как руки?</h2>
+        <div class="words">
+          {#each ['Свободные', 'Немного устали', 'Тяжело'] as f (f)}<button aria-pressed={record.feeling === f} onclick={() => feel(f)}>{f}</button>{/each}
+        </div>
+        <p class="soft small">{ready ? (stepId < 6 ? 'Все упражнения шага вышли чисто три раза подряд. Если рукам удобно, можно дальше.' : 'Первая ступень для рук пройдена. Руки вместе будут на ступени 2.') : 'Один шаг может занять одно занятие или неделю, это нормально.'}</p>
+        <div class="actions">
+          {#if ready && stepId < 6}
+            <button class="press" onclick={() => choose(stepId + 1)}>Шаг {stepId + 1}: {stepById(stepId + 1).title.toLowerCase()}</button>
+            <button class="word" onclick={() => choose(stepId)}>Повторить шаг {stepId}</button>
+          {:else}
+            <button class="press" onclick={() => choose(stepId)}>Готово</button>
+          {/if}
+        </div>
+      {:else}
+        <button class="press" onclick={() => choose(stepId)}>На главную</button>
+      {/if}
+    </div>
   </main>
 {:else if segment && activity}
-  <nav class="line" aria-label="Ход занятия">
-    {#each groups as g, i (g.id)}
-      <span class={{ past: i < groupAt, now: i === groupAt }} style:flex-grow={Math.max(2.4, groupSec(g.id) / 60)}>{g.title}</span>
-    {/each}
-  </nav>
-  <main class="work">
-    <div class="bar">
-      <output class={{ late: expired }}>{expired ? 'Время вышло' : clockText}</output>
-      <button class="quiet" aria-pressed={paused} onclick={pause}>{paused ? 'Дальше играть' : 'Пауза'}</button>
-      <button class={['quiet', { go: expired }]} onclick={(e) => e.detail < 2 && next()}>Следующая часть ›</button>
-    </div>
-    <!-- на паузе кнопки и клавиши не отвечают -->
-    <div class="through" inert={paused}>
-    {#if activity instanceof Lesson}<LessonHead lesson={activity} {mode} {setMode} />
-    {:else}<div class="head"><h1>{activity.title}</h1><p>{activity.about}</p></div>{/if}
-    <StageView {stage} />
-    </div>
-  </main>
+  <Seat {stage} label={activity.title} {paused} play={stage.example} next={onward}>
+    {#snippet line()}
+      <div class="line" aria-hidden="true">
+        {#each groups as g, i (g.id)}
+          <i style:flex-grow={groupSec(g.id)}><b style:transform="scaleX({i < groupAt ? 1 : i === groupAt ? groupDone : 0})"></b></i>
+        {/each}
+      </div>
+    {/snippet}
+    {#snippet left()}
+      <button onclick={() => app.go({ name: 'home' })}>На главную</button>
+      <button aria-pressed={paused} onclick={pause}>Пауза</button>
+    {/snippet}
+    {#snippet right()}
+      {#if app.piano && !midi.connected}<span class="warn">Пианино отключилось</span>{/if}
+      <span>{groups[groupAt]?.title}</span> <output>{expired ? 'Время вышло' : clockText}</output>
+    {/snippet}
+    {#if paused}
+      <div class="phrase"><h1>Пауза</h1><p>Время стоит. Опусти руки.</p></div>
+      <div class="actions"><button class="press" onclick={pause}>Дальше играть</button></div>
+    {:else if activity instanceof Lesson}
+      {#key activity}<LessonView lesson={activity} {stage} />{/key}
+    {:else}<StageView {stage} />{/if}
+  </Seat>
 {/if}

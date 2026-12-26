@@ -1,5 +1,5 @@
 /** Что уроки показывают другим функциям приложения. */
-export { default as LessonHead } from './LessonHead.svelte';
+export { default as LessonView } from './LessonView.svelte';
 export { default as LessonScreen } from './LessonScreen.svelte';
 export { Lesson } from './lesson';
 

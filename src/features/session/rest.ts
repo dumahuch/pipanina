@@ -3,7 +3,7 @@ import type { Activity, Result, Stage } from '../../core/stage/stage.svelte';
 /** Отдых между порциями и проверка, не зажата ли рука. Этого программа сама не видит, поэтому спрашивает. */
 export class RestActivity implements Activity {
   title = 'Руки вниз';
-  about = 'Опусти руки вдоль тела и сделай три спокойных вдоха.';
+  about = 'Опусти руки вдоль тела и сделай три спокойных вдоха. Дальше начнётся само.';
   tight = false;
   private stage!: Stage;
   private asking = false;
@@ -18,7 +18,8 @@ export class RestActivity implements Activity {
   start(stage: Stage) {
     this.stage = stage;
     stage.clear();
-    stage.say('Отдыхай', this.askFreedom ? 'Проверка будет после отдыха.' : 'Следующая порция начнётся сама.');
+    stage.dim = true;
+    stage.introduce(this.title, this.about);
     stage.actions = [{ label: 'Рука болит', run: this.onPain }];
   }
   timeUp() {
@@ -28,6 +29,8 @@ export class RestActivity implements Activity {
       return true;
     }
     this.asking = true;
+    // клавиши нужны: пробу делают на ноте
+    this.stage.dim = false;
     this.stage.say('Кисть свободна?', 'Возьми любую ноту, держи её и слегка покачай кистью вверх и вниз.');
     this.stage.actions = [
       { label: 'Качается', primary: true, run: this.onEnd },
@@ -54,7 +57,8 @@ export class BreakActivity implements Activity {
   constructor(private readonly onEnd: () => void) {}
   start(stage: Stage) {
     stage.clear();
-    stage.say('Перерыв', 'Продолжим, когда вернёшься.');
+    stage.dim = true;
+    stage.introduce(this.title, this.about);
     stage.actions = [{ label: 'Продолжить занятие', primary: true, run: this.onEnd }];
   }
   key() {}

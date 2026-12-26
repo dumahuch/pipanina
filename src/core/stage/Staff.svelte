@@ -38,19 +38,19 @@
     return { heads, bars, width: single ? 220 : x + 4 };
   });
   const color = (i: number) =>
-    single ? 'var(--score-right)' : view.pos === undefined || i > view.pos ? 'var(--score-note)' : i < view.pos ? 'var(--score-done)' : view.clef === 'g' ? 'var(--score-right)' : 'var(--score-left)';
+    single ? (view.clef === 'g' ? 'var(--score-right)' : 'var(--score-left)') : view.pos === undefined || i > view.pos ? 'var(--score-note)' : i < view.pos ? 'var(--score-done)' : view.clef === 'g' ? 'var(--score-right)' : 'var(--score-left)';
 </script>
 
 {#snippet glyph(name: string, x: number, y: number, fill = 'var(--score-note)')}
   <path transform="translate({x} {y}) scale({Z} {-Z})" {fill} d={(glyphs as Record<string, string>)[name]} />
 {/snippet}
 
-<svg class={['staff', { single }]} viewBox="0 {top} {drawn.width} 96" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Нотный стан">
+<svg class={['staff', { single }]} viewBox="0 {top} {drawn.width} 96" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Нотный стан">
   {#if view.pos !== undefined && drawn.heads[view.pos]}
     <rect x={drawn.heads[view.pos]!.x - 7} y={top + 2} width="28" height="92" rx="4" fill="var(--score-now)" />
   {/if}
   {#each [0, 2, 4, 6, 8] as k (k)}
-    <path d="M4 {Y(low + k)}H{drawn.width - 4}" stroke={view.anchor === low + k ? 'var(--steel)' : 'var(--score-line)'} stroke-width={view.anchor === low + k ? 2.6 : 1.1} />
+    <path d="M4 {Y(low + k)}H{drawn.width - 4}" stroke={view.anchor === low + k ? 'var(--light)' : 'var(--score-line)'} stroke-width={view.anchor === low + k ? 2.6 : 1.1} />
   {/each}
   {@render glyph(view.clef === 'g' ? 'clef' : 'fclef', 8, Y(low + (view.clef === 'g' ? 2 : 6)))}
   {#if view.meter}{@render glyph(`t${view.meter}`, 46, Y(low + 6))}{@render glyph('t4', 46, Y(low + 2))}{/if}
