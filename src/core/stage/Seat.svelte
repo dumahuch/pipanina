@@ -16,8 +16,12 @@
     play?: Action;
     next?: Action;
     paused?: boolean;
+    /** что лежит на лаке позади слов: падающие струны */
+    behind?: Snippet;
+    /** особый вид экрана */
+    kind?: string;
   }
-  const { stage, label, left, right, line, children, play, next, paused = false }: Props = $props();
+  const { stage, label, left, right, line, children, play, next, paused = false, behind, kind }: Props = $props();
 
   function arrow(e: KeyboardEvent) {
     if (paused || e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.target as HTMLElement).closest?.('input,textarea,pre')) return;
@@ -32,15 +36,16 @@
 
 <svelte:window onkeydown={arrow} />
 
-<main class={['seat', { dim: stage.dim }]} aria-label={label}>
+<main class={['seat', kind, { dim: stage.dim }]} aria-label={label}>
   <div class="lacquer"></div>
   <!-- на паузе кнопки и клавиши не отвечают -->
   <div class="through" inert={paused}><Board {stage} /></div>
   {#if stage.dim}<div class="breath"></div>{/if}
+  {@render behind?.()}
   {@render line?.()}
   <div class="top">
     <div class="words">{@render left()}</div>
-    <Overview outside={stage.outside} />
+    <Overview outside={stage.outside} shift={stage.shift} />
     <div class="now">{@render right?.()}</div>
   </div>
   <div class="say">{@render children()}</div>

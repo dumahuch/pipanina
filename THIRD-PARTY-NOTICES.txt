@@ -208,20 +208,84 @@ svelte 5.63.0 (MIT)
 
 Тексты лицензий: 2, 3
 
+opensheetmusicdisplay 3.0.0 (BSD-3-Clause)
+
+Тексты лицензий: 4
+
+typescript-collections 1.3.3 (MIT)
+
+Тексты лицензий: 5
+
+jszip 3.10.2 ((MIT OR GPL-3.0-or-later))
+
+Тексты лицензий: 6
+
+pako 1.0.11 ((MIT AND Zlib))
+
+Тексты лицензий: 7
+
+lie 3.3.0 (MIT)
+
+Отдельного файла лицензии в пакете нет, условия по названию лицензии (тексты ниже).
+
+immediate 3.0.6 (MIT)
+
+Тексты лицензий: 8
+
+setimmediate 1.0.5 (MIT)
+
+Тексты лицензий: 9
+
+readable-stream 2.3.8 (MIT)
+
+Тексты лицензий: 10
+
+core-util-is 1.0.3 (MIT)
+
+Тексты лицензий: 11
+
+inherits 2.0.4 (ISC)
+
+Тексты лицензий: 12
+
+isarray 1.0.0 (MIT)
+
+Отдельного файла лицензии в пакете нет, условия по названию лицензии (тексты ниже).
+
+process-nextick-args 2.0.1 (MIT)
+
+Отдельного файла лицензии в пакете нет, условия по названию лицензии (тексты ниже).
+
+safe-buffer 5.1.2 (MIT)
+
+Тексты лицензий: 13
+
+string_decoder 1.1.1 (MIT)
+
+Тексты лицензий: 10
+
+util-deprecate 1.0.2 (MIT)
+
+Тексты лицензий: 14
+
+vexflow 1.2.93 (MIT)
+
+Тексты лицензий: 15
+
 adler2 2.0.1 (0BSD OR MIT OR Apache-2.0)
 Авторы: Jonas Schievink <jonasschievink@gmail.com>, oyvindln <oyvindln@users.noreply.github.com>
 https://github.com/oyvindln/adler2
-Тексты лицензий: 4, 5, 6
+Тексты лицензий: 16, 17, 18
 
 aho-corasick 1.1.5 (Unlicense OR MIT)
 Авторы: Andrew Gallant <jamslam@gmail.com>
 https://github.com/BurntSushi/aho-corasick
-Тексты лицензий: 7, 8
+Тексты лицензий: 19, 20
 
 alloc-no-stdlib 3.0.0 (BSD-3-Clause)
 Авторы: Daniel Reiter Horn <danielrh@dropbox.com>
 https://github.com/dropbox/rust-alloc-no-stdlib
-Тексты лицензий: 9
+Тексты лицензий: 21
 
 alloc-stdlib 0.3.0 (BSD-3-Clause)
 Авторы: Daniel Reiter Horn <danielrh@dropbox.com>
@@ -231,572 +295,572 @@ https://github.com/dropbox/rust-alloc-no-stdlib
 anyhow 1.0.105 (MIT OR Apache-2.0)
 Авторы: David Tolnay <dtolnay@gmail.com>
 https://github.com/dtolnay/anyhow
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 base64 0.23.1 (MIT OR Apache-2.0)
 Авторы: Marshall Pierce <marshall@mpierce.org>
 https://github.com/marshallpierce/rust-base64
-Тексты лицензий: 10, 11
+Тексты лицензий: 22, 23
 
 bit-set 0.11.1 (Apache-2.0 OR MIT)
 Авторы: Alexis Beingessner <a.beingessner@gmail.com>
 https://github.com/contain-rs/bit-vec
-Тексты лицензий: 10, 12
+Тексты лицензий: 22, 24
 
 bit-vec 0.10.2 (Apache-2.0 OR MIT)
 Авторы: Alexis Beingessner <a.beingessner@gmail.com>
 https://github.com/contain-rs/bit-vec
-Тексты лицензий: 10, 12
+Тексты лицензий: 22, 24
 
 bitflags 2.13.2 (MIT OR Apache-2.0)
 Авторы: The Rust Project Developers
 https://github.com/bitflags/bitflags
-Тексты лицензий: 10, 13
+Тексты лицензий: 22, 25
 
 block-buffer 0.12.3 (MIT OR Apache-2.0)
 Авторы: RustCrypto Developers
 https://github.com/RustCrypto/utils
-Тексты лицензий: 10, 14
+Тексты лицензий: 22, 26
 
 brotli 9.1.6 (BSD-3-Clause AND MIT)
 Авторы: Daniel Reiter Horn <danielrh@dropbox.com>, The Brotli Authors
 https://github.com/dropbox/rust-brotli
-Тексты лицензий: 9, 15
+Тексты лицензий: 21, 27
 
 brotli-decompressor 6.4.2 (BSD-3-Clause/MIT)
 Авторы: Daniel Reiter Horn <danielrh@dropbox.com>, The Brotli Authors
 https://github.com/dropbox/rust-brotli-decompressor
-Тексты лицензий: 9
+Тексты лицензий: 21
 
 byteorder 1.5.1 (Unlicense OR MIT)
 Авторы: Andrew Gallant <jamslam@gmail.com>
 https://github.com/BurntSushi/byteorder
-Тексты лицензий: 7, 8
+Тексты лицензий: 19, 20
 
 bytes 1.12.2 (MIT)
 Авторы: Carl Lerche <me@carllerche.com>, Sean McArthur <sean@seanmonstar.com>
 https://github.com/tokio-rs/bytes
-Тексты лицензий: 16
+Тексты лицензий: 28
 
 camino 1.2.6 (MIT OR Apache-2.0)
 Авторы: Without Boats <saoirse@without.boats>, Ashley Williams <ashley666ashley@gmail.com>, Steve Klabnik <steve@steveklabnik.com>, Rain <rain@sunshowers.io>
 https://github.com/camino-rs/camino
-Тексты лицензий: 6, 10
+Тексты лицензий: 18, 22
 
 cargo-platform 0.3.5 (MIT OR Apache-2.0)
 Авторы: 
 https://github.com/rust-lang/cargo
-Тексты лицензий: 5, 6
+Тексты лицензий: 17, 18
 
 cargo_metadata 0.23.1 (MIT)
 Авторы: Oliver Schneider <git-spam-no-reply9815368754983@oli-obk.de>
 https://github.com/oli-obk/cargo_metadata
-Тексты лицензий: 6
+Тексты лицензий: 18
 
 cfb 0.14.0 (MIT)
 Авторы: Matthew D. Steele <mdsteele@alum.mit.edu>
 https://github.com/mdsteele/rust-cfb
-Тексты лицензий: 17
+Тексты лицензий: 29
 
 cfg-if 1.0.5 (MIT OR Apache-2.0)
 Авторы: Alex Crichton <alex@alexcrichton.com>
 https://github.com/rust-lang/cfg-if
-Тексты лицензий: 10, 18
+Тексты лицензий: 22, 30
 
 const-oid 0.10.3 (Apache-2.0 OR MIT)
 Авторы: RustCrypto Developers
 https://github.com/RustCrypto/formats
-Тексты лицензий: 10, 19
+Тексты лицензий: 22, 31
 
 cookie 0.18.4 (MIT OR Apache-2.0)
 Авторы: Sergio Benitez <sb@sergio.bz>, Alex Crichton <alex@alexcrichton.com>
 https://github.com/SergioBenitez/cookie-rs
-Тексты лицензий: 20, 21
+Тексты лицензий: 32, 33
 
 cpufeatures 0.3.2 (MIT OR Apache-2.0)
 Авторы: RustCrypto Developers
 https://github.com/RustCrypto/utils
-Тексты лицензий: 10, 19
+Тексты лицензий: 22, 31
 
 crc32fast 1.5.6 (MIT OR Apache-2.0)
 Авторы: Sam Rijs <srijs@airpost.net>, Alex Crichton <alex@alexcrichton.com>
 https://github.com/srijs/rust-crc32fast
-Тексты лицензий: 22, 23
+Тексты лицензий: 34, 35
 
 crossbeam-channel 0.5.17 (MIT OR Apache-2.0)
 Авторы: 
 https://github.com/crossbeam-rs/crossbeam
-Тексты лицензий: 10, 24, 25
+Тексты лицензий: 22, 36, 37
 
 crossbeam-utils 0.8.23 (MIT OR Apache-2.0)
 Авторы: 
 https://github.com/crossbeam-rs/crossbeam
-Тексты лицензий: 10, 24
+Тексты лицензий: 22, 36
 
 crypto-common 0.2.2 (MIT OR Apache-2.0)
 Авторы: RustCrypto Developers
 https://github.com/RustCrypto/traits
-Тексты лицензий: 10, 26
+Тексты лицензий: 22, 38
 
 cssparser 0.38.0 (MPL-2.0)
 Авторы: Simon Sapin <simon.sapin@exyr.org>
 https://github.com/servo/rust-cssparser
-Тексты лицензий: 27
+Тексты лицензий: 39
 
 cssparser-macros 0.7.1 (MPL-2.0)
 Авторы: Simon Sapin <simon.sapin@exyr.org>
 https://github.com/servo/rust-cssparser
-Тексты лицензий: 27
+Тексты лицензий: 39
 
 ctor 1.0.15 (Apache-2.0 OR MIT)
 Авторы: Matt Mastracci <matthew@mastracci.com>
 https://github.com/mmastrac/linktime
-Тексты лицензий: 6, 22
+Тексты лицензий: 18, 34
 
 darling 0.24.1 (MIT)
 Авторы: Ted Driggs <ted.driggs@outlook.com>
 https://github.com/TedDriggs/darling
-Тексты лицензий: 28
+Тексты лицензий: 40
 
 darling_core 0.24.1 (MIT)
 Авторы: Ted Driggs <ted.driggs@outlook.com>
 https://github.com/TedDriggs/darling
-Тексты лицензий: 28
+Тексты лицензий: 40
 
 darling_macro 0.24.1 (MIT)
 Авторы: Ted Driggs <ted.driggs@outlook.com>
 https://github.com/TedDriggs/darling
-Тексты лицензий: 28
+Тексты лицензий: 40
 
 deranged 0.5.9 (MIT OR Apache-2.0)
 Авторы: Jacob Pratt <jacob@jhpratt.dev>
 https://github.com/jhpratt/deranged
-Тексты лицензий: 29, 30
+Тексты лицензий: 41, 42
 
 derive_more 2.1.1 (MIT)
 Авторы: Jelte Fennema <github-tech@jeltef.nl>
 https://github.com/JelteF/derive_more
-Тексты лицензий: 31
+Тексты лицензий: 43
 
 derive_more-impl 2.1.1 (MIT)
 Авторы: Jelte Fennema <github-tech@jeltef.nl>
 https://github.com/JelteF/derive_more
-Тексты лицензий: 31
+Тексты лицензий: 43
 
 digest 0.11.3 (MIT OR Apache-2.0)
 Авторы: RustCrypto Developers
 https://github.com/RustCrypto/traits
-Тексты лицензий: 10, 32
+Тексты лицензий: 22, 44
 
 dirs 7.0.0 (MIT OR Apache-2.0)
 Авторы: Simon Ochsenreither <simon@ochsenreither.de>
 https://codeberg.org/dirs/dirs-rs
-Тексты лицензий: 33, 34
+Тексты лицензий: 45, 46
 
 dirs-sys 0.5.0 (MIT OR Apache-2.0)
 Авторы: Simon Ochsenreither <simon@ochsenreither.de>
 https://github.com/dirs-dev/dirs-sys-rs
-Тексты лицензий: 33, 34
+Тексты лицензий: 45, 46
 
 displaydoc 0.2.7 (MIT OR Apache-2.0)
 Авторы: Jane Lusby <jlusby@yaah.dev>
 https://github.com/yaahc/displaydoc
-Тексты лицензий: 6, 10
+Тексты лицензий: 18, 22
 
 dom_query 0.30.1 (MIT)
 Авторы: niklak <morgenpurple@gmail.com>, importcjj <importcjj@gmail.com>
 https://github.com/niklak/dom_query
-Тексты лицензий: 35
+Тексты лицензий: 47
 
 dpi 0.1.2 (Apache-2.0 AND MIT)
 Авторы: 
 https://github.com/rust-windowing/winit
-Тексты лицензий: 22, 36
+Тексты лицензий: 34, 48
 
 dtoa 1.0.11 (MIT OR Apache-2.0)
 Авторы: David Tolnay <dtolnay@gmail.com>
 https://github.com/dtolnay/dtoa
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 dtoa-short 0.3.5 (MPL-2.0)
 Авторы: Xidorn Quan <me@upsuper.org>
 https://github.com/upsuper/dtoa-short
-Тексты лицензий: 27
+Тексты лицензий: 39
 
 dunce 1.0.5 (CC0-1.0 OR MIT-0 OR Apache-2.0)
 Авторы: Kornel <kornel@geekhood.net>
 https://gitlab.com/kornelski/dunce
-Тексты лицензий: 37
+Тексты лицензий: 49
 
 dyn-clone 1.0.20 (MIT OR Apache-2.0)
 Авторы: David Tolnay <dtolnay@gmail.com>
 https://github.com/dtolnay/dyn-clone
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 equivalent 1.0.3 (Apache-2.0 OR MIT)
 Авторы: 
 https://github.com/indexmap-rs/equivalent
-Тексты лицензий: 10, 38
+Тексты лицензий: 22, 50
 
 erased-serde 0.4.12 (MIT OR Apache-2.0)
 Авторы: David Tolnay <dtolnay@gmail.com>
 https://github.com/dtolnay/erased-serde
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 fastrand 2.5.0 (Apache-2.0 OR MIT)
 Авторы: Stjepan Glavina <stjepang@gmail.com>
 https://github.com/smol-rs/fastrand
-Тексты лицензий: 6, 10
+Тексты лицензий: 18, 22
 
 fdeflate 0.3.7 (MIT OR Apache-2.0)
 Авторы: The image-rs Developers
 https://github.com/image-rs/fdeflate
-Тексты лицензий: 2, 39
+Тексты лицензий: 2, 51
 
 flate2 1.1.11 (MIT OR Apache-2.0)
 Авторы: Alex Crichton <alex@alexcrichton.com>, Josh Triplett <josh@joshtriplett.org>
 https://github.com/rust-lang/flate2-rs
-Тексты лицензий: 10, 40
+Тексты лицензий: 22, 52
 
 fnv 1.0.7 (Apache-2.0 / MIT)
 Авторы: Alex Crichton <alex@alexcrichton.com>
 https://github.com/servo/rust-fnv
-Тексты лицензий: 10, 41
+Тексты лицензий: 22, 53
 
 foldhash 0.2.0 (Zlib)
 Авторы: Orson Peters <orsonpeters@gmail.com>
 https://github.com/orlp/foldhash
-Тексты лицензий: 42
+Тексты лицензий: 54
 
 form_urlencoded 1.2.3 (MIT OR Apache-2.0)
 Авторы: The rust-url developers
 https://github.com/servo/rust-url
-Тексты лицензий: 10, 43
-
-getrandom 0.4.4 (MIT OR Apache-2.0)
-Авторы: The Rand Project Developers
-https://github.com/rust-random/getrandom
-Тексты лицензий: 44, 45
+Тексты лицензий: 22, 55
 
 getrandom 0.3.4 (MIT OR Apache-2.0)
 Авторы: The Rand Project Developers
 https://github.com/rust-random/getrandom
-Тексты лицензий: 44, 46
+Тексты лицензий: 56, 57
+
+getrandom 0.4.4 (MIT OR Apache-2.0)
+Авторы: The Rand Project Developers
+https://github.com/rust-random/getrandom
+Тексты лицензий: 56, 58
 
 glob 0.3.4 (MIT OR Apache-2.0)
 Авторы: The Rust Project Developers
 https://github.com/rust-lang/glob
-Тексты лицензий: 10, 13
+Тексты лицензий: 22, 25
 
 hashbrown 0.17.2 (MIT OR Apache-2.0)
 Авторы: 
 https://github.com/rust-lang/hashbrown
-Тексты лицензий: 10, 47
+Тексты лицензий: 22, 59
 
 heck 0.5.0 (MIT OR Apache-2.0)
 Авторы: 
 https://github.com/withoutboats/heck
-Тексты лицензий: 10, 48
+Тексты лицензий: 22, 60
 
 html5ever 0.40.1 (MIT OR Apache-2.0)
 Авторы: The html5ever Project Developers
 https://github.com/servo/html5ever
-Тексты лицензий: 10, 49
+Тексты лицензий: 22, 61
 
 http 1.6.0 (MIT OR Apache-2.0)
 Авторы: Alex Crichton <alex@alexcrichton.com>, Carl Lerche <me@carllerche.com>, Sean McArthur <sean@seanmonstar.com>
 https://github.com/hyperium/http
-Тексты лицензий: 50, 51
+Тексты лицензий: 62, 63
 
 hybrid-array 0.4.16 (MIT OR Apache-2.0)
 Авторы: RustCrypto Developers
 https://github.com/RustCrypto/hybrid-array
-Тексты лицензий: 10, 52
+Тексты лицензий: 22, 64
 
 ico 0.6.0 (MIT)
 Авторы: Matthew D. Steele <mdsteele@alum.mit.edu>
 https://github.com/mdsteele/rust-ico
-Тексты лицензий: 53
+Тексты лицензий: 65
 
 icu_collections 2.4.0 (Unicode-3.0)
 Авторы: The ICU4X Project Developers
 https://github.com/unicode-org/icu4x
-Тексты лицензий: 54
+Тексты лицензий: 66
 
 icu_locale_core 2.4.0 (Unicode-3.0)
 Авторы: The ICU4X Project Developers
 https://github.com/unicode-org/icu4x
-Тексты лицензий: 54
+Тексты лицензий: 66
 
 icu_normalizer 2.4.0 (Unicode-3.0)
 Авторы: The ICU4X Project Developers
 https://github.com/unicode-org/icu4x
-Тексты лицензий: 54
+Тексты лицензий: 66
 
 icu_normalizer_data 2.4.0 (Unicode-3.0)
 Авторы: The ICU4X Project Developers
 https://github.com/unicode-org/icu4x
-Тексты лицензий: 54
+Тексты лицензий: 66
 
 icu_properties 2.4.0 (Unicode-3.0)
 Авторы: The ICU4X Project Developers
 https://github.com/unicode-org/icu4x
-Тексты лицензий: 54
+Тексты лицензий: 66
 
 icu_properties_data 2.4.0 (Unicode-3.0)
 Авторы: The ICU4X Project Developers
 https://github.com/unicode-org/icu4x
-Тексты лицензий: 54
+Тексты лицензий: 66
 
 icu_provider 2.4.0 (Unicode-3.0)
 Авторы: The ICU4X Project Developers
 https://github.com/unicode-org/icu4x
-Тексты лицензий: 54
+Тексты лицензий: 66
 
 ident_case 1.0.1 (MIT/Apache-2.0)
 Авторы: Ted Driggs <ted.driggs@outlook.com>
 https://github.com/TedDriggs/ident_case
-Тексты лицензий: 39
+Тексты лицензий: 51
 
 idna 1.1.0 (MIT OR Apache-2.0)
 Авторы: The rust-url developers
 https://github.com/servo/rust-url/
-Тексты лицензий: 10, 55
+Тексты лицензий: 22, 67
 
 idna_adapter 1.2.2 (Apache-2.0 OR MIT)
 Авторы: The rust-url developers
 https://github.com/hsivonen/idna_adapter
-Тексты лицензий: 10, 56
+Тексты лицензий: 22, 68
 
 indexmap 2.15.0 (Apache-2.0 OR MIT)
 Авторы: 
 https://github.com/indexmap-rs/indexmap
-Тексты лицензий: 10, 57
+Тексты лицензий: 22, 69
 
 infer 0.22.0 (MIT)
 Авторы: Bojan <dbojan@gmail.com>
 https://github.com/bojand/infer
-Тексты лицензий: 58
+Тексты лицензий: 70
 
 itoa 1.0.19 (MIT OR Apache-2.0)
 Авторы: David Tolnay <dtolnay@gmail.com>
 https://github.com/dtolnay/itoa
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 json-patch 5.0.0 (MIT/Apache-2.0)
 Авторы: Ivan Dubrov <dubrov.ivan@gmail.com>
 https://github.com/idubrov/json-patch
-Тексты лицензий: 22, 59
+Тексты лицензий: 34, 71
 
 jsonptr 0.8.2 (MIT OR Apache-2.0)
 Авторы: chance dinkins, André Sá de Mello <codasm@pm.me>, Oliver Wangler <oliver@wngr.de>
 https://github.com/chanced/jsonptr
-Тексты лицензий: 60, 61
+Тексты лицензий: 72, 73
 
 keyboard-types 0.8.3 (MIT OR Apache-2.0)
 Авторы: Pyfisch <pyfisch@posteo.org>
 https://github.com/rust-windowing/keyboard-types
-Тексты лицензий: 10, 62
+Тексты лицензий: 22, 74
 
 libc 0.2.192 (MIT OR Apache-2.0)
 Авторы: 
 https://github.com/rust-lang/libc
-Тексты лицензий: 2, 63
+Тексты лицензий: 2, 75
 
 litemap 0.8.3 (Unicode-3.0)
 Авторы: The ICU4X Project Developers
 https://github.com/unicode-org/icu4x
-Тексты лицензий: 54
+Тексты лицензий: 66
 
 lock_api 0.4.14 (MIT OR Apache-2.0)
 Авторы: Amanieu d'Antras <amanieu@gmail.com>
 https://github.com/Amanieu/parking_lot
-Тексты лицензий: 10, 64
+Тексты лицензий: 22, 76
 
 log 0.4.35 (MIT OR Apache-2.0)
 Авторы: The Rust Project Developers
 https://github.com/rust-lang/log
-Тексты лицензий: 10, 13
+Тексты лицензий: 22, 25
 
 markup5ever 0.40.0 (MIT OR Apache-2.0)
 Авторы: The html5ever Project Developers
 https://github.com/servo/html5ever
-Тексты лицензий: 10, 49
+Тексты лицензий: 22, 61
 
 memchr 2.8.4 (Unlicense OR MIT)
 Авторы: Andrew Gallant <jamslam@gmail.com>, bluss
 https://github.com/BurntSushi/memchr
-Тексты лицензий: 7, 8
+Тексты лицензий: 19, 20
 
 midir 0.11.2 (MIT)
 Авторы: Patrick Reisert
 https://github.com/Boddlnagg/midir
-Тексты лицензий: 65
+Тексты лицензий: 77
 
 mime 0.3.18 (MIT OR Apache-2.0)
 Авторы: Sean McArthur <sean@seanmonstar.com>
 https://github.com/hyperium/mime
-Тексты лицензий: 10, 66
-
-miniz_oxide 0.9.1 (MIT OR Zlib OR Apache-2.0)
-Авторы: Frommi <daniil.liferenko@gmail.com>, oyvindln <oyvindln@users.noreply.github.com>, Rich Geldreich richgel99@gmail.com
-https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
-Тексты лицензий: 2, 67, 68
+Тексты лицензий: 22, 78
 
 miniz_oxide 0.8.9 (MIT OR Zlib OR Apache-2.0)
 Авторы: Frommi <daniil.liferenko@gmail.com>, oyvindln <oyvindln@users.noreply.github.com>, Rich Geldreich richgel99@gmail.com
 https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
-Тексты лицензий: 2, 67, 68
+Тексты лицензий: 2, 79, 80
+
+miniz_oxide 0.9.1 (MIT OR Zlib OR Apache-2.0)
+Авторы: Frommi <daniil.liferenko@gmail.com>, oyvindln <oyvindln@users.noreply.github.com>, Rich Geldreich richgel99@gmail.com
+https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
+Тексты лицензий: 2, 79, 80
 
 mio 1.2.6 (MIT)
 Авторы: Carl Lerche <me@carllerche.com>, Thomas de Zeeuw <thomasdezeeuw@gmail.com>, Tokio Contributors <team@tokio.rs>
 https://github.com/tokio-rs/mio
-Тексты лицензий: 69
+Тексты лицензий: 81
 
 muda 0.22.3 (Apache-2.0 OR MIT)
 Авторы: 
 https://github.com/tauri-apps/muda
-Тексты лицензий: 10, 70, 71
+Тексты лицензий: 22, 82, 83
 
 new_debug_unreachable 1.0.6 (MIT)
 Авторы: Matt Brubeck <mbrubeck@limpet.net>, Jonathan Reem <jonathan.reem@gmail.com>
 https://github.com/mbrubeck/rust-debug-unreachable
-Тексты лицензий: 72
+Тексты лицензий: 84
 
 num-conv 0.2.2 (MIT OR Apache-2.0)
 Авторы: Jacob Pratt <jacob@jhpratt.dev>
 https://github.com/jhpratt/num-conv
-Тексты лицензий: 2, 73
+Тексты лицензий: 2, 85
 
 option-ext 0.2.0 (MPL-2.0)
 Авторы: Simon Ochsenreither <simon@ochsenreither.de>
 https://github.com/soc/option-ext.git
-Тексты лицензий: 74
+Тексты лицензий: 86
 
 parking_lot 0.12.5 (MIT OR Apache-2.0)
 Авторы: Amanieu d'Antras <amanieu@gmail.com>
 https://github.com/Amanieu/parking_lot
-Тексты лицензий: 10, 64
+Тексты лицензий: 22, 76
 
 parking_lot_core 0.9.12 (MIT OR Apache-2.0)
 Авторы: Amanieu d'Antras <amanieu@gmail.com>
 https://github.com/Amanieu/parking_lot
-Тексты лицензий: 10, 64
+Тексты лицензий: 22, 76
 
 percent-encoding 2.3.2 (MIT OR Apache-2.0)
 Авторы: The rust-url developers
 https://github.com/servo/rust-url/
-Тексты лицензий: 10, 55
+Тексты лицензий: 22, 67
 
 phf 0.14.0 (MIT)
 Авторы: Steven Fackler <sfackler@gmail.com>
 https://github.com/rust-phf/rust-phf
-Тексты лицензий: 75
+Тексты лицензий: 87
 
 phf_generator 0.14.0 (MIT)
 Авторы: Steven Fackler <sfackler@gmail.com>
 https://github.com/rust-phf/rust-phf
-Тексты лицензий: 75
+Тексты лицензий: 87
 
 phf_macros 0.14.0 (MIT)
 Авторы: Steven Fackler <sfackler@gmail.com>
 https://github.com/rust-phf/rust-phf
-Тексты лицензий: 75
+Тексты лицензий: 87
 
 phf_shared 0.14.0 (MIT)
 Авторы: Steven Fackler <sfackler@gmail.com>
 https://github.com/rust-phf/rust-phf
-Тексты лицензий: 75
+Тексты лицензий: 87
 
 pin-project-lite 0.2.19 (Apache-2.0 OR MIT)
 Авторы: 
 https://github.com/taiki-e/pin-project-lite
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 plist 1.11.0 (MIT)
 Авторы: Ed Barnard <me@eab.ie>
 https://github.com/ebarnard/rust-plist/
-Тексты лицензий: 76
+Тексты лицензий: 88
 
 png 0.18.1 (MIT OR Apache-2.0)
 Авторы: The image-rs Developers
 https://github.com/image-rs/image-png
-Тексты лицензий: 10, 77
+Тексты лицензий: 22, 89
 
 potential_utf 0.1.6 (Unicode-3.0)
 Авторы: The ICU4X Project Developers
 https://github.com/unicode-org/icu4x
-Тексты лицензий: 54
+Тексты лицензий: 66
 
 powerfmt 0.2.1 (MIT OR Apache-2.0)
 Авторы: Jacob Pratt <jacob@jhpratt.dev>
 https://github.com/jhpratt/powerfmt
-Тексты лицензий: 78, 79
+Тексты лицензий: 90, 91
 
 precomputed-hash 0.1.1 (MIT)
 Авторы: Emilio Cobos Álvarez <emilio@crisal.io>
 https://github.com/emilio/precomputed-hash
-Тексты лицензий: 80
+Тексты лицензий: 92
 
 proc-macro2 1.0.107 (MIT OR Apache-2.0)
 Авторы: David Tolnay <dtolnay@gmail.com>, Alex Crichton <alex@alexcrichton.com>
 https://github.com/dtolnay/proc-macro2
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 quick-xml 0.42.0 (MIT)
 Авторы: 
 https://github.com/tafia/quick-xml
-Тексты лицензий: 81
+Тексты лицензий: 93
 
 quote 1.0.47 (MIT OR Apache-2.0)
 Авторы: David Tolnay <dtolnay@gmail.com>
 https://github.com/dtolnay/quote
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 raw-window-handle 0.6.2 (MIT OR Apache-2.0 OR Zlib)
 Авторы: Osspial <osspial@gmail.com>
 https://github.com/rust-windowing/raw-window-handle
-Тексты лицензий: 2, 82, 83
+Тексты лицензий: 2, 94, 95
 
 regex 1.13.2 (MIT OR Apache-2.0)
 Авторы: The Rust Project Developers, Andrew Gallant <jamslam@gmail.com>
 https://github.com/rust-lang/regex
-Тексты лицензий: 10, 13
+Тексты лицензий: 22, 25
 
 regex-automata 0.4.19 (MIT OR Apache-2.0)
 Авторы: The Rust Project Developers, Andrew Gallant <jamslam@gmail.com>
 https://github.com/rust-lang/regex
-Тексты лицензий: 10, 13
+Тексты лицензий: 22, 25
 
 regex-syntax 0.8.12 (MIT OR Apache-2.0)
 Авторы: The Rust Project Developers, Andrew Gallant <jamslam@gmail.com>
 https://github.com/rust-lang/regex
-Тексты лицензий: 10, 13
+Тексты лицензий: 22, 25
 
 rustc-hash 2.1.5 (Apache-2.0 OR MIT)
 Авторы: The Rust Project Developers
 https://github.com/rust-lang/rustc-hash
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 same-file 1.0.6 (Unlicense/MIT)
 Авторы: Andrew Gallant <jamslam@gmail.com>
 https://github.com/BurntSushi/same-file
-Тексты лицензий: 7, 84
+Тексты лицензий: 19, 96
 
 schemars 0.8.22 (MIT)
 Авторы: Graham Esau <gesau@hotmail.co.uk>
 https://github.com/GREsau/schemars
-Тексты лицензий: 85
+Тексты лицензий: 97
 
 schemars_derive 0.8.22 (MIT)
 Авторы: Graham Esau <gesau@hotmail.co.uk>
 https://github.com/GREsau/schemars
-Тексты лицензий: 85
+Тексты лицензий: 97
 
 scopeguard 1.2.0 (MIT OR Apache-2.0)
 Авторы: bluss
 https://github.com/bluss/scopeguard
-Тексты лицензий: 10, 86
+Тексты лицензий: 22, 98
 
 selectors 0.41.0 (MPL-2.0)
 Авторы: The Servo Project Developers
@@ -806,132 +870,132 @@ https://github.com/servo/stylo
 semver 1.0.28 (MIT OR Apache-2.0)
 Авторы: David Tolnay <dtolnay@gmail.com>
 https://github.com/dtolnay/semver
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 serde 1.0.230 (MIT OR Apache-2.0)
 Авторы: Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>
 https://github.com/serde-rs/serde
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 serde-untagged 0.1.9 (MIT OR Apache-2.0)
 Авторы: David Tolnay <dtolnay@gmail.com>
 https://github.com/dtolnay/serde-untagged
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 serde_core 1.0.230 (MIT OR Apache-2.0)
 Авторы: Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>
 https://github.com/serde-rs/serde
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 serde_derive 1.0.230 (MIT OR Apache-2.0)
 Авторы: Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>
 https://github.com/serde-rs/serde
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 serde_derive_internals 0.29.1 (MIT OR Apache-2.0)
 Авторы: Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>
 https://github.com/serde-rs/serde
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 serde_json 1.0.157 (MIT OR Apache-2.0)
 Авторы: 
 https://github.com/serde-rs/json
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 serde_repr 0.1.21 (MIT OR Apache-2.0)
 Авторы: David Tolnay <dtolnay@gmail.com>
 https://github.com/dtolnay/serde-repr
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 serde_spanned 1.1.3 (MIT OR Apache-2.0)
 Авторы: 
 https://github.com/toml-rs/toml
-Тексты лицензий: 87, 88
+Тексты лицензий: 99, 100
 
 serde_with 3.25.0 (MIT OR Apache-2.0)
 Авторы: Jonas Bushart, Marcin Kaźmierczak
 https://github.com/jonasbb/serde_with/
-Тексты лицензий: 10, 89
+Тексты лицензий: 22, 101
 
 serde_with_macros 3.25.0 (MIT OR Apache-2.0)
 Авторы: Jonas Bushart
 https://github.com/jonasbb/serde_with/
-Тексты лицензий: 10, 89
+Тексты лицензий: 22, 101
 
 serialize-to-javascript 0.1.2 (MIT OR Apache-2.0)
 Авторы: Chip Reed <chip@chip.sh>
 https://github.com/chippers/serialize-to-javascript
-Тексты лицензий: 10, 90
+Тексты лицензий: 22, 102
 
 serialize-to-javascript-impl 0.1.2 (MIT OR Apache-2.0)
 Авторы: Chip Reed <chip@chip.sh>
 https://github.com/chippers/serialize-to-javascript
-Тексты лицензий: 10, 90
+Тексты лицензий: 22, 102
 
 servo_arc 0.5.0 (MIT OR Apache-2.0)
 Авторы: The Servo Project Developers
 https://github.com/servo/stylo
-Тексты лицензий: 6, 10
+Тексты лицензий: 18, 22
 
 sha2 0.11.3 (MIT OR Apache-2.0)
 Авторы: RustCrypto Developers
 https://github.com/RustCrypto/hashes
-Тексты лицензий: 10, 91
+Тексты лицензий: 22, 103
 
 simd-adler32 0.3.10 (MIT)
 Авторы: Marvin Countryman <me@maar.vin>
 https://github.com/mcountryman/simd-adler32
-Тексты лицензий: 92
+Тексты лицензий: 104
 
 siphasher 1.0.6 (MIT OR Apache-2.0)
 Авторы: Frank Denis <github@pureftpd.org>
 https://github.com/jedisct1/rust-siphash
-Тексты лицензий: 6, 10, 93
+Тексты лицензий: 18, 22, 105
 
 smallvec 1.16.7 (MIT OR Apache-2.0)
 Авторы: The Servo Project Developers
 https://github.com/smallvec/smallvec
-Тексты лицензий: 10, 94
+Тексты лицензий: 22, 106
 
 socket2 0.6.7 (MIT OR Apache-2.0)
 Авторы: Alex Crichton <alex@alexcrichton.com>, Thomas de Zeeuw <thomasdezeeuw@gmail.com>
 https://github.com/rust-lang/socket2
-Тексты лицензий: 10, 18
+Тексты лицензий: 22, 30
 
 stable_deref_trait 1.2.1 (MIT OR Apache-2.0)
 Авторы: Robert Grosse <n210241048576@gmail.com>
 https://github.com/storyyeller/stable_deref_trait
-Тексты лицензий: 10, 95
+Тексты лицензий: 22, 107
 
 string_cache 0.11.0 (MIT OR Apache-2.0)
 Авторы: The Servo Project Developers
 https://github.com/servo/string-cache
-Тексты лицензий: 10, 96
+Тексты лицензий: 22, 108
 
 strsim 0.11.1 (MIT)
 Авторы: Danny Guo <danny@dannyguo.com>, maxbachmann <oss@maxbachmann.de>
 https://github.com/rapidfuzz/strsim-rs
-Тексты лицензий: 97
+Тексты лицензий: 109
 
 syn 3.0.10 (MIT OR Apache-2.0)
 Авторы: David Tolnay <dtolnay@gmail.com>
 https://github.com/dtolnay/syn
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 syn 2.0.119 (MIT OR Apache-2.0)
 Авторы: David Tolnay <dtolnay@gmail.com>
 https://github.com/dtolnay/syn
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 synstructure 0.14.0 (MIT)
 Авторы: Nika Layzell <nika@thelayzells.com>
 https://github.com/mystor/synstructure
-Тексты лицензий: 98
+Тексты лицензий: 110
 
 tao 0.38.0 (Apache-2.0)
 Авторы: Tauri Programme within The Commons Conservancy, The winit contributors
 https://github.com/tauri-apps/tao
-Тексты лицензий: 22, 99
+Тексты лицензий: 34, 111
 
 tauri 2.13.1 (Apache-2.0 OR MIT)
 Авторы: Tauri Programme within The Commons Conservancy
@@ -951,7 +1015,7 @@ https://github.com/tauri-apps/tauri
 tauri-plugin-single-instance 2.5.5 (Apache-2.0 OR MIT)
 Авторы: Tauri Programme within The Commons Conservancy
 https://github.com/tauri-apps/plugins-workspace
-Тексты лицензий: 2, 100, 101
+Тексты лицензий: 2, 112, 113
 
 tauri-runtime 2.13.1 (Apache-2.0 OR MIT)
 Авторы: Tauri Programme within The Commons Conservancy
@@ -971,142 +1035,142 @@ https://github.com/tauri-apps/tauri
 tendril 0.5.1 (MIT OR Apache-2.0)
 Авторы: Keegan McAllister <mcallister.keegan@gmail.com>, Simon Sapin <simon.sapin@exyr.org>, Chris Morgan <me@chrismorgan.info>
 https://github.com/servo/html5ever
-Тексты лицензий: 10, 102
+Тексты лицензий: 22, 114
 
 thiserror 2.0.24 (MIT OR Apache-2.0)
 Авторы: David Tolnay <dtolnay@gmail.com>
 https://github.com/dtolnay/thiserror
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 thiserror-impl 2.0.24 (MIT OR Apache-2.0)
 Авторы: David Tolnay <dtolnay@gmail.com>
 https://github.com/dtolnay/thiserror
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 time 0.3.55 (MIT OR Apache-2.0)
 Авторы: Jacob Pratt <open-source@jhpratt.dev>, Time contributors
 https://github.com/time-rs/time
-Тексты лицензий: 2, 103
+Тексты лицензий: 2, 115
 
 time-core 0.1.9 (MIT OR Apache-2.0)
 Авторы: Jacob Pratt <open-source@jhpratt.dev>, Time contributors
 https://github.com/time-rs/time
-Тексты лицензий: 2, 103
+Тексты лицензий: 2, 115
 
 time-macros 0.2.32 (MIT OR Apache-2.0)
 Авторы: Jacob Pratt <open-source@jhpratt.dev>, Time contributors
 https://github.com/time-rs/time
-Тексты лицензий: 2, 103
+Тексты лицензий: 2, 115
 
 tinystr 0.8.5 (Unicode-3.0)
 Авторы: The ICU4X Project Developers
 https://github.com/unicode-org/icu4x
-Тексты лицензий: 54
+Тексты лицензий: 66
 
 tokio 1.55.0 (MIT)
 Авторы: Tokio Contributors <team@tokio.rs>
 https://github.com/tokio-rs/tokio
-Тексты лицензий: 104
+Тексты лицензий: 116
 
 toml 1.2.3+spec-1.1.0 (MIT OR Apache-2.0)
 Авторы: 
 https://github.com/toml-rs/toml
-Тексты лицензий: 87, 88
+Тексты лицензий: 99, 100
 
 toml_datetime 1.1.3+spec-1.1.0 (MIT OR Apache-2.0)
 Авторы: 
 https://github.com/toml-rs/toml
-Тексты лицензий: 87, 88
+Тексты лицензий: 99, 100
 
 toml_parser 1.1.7+spec-1.1.0 (MIT OR Apache-2.0)
 Авторы: 
 https://github.com/toml-rs/toml
-Тексты лицензий: 87, 88
+Тексты лицензий: 99, 100
 
 toml_writer 1.2.0+spec-1.1.0 (MIT OR Apache-2.0)
 Авторы: 
 https://github.com/toml-rs/toml
-Тексты лицензий: 87, 88
+Тексты лицензий: 99, 100
 
 tracing 0.1.45 (MIT)
 Авторы: Eliza Weisman <eliza@buoyant.io>, Tokio Contributors <team@tokio.rs>
 https://github.com/tokio-rs/tracing
-Тексты лицензий: 105
+Тексты лицензий: 117
 
 tracing-attributes 0.1.32 (MIT)
 Авторы: Tokio Contributors <team@tokio.rs>, Eliza Weisman <eliza@buoyant.io>, David Barsky <dbarsky@amazon.com>
 https://github.com/tokio-rs/tracing
-Тексты лицензий: 105
+Тексты лицензий: 117
 
 tracing-core 0.1.37 (MIT)
 Авторы: Tokio Contributors <team@tokio.rs>
 https://github.com/tokio-rs/tracing
-Тексты лицензий: 105
+Тексты лицензий: 117
 
 tray-icon 0.27.0 (MIT OR Apache-2.0)
 Авторы: 
 https://github.com/tauri-apps/tray-icon
-Тексты лицензий: 10, 70, 106
+Тексты лицензий: 22, 82, 118
 
 typeid 1.0.3 (MIT OR Apache-2.0)
 Авторы: David Tolnay <dtolnay@gmail.com>
 https://github.com/dtolnay/typeid
-Тексты лицензий: 2, 6
+Тексты лицензий: 2, 18
 
 typenum 1.20.1 (MIT OR Apache-2.0)
 Авторы: 
 https://github.com/paholg/typenum
-Тексты лицензий: 107, 108, 109
+Тексты лицензий: 119, 120, 121
 
 unicode-ident 1.0.27 ((MIT OR Apache-2.0) AND Unicode-3.0)
 Авторы: David Tolnay <dtolnay@gmail.com>
 https://github.com/dtolnay/unicode-ident
-Тексты лицензий: 2, 6, 110
+Тексты лицензий: 2, 18, 122
 
 unicode-segmentation 1.14.0 (MIT OR Apache-2.0)
 Авторы: kwantam <kwantam@gmail.com>, Manish Goregaokar <manishsmail@gmail.com>
 https://github.com/unicode-rs/unicode-segmentation
-Тексты лицензий: 10, 48
+Тексты лицензий: 22, 60
 
 url 2.5.9 (MIT OR Apache-2.0)
 Авторы: The rust-url developers
 https://github.com/servo/rust-url
-Тексты лицензий: 10, 55
+Тексты лицензий: 22, 67
 
 urlpattern 0.6.0 (MIT)
 Авторы: the Deno authors, crowlKats <crowlkats@toaxl.com>
 https://github.com/denoland/rust-urlpattern
-Тексты лицензий: 111
+Тексты лицензий: 123
 
 utf8_iter 1.1.0 (Apache-2.0 OR MIT)
 Авторы: Henri Sivonen <hsivonen@hsivonen.fi>
 https://github.com/hsivonen/utf8_iter
-Тексты лицензий: 10, 112
+Тексты лицензий: 22, 124
 
 utf_types 1.0.0 (Apache-2.0 OR MIT)
 Авторы: Henri Sivonen <hsivonen@hsivonen.fi>
 https://github.com/hsivonen/utf_types
-Тексты лицензий: 10, 112
+Тексты лицензий: 22, 124
 
 uuid 1.30.0 (Apache-2.0 OR MIT)
 Авторы: 
 https://github.com/uuid-rs/uuid
-Тексты лицензий: 10, 113
+Тексты лицензий: 22, 125
 
 walkdir 2.5.1 (Unlicense/MIT)
 Авторы: Andrew Gallant <jamslam@gmail.com>
 https://github.com/BurntSushi/walkdir
-Тексты лицензий: 7, 8
+Тексты лицензий: 19, 20
 
 web-time 1.1.0 (MIT OR Apache-2.0)
 Авторы: 
 https://github.com/daxpedda/web-time
-Тексты лицензий: 114, 115
+Тексты лицензий: 126, 127
 
 web_atoms 0.3.0 (MIT OR Apache-2.0)
 Авторы: The html5ever Project Developers
 https://github.com/servo/html5ever
-Тексты лицензий: 10, 49
+Тексты лицензий: 22, 61
 
 webview2-com 0.39.1 (MIT)
 Авторы: 
@@ -1126,12 +1190,12 @@ https://github.com/wravery/webview2-rs
 winapi-util 0.1.11 (Unlicense OR MIT)
 Авторы: Andrew Gallant <jamslam@gmail.com>
 https://github.com/BurntSushi/winapi-util
-Тексты лицензий: 7, 84
+Тексты лицензий: 19, 96
 
 window-vibrancy 0.8.1 (Apache-2.0 OR MIT)
 Авторы: Tauri Programme within The Commons Conservancy
 https://github.com/tauri-apps/tauri-plugin-vibrancy
-Тексты лицензий: 10, 116, 117
+Тексты лицензий: 22, 128, 129
 
 windows 0.62.2 (MIT OR Apache-2.0)
 Авторы: 
@@ -1163,12 +1227,12 @@ windows-interface 0.59.3 (MIT OR Apache-2.0)
 https://github.com/microsoft/windows-rs
 Отдельного файла лицензии в пакете нет, условия по названию лицензии (тексты ниже).
 
-windows-link 0.101.0 (MIT OR Apache-2.0)
+windows-link 0.2.1 (MIT OR Apache-2.0)
 Авторы: 
 https://github.com/microsoft/windows-rs
 Отдельного файла лицензии в пакете нет, условия по названию лицензии (тексты ниже).
 
-windows-link 0.2.1 (MIT OR Apache-2.0)
+windows-link 0.101.0 (MIT OR Apache-2.0)
 Авторы: 
 https://github.com/microsoft/windows-rs
 Отдельного файла лицензии в пакете нет, условия по названию лицензии (тексты ниже).
@@ -1211,62 +1275,62 @@ https://github.com/microsoft/windows-rs
 winnow 1.0.5 (MIT)
 Авторы: 
 https://github.com/winnow-rs/winnow
-Тексты лицензий: 6
+Тексты лицензий: 18
 
 writeable 0.6.4 (Unicode-3.0)
 Авторы: The ICU4X Project Developers
 https://github.com/unicode-org/icu4x
-Тексты лицензий: 54
+Тексты лицензий: 66
 
 wry 0.58.2 (Apache-2.0 OR MIT)
 Авторы: Tauri Programme within The Commons Conservancy
 https://github.com/tauri-apps/wry
-Тексты лицензий: 10, 118, 119
+Тексты лицензий: 22, 130, 131
 
 yoke 0.8.4 (Unicode-3.0)
 Авторы: Manish Goregaokar <manishsmail@gmail.com>
 https://github.com/unicode-org/icu4x
-Тексты лицензий: 54
+Тексты лицензий: 66
 
 yoke-derive 0.8.4 (Unicode-3.0)
 Авторы: Manish Goregaokar <manishsmail@gmail.com>
 https://github.com/unicode-org/icu4x
-Тексты лицензий: 54
+Тексты лицензий: 66
 
 zerofrom 0.1.8 (Unicode-3.0)
 Авторы: The ICU4X Project Developers
 https://github.com/unicode-org/icu4x
-Тексты лицензий: 54
+Тексты лицензий: 66
 
 zerofrom-derive 0.1.8 (Unicode-3.0)
 Авторы: Manish Goregaokar <manishsmail@gmail.com>
 https://github.com/unicode-org/icu4x
-Тексты лицензий: 54
+Тексты лицензий: 66
 
 zerotrie 0.2.5 (Unicode-3.0)
 Авторы: The ICU4X Project Developers
 https://github.com/unicode-org/icu4x
-Тексты лицензий: 54
+Тексты лицензий: 66
 
 zerovec 0.11.9 (Unicode-3.0)
 Авторы: The ICU4X Project Developers
 https://github.com/unicode-org/icu4x
-Тексты лицензий: 54
+Тексты лицензий: 66
 
 zerovec-derive 0.11.7 (Unicode-3.0)
 Авторы: Manish Goregaokar <manishsmail@gmail.com>
 https://github.com/unicode-org/icu4x
-Тексты лицензий: 54
+Тексты лицензий: 66
 
 zlib-rs 0.6.10 (Zlib)
 Авторы: 
 https://github.com/trifectatechfoundation/zlib-rs
-Тексты лицензий: 120
+Тексты лицензий: 132
 
 zmij 1.0.23 (MIT)
 Авторы: David Tolnay <dtolnay@gmail.com>
 https://github.com/dtolnay/zmij
-Тексты лицензий: 6
+Тексты лицензий: 18
 
 ======================================================================
 Текст лицензии 1
@@ -1487,6 +1551,944 @@ SOFTWARE.
 ======================================================================
 Текст лицензии 4
 
+Copyright 2019 PhonicScore
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+======================================================================
+Текст лицензии 5
+
+The MIT License
+
+Copyright (c) 2010-2017 Tomasz Ciborski
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+======================================================================
+Текст лицензии 6
+
+JSZip is dual licensed. At your choice you may use it under the MIT license *or* the GPLv3
+license.
+
+The MIT License
+===============
+
+Copyright (c) 2009-2016 Stuart Knightley, David Duponchel, Franz Buchinger, António Afonso
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+GPL version 3
+=============
+
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 3, 29 June 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.org/>
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+                            Preamble
+
+  The GNU General Public License is a free, copyleft license for
+software and other kinds of works.
+
+  The licenses for most software and other practical works are designed
+to take away your freedom to share and change the works.  By contrast,
+the GNU General Public License is intended to guarantee your freedom to
+share and change all versions of a program--to make sure it remains free
+software for all its users.  We, the Free Software Foundation, use the
+GNU General Public License for most of our software; it applies also to
+any other work released this way by its authors.  You can apply it to
+your programs, too.
+
+  When we speak of free software, we are referring to freedom, not
+price.  Our General Public Licenses are designed to make sure that you
+have the freedom to distribute copies of free software (and charge for
+them if you wish), that you receive source code or can get it if you
+want it, that you can change the software or use pieces of it in new
+free programs, and that you know you can do these things.
+
+  To protect your rights, we need to prevent others from denying you
+these rights or asking you to surrender the rights.  Therefore, you have
+certain responsibilities if you distribute copies of the software, or if
+you modify it: responsibilities to respect the freedom of others.
+
+  For example, if you distribute copies of such a program, whether
+gratis or for a fee, you must pass on to the recipients the same
+freedoms that you received.  You must make sure that they, too, receive
+or can get the source code.  And you must show them these terms so they
+know their rights.
+
+  Developers that use the GNU GPL protect your rights with two steps:
+(1) assert copyright on the software, and (2) offer you this License
+giving you legal permission to copy, distribute and/or modify it.
+
+  For the developers' and authors' protection, the GPL clearly explains
+that there is no warranty for this free software.  For both users' and
+authors' sake, the GPL requires that modified versions be marked as
+changed, so that their problems will not be attributed erroneously to
+authors of previous versions.
+
+  Some devices are designed to deny users access to install or run
+modified versions of the software inside them, although the manufacturer
+can do so.  This is fundamentally incompatible with the aim of
+protecting users' freedom to change the software.  The systematic
+pattern of such abuse occurs in the area of products for individuals to
+use, which is precisely where it is most unacceptable.  Therefore, we
+have designed this version of the GPL to prohibit the practice for those
+products.  If such problems arise substantially in other domains, we
+stand ready to extend this provision to those domains in future versions
+of the GPL, as needed to protect the freedom of users.
+
+  Finally, every program is threatened constantly by software patents.
+States should not allow patents to restrict development and use of
+software on general-purpose computers, but in those that do, we wish to
+avoid the special danger that patents applied to a free program could
+make it effectively proprietary.  To prevent this, the GPL assures that
+patents cannot be used to render the program non-free.
+
+  The precise terms and conditions for copying, distribution and
+modification follow.
+
+                       TERMS AND CONDITIONS
+
+  0. Definitions.
+
+  "This License" refers to version 3 of the GNU General Public License.
+
+  "Copyright" also means copyright-like laws that apply to other kinds of
+works, such as semiconductor masks.
+
+  "The Program" refers to any copyrightable work licensed under this
+License.  Each licensee is addressed as "you".  "Licensees" and
+"recipients" may be individuals or organizations.
+
+  To "modify" a work means to copy from or adapt all or part of the work
+in a fashion requiring copyright permission, other than the making of an
+exact copy.  The resulting work is called a "modified version" of the
+earlier work or a work "based on" the earlier work.
+
+  A "covered work" means either the unmodified Program or a work based
+on the Program.
+
+  To "propagate" a work means to do anything with it that, without
+permission, would make you directly or secondarily liable for
+infringement under applicable copyright law, except executing it on a
+computer or modifying a private copy.  Propagation includes copying,
+distribution (with or without modification), making available to the
+public, and in some countries other activities as well.
+
+  To "convey" a work means any kind of propagation that enables other
+parties to make or receive copies.  Mere interaction with a user through
+a computer network, with no transfer of a copy, is not conveying.
+
+  An interactive user interface displays "Appropriate Legal Notices"
+to the extent that it includes a convenient and prominently visible
+feature that (1) displays an appropriate copyright notice, and (2)
+tells the user that there is no warranty for the work (except to the
+extent that warranties are provided), that licensees may convey the
+work under this License, and how to view a copy of this License.  If
+the interface presents a list of user commands or options, such as a
+menu, a prominent item in the list meets this criterion.
+
+  1. Source Code.
+
+  The "source code" for a work means the preferred form of the work
+for making modifications to it.  "Object code" means any non-source
+form of a work.
+
+  A "Standard Interface" means an interface that either is an official
+standard defined by a recognized standards body, or, in the case of
+interfaces specified for a particular programming language, one that
+is widely used among developers working in that language.
+
+  The "System Libraries" of an executable work include anything, other
+than the work as a whole, that (a) is included in the normal form of
+packaging a Major Component, but which is not part of that Major
+Component, and (b) serves only to enable use of the work with that
+Major Component, or to implement a Standard Interface for which an
+implementation is available to the public in source code form.  A
+"Major Component", in this context, means a major essential component
+(kernel, window system, and so on) of the specific operating system
+(if any) on which the executable work runs, or a compiler used to
+produce the work, or an object code interpreter used to run it.
+
+  The "Corresponding Source" for a work in object code form means all
+the source code needed to generate, install, and (for an executable
+work) run the object code and to modify the work, including scripts to
+control those activities.  However, it does not include the work's
+System Libraries, or general-purpose tools or generally available free
+programs which are used unmodified in performing those activities but
+which are not part of the work.  For example, Corresponding Source
+includes interface definition files associated with source files for
+the work, and the source code for shared libraries and dynamically
+linked subprograms that the work is specifically designed to require,
+such as by intimate data communication or control flow between those
+subprograms and other parts of the work.
+
+  The Corresponding Source need not include anything that users
+can regenerate automatically from other parts of the Corresponding
+Source.
+
+  The Corresponding Source for a work in source code form is that
+same work.
+
+  2. Basic Permissions.
+
+  All rights granted under this License are granted for the term of
+copyright on the Program, and are irrevocable provided the stated
+conditions are met.  This License explicitly affirms your unlimited
+permission to run the unmodified Program.  The output from running a
+covered work is covered by this License only if the output, given its
+content, constitutes a covered work.  This License acknowledges your
+rights of fair use or other equivalent, as provided by copyright law.
+
+  You may make, run and propagate covered works that you do not
+convey, without conditions so long as your license otherwise remains
+in force.  You may convey covered works to others for the sole purpose
+of having them make modifications exclusively for you, or provide you
+with facilities for running those works, provided that you comply with
+the terms of this License in conveying all material for which you do
+not control copyright.  Those thus making or running the covered works
+for you must do so exclusively on your behalf, under your direction
+and control, on terms that prohibit them from making any copies of
+your copyrighted material outside their relationship with you.
+
+  Conveying under any other circumstances is permitted solely under
+the conditions stated below.  Sublicensing is not allowed; section 10
+makes it unnecessary.
+
+  3. Protecting Users' Legal Rights From Anti-Circumvention Law.
+
+  No covered work shall be deemed part of an effective technological
+measure under any applicable law fulfilling obligations under article
+11 of the WIPO copyright treaty adopted on 20 December 1996, or
+similar laws prohibiting or restricting circumvention of such
+measures.
+
+  When you convey a covered work, you waive any legal power to forbid
+circumvention of technological measures to the extent such circumvention
+is effected by exercising rights under this License with respect to
+the covered work, and you disclaim any intention to limit operation or
+modification of the work as a means of enforcing, against the work's
+users, your or third parties' legal rights to forbid circumvention of
+technological measures.
+
+  4. Conveying Verbatim Copies.
+
+  You may convey verbatim copies of the Program's source code as you
+receive it, in any medium, provided that you conspicuously and
+appropriately publish on each copy an appropriate copyright notice;
+keep intact all notices stating that this License and any
+non-permissive terms added in accord with section 7 apply to the code;
+keep intact all notices of the absence of any warranty; and give all
+recipients a copy of this License along with the Program.
+
+  You may charge any price or no price for each copy that you convey,
+and you may offer support or warranty protection for a fee.
+
+  5. Conveying Modified Source Versions.
+
+  You may convey a work based on the Program, or the modifications to
+produce it from the Program, in the form of source code under the
+terms of section 4, provided that you also meet all of these conditions:
+
+    a) The work must carry prominent notices stating that you modified
+    it, and giving a relevant date.
+
+    b) The work must carry prominent notices stating that it is
+    released under this License and any conditions added under section
+    7.  This requirement modifies the requirement in section 4 to
+    "keep intact all notices".
+
+    c) You must license the entire work, as a whole, under this
+    License to anyone who comes into possession of a copy.  This
+    License will therefore apply, along with any applicable section 7
+    additional terms, to the whole of the work, and all its parts,
+    regardless of how they are packaged.  This License gives no
+    permission to license the work in any other way, but it does not
+    invalidate such permission if you have separately received it.
+
+    d) If the work has interactive user interfaces, each must display
+    Appropriate Legal Notices; however, if the Program has interactive
+    interfaces that do not display Appropriate Legal Notices, your
+    work need not make them do so.
+
+  A compilation of a covered work with other separate and independent
+works, which are not by their nature extensions of the covered work,
+and which are not combined with it such as to form a larger program,
+in or on a volume of a storage or distribution medium, is called an
+"aggregate" if the compilation and its resulting copyright are not
+used to limit the access or legal rights of the compilation's users
+beyond what the individual works permit.  Inclusion of a covered work
+in an aggregate does not cause this License to apply to the other
+parts of the aggregate.
+
+  6. Conveying Non-Source Forms.
+
+  You may convey a covered work in object code form under the terms
+of sections 4 and 5, provided that you also convey the
+machine-readable Corresponding Source under the terms of this License,
+in one of these ways:
+
+    a) Convey the object code in, or embodied in, a physical product
+    (including a physical distribution medium), accompanied by the
+    Corresponding Source fixed on a durable physical medium
+    customarily used for software interchange.
+
+    b) Convey the object code in, or embodied in, a physical product
+    (including a physical distribution medium), accompanied by a
+    written offer, valid for at least three years and valid for as
+    long as you offer spare parts or customer support for that product
+    model, to give anyone who possesses the object code either (1) a
+    copy of the Corresponding Source for all the software in the
+    product that is covered by this License, on a durable physical
+    medium customarily used for software interchange, for a price no
+    more than your reasonable cost of physically performing this
+    conveying of source, or (2) access to copy the
+    Corresponding Source from a network server at no charge.
+
+    c) Convey individual copies of the object code with a copy of the
+    written offer to provide the Corresponding Source.  This
+    alternative is allowed only occasionally and noncommercially, and
+    only if you received the object code with such an offer, in accord
+    with subsection 6b.
+
+    d) Convey the object code by offering access from a designated
+    place (gratis or for a charge), and offer equivalent access to the
+    Corresponding Source in the same way through the same place at no
+    further charge.  You need not require recipients to copy the
+    Corresponding Source along with the object code.  If the place to
+    copy the object code is a network server, the Corresponding Source
+    may be on a different server (operated by you or a third party)
+    that supports equivalent copying facilities, provided you maintain
+    clear directions next to the object code saying where to find the
+    Corresponding Source.  Regardless of what server hosts the
+    Corresponding Source, you remain obligated to ensure that it is
+    available for as long as needed to satisfy these requirements.
+
+    e) Convey the object code using peer-to-peer transmission, provided
+    you inform other peers where the object code and Corresponding
+    Source of the work are being offered to the general public at no
+    charge under subsection 6d.
+
+  A separable portion of the object code, whose source code is excluded
+from the Corresponding Source as a System Library, need not be
+included in conveying the object code work.
+
+  A "User Product" is either (1) a "consumer product", which means any
+tangible personal property which is normally used for personal, family,
+or household purposes, or (2) anything designed or sold for incorporation
+into a dwelling.  In determining whether a product is a consumer product,
+doubtful cases shall be resolved in favor of coverage.  For a particular
+product received by a particular user, "normally used" refers to a
+typical or common use of that class of product, regardless of the status
+of the particular user or of the way in which the particular user
+actually uses, or expects or is expected to use, the product.  A product
+is a consumer product regardless of whether the product has substantial
+commercial, industrial or non-consumer uses, unless such uses represent
+the only significant mode of use of the product.
+
+  "Installation Information" for a User Product means any methods,
+procedures, authorization keys, or other information required to install
+and execute modified versions of a covered work in that User Product from
+a modified version of its Corresponding Source.  The information must
+suffice to ensure that the continued functioning of the modified object
+code is in no case prevented or interfered with solely because
+modification has been made.
+
+  If you convey an object code work under this section in, or with, or
+specifically for use in, a User Product, and the conveying occurs as
+part of a transaction in which the right of possession and use of the
+User Product is transferred to the recipient in perpetuity or for a
+fixed term (regardless of how the transaction is characterized), the
+Corresponding Source conveyed under this section must be accompanied
+by the Installation Information.  But this requirement does not apply
+if neither you nor any third party retains the ability to install
+modified object code on the User Product (for example, the work has
+been installed in ROM).
+
+  The requirement to provide Installation Information does not include a
+requirement to continue to provide support service, warranty, or updates
+for a work that has been modified or installed by the recipient, or for
+the User Product in which it has been modified or installed.  Access to a
+network may be denied when the modification itself materially and
+adversely affects the operation of the network or violates the rules and
+protocols for communication across the network.
+
+  Corresponding Source conveyed, and Installation Information provided,
+in accord with this section must be in a format that is publicly
+documented (and with an implementation available to the public in
+source code form), and must require no special password or key for
+unpacking, reading or copying.
+
+  7. Additional Terms.
+
+  "Additional permissions" are terms that supplement the terms of this
+License by making exceptions from one or more of its conditions.
+Additional permissions that are applicable to the entire Program shall
+be treated as though they were included in this License, to the extent
+that they are valid under applicable law.  If additional permissions
+apply only to part of the Program, that part may be used separately
+under those permissions, but the entire Program remains governed by
+this License without regard to the additional permissions.
+
+  When you convey a copy of a covered work, you may at your option
+remove any additional permissions from that copy, or from any part of
+it.  (Additional permissions may be written to require their own
+removal in certain cases when you modify the work.)  You may place
+additional permissions on material, added by you to a covered work,
+for which you have or can give appropriate copyright permission.
+
+  Notwithstanding any other provision of this License, for material you
+add to a covered work, you may (if authorized by the copyright holders of
+that material) supplement the terms of this License with terms:
+
+    a) Disclaiming warranty or limiting liability differently from the
+    terms of sections 15 and 16 of this License; or
+
+    b) Requiring preservation of specified reasonable legal notices or
+    author attributions in that material or in the Appropriate Legal
+    Notices displayed by works containing it; or
+
+    c) Prohibiting misrepresentation of the origin of that material, or
+    requiring that modified versions of such material be marked in
+    reasonable ways as different from the original version; or
+
+    d) Limiting the use for publicity purposes of names of licensors or
+    authors of the material; or
+
+    e) Declining to grant rights under trademark law for use of some
+    trade names, trademarks, or service marks; or
+
+    f) Requiring indemnification of licensors and authors of that
+    material by anyone who conveys the material (or modified versions of
+    it) with contractual assumptions of liability to the recipient, for
+    any liability that these contractual assumptions directly impose on
+    those licensors and authors.
+
+  All other non-permissive additional terms are considered "further
+restrictions" within the meaning of section 10.  If the Program as you
+received it, or any part of it, contains a notice stating that it is
+governed by this License along with a term that is a further
+restriction, you may remove that term.  If a license document contains
+a further restriction but permits relicensing or conveying under this
+License, you may add to a covered work material governed by the terms
+of that license document, provided that the further restriction does
+not survive such relicensing or conveying.
+
+  If you add terms to a covered work in accord with this section, you
+must place, in the relevant source files, a statement of the
+additional terms that apply to those files, or a notice indicating
+where to find the applicable terms.
+
+  Additional terms, permissive or non-permissive, may be stated in the
+form of a separately written license, or stated as exceptions;
+the above requirements apply either way.
+
+  8. Termination.
+
+  You may not propagate or modify a covered work except as expressly
+provided under this License.  Any attempt otherwise to propagate or
+modify it is void, and will automatically terminate your rights under
+this License (including any patent licenses granted under the third
+paragraph of section 11).
+
+  However, if you cease all violation of this License, then your
+license from a particular copyright holder is reinstated (a)
+provisionally, unless and until the copyright holder explicitly and
+finally terminates your license, and (b) permanently, if the copyright
+holder fails to notify you of the violation by some reasonable means
+prior to 60 days after the cessation.
+
+  Moreover, your license from a particular copyright holder is
+reinstated permanently if the copyright holder notifies you of the
+violation by some reasonable means, this is the first time you have
+received notice of violation of this License (for any work) from that
+copyright holder, and you cure the violation prior to 30 days after
+your receipt of the notice.
+
+  Termination of your rights under this section does not terminate the
+licenses of parties who have received copies or rights from you under
+this License.  If your rights have been terminated and not permanently
+reinstated, you do not qualify to receive new licenses for the same
+material under section 10.
+
+  9. Acceptance Not Required for Having Copies.
+
+  You are not required to accept this License in order to receive or
+run a copy of the Program.  Ancillary propagation of a covered work
+occurring solely as a consequence of using peer-to-peer transmission
+to receive a copy likewise does not require acceptance.  However,
+nothing other than this License grants you permission to propagate or
+modify any covered work.  These actions infringe copyright if you do
+not accept this License.  Therefore, by modifying or propagating a
+covered work, you indicate your acceptance of this License to do so.
+
+  10. Automatic Licensing of Downstream Recipients.
+
+  Each time you convey a covered work, the recipient automatically
+receives a license from the original licensors, to run, modify and
+propagate that work, subject to this License.  You are not responsible
+for enforcing compliance by third parties with this License.
+
+  An "entity transaction" is a transaction transferring control of an
+organization, or substantially all assets of one, or subdividing an
+organization, or merging organizations.  If propagation of a covered
+work results from an entity transaction, each party to that
+transaction who receives a copy of the work also receives whatever
+licenses to the work the party's predecessor in interest had or could
+give under the previous paragraph, plus a right to possession of the
+Corresponding Source of the work from the predecessor in interest, if
+the predecessor has it or can get it with reasonable efforts.
+
+  You may not impose any further restrictions on the exercise of the
+rights granted or affirmed under this License.  For example, you may
+not impose a license fee, royalty, or other charge for exercise of
+rights granted under this License, and you may not initiate litigation
+(including a cross-claim or counterclaim in a lawsuit) alleging that
+any patent claim is infringed by making, using, selling, offering for
+sale, or importing the Program or any portion of it.
+
+  11. Patents.
+
+  A "contributor" is a copyright holder who authorizes use under this
+License of the Program or a work on which the Program is based.  The
+work thus licensed is called the contributor's "contributor version".
+
+  A contributor's "essential patent claims" are all patent claims
+owned or controlled by the contributor, whether already acquired or
+hereafter acquired, that would be infringed by some manner, permitted
+by this License, of making, using, or selling its contributor version,
+but do not include claims that would be infringed only as a
+consequence of further modification of the contributor version.  For
+purposes of this definition, "control" includes the right to grant
+patent sublicenses in a manner consistent with the requirements of
+this License.
+
+  Each contributor grants you a non-exclusive, worldwide, royalty-free
+patent license under the contributor's essential patent claims, to
+make, use, sell, offer for sale, import and otherwise run, modify and
+propagate the contents of its contributor version.
+
+  In the following three paragraphs, a "patent license" is any express
+agreement or commitment, however denominated, not to enforce a patent
+(such as an express permission to practice a patent or covenant not to
+sue for patent infringement).  To "grant" such a patent license to a
+party means to make such an agreement or commitment not to enforce a
+patent against the party.
+
+  If you convey a covered work, knowingly relying on a patent license,
+and the Corresponding Source of the work is not available for anyone
+to copy, free of charge and under the terms of this License, through a
+publicly available network server or other readily accessible means,
+then you must either (1) cause the Corresponding Source to be so
+available, or (2) arrange to deprive yourself of the benefit of the
+patent license for this particular work, or (3) arrange, in a manner
+consistent with the requirements of this License, to extend the patent
+license to downstream recipients.  "Knowingly relying" means you have
+actual knowledge that, but for the patent license, your conveying the
+covered work in a country, or your recipient's use of the covered work
+in a country, would infringe one or more identifiable patents in that
+country that you have reason to believe are valid.
+
+  If, pursuant to or in connection with a single transaction or
+arrangement, you convey, or propagate by procuring conveyance of, a
+covered work, and grant a patent license to some of the parties
+receiving the covered work authorizing them to use, propagate, modify
+or convey a specific copy of the covered work, then the patent license
+you grant is automatically extended to all recipients of the covered
+work and works based on it.
+
+  A patent license is "discriminatory" if it does not include within
+the scope of its coverage, prohibits the exercise of, or is
+conditioned on the non-exercise of one or more of the rights that are
+specifically granted under this License.  You may not convey a covered
+work if you are a party to an arrangement with a third party that is
+in the business of distributing software, under which you make payment
+to the third party based on the extent of your activity of conveying
+the work, and under which the third party grants, to any of the
+parties who would receive the covered work from you, a discriminatory
+patent license (a) in connection with copies of the covered work
+conveyed by you (or copies made from those copies), or (b) primarily
+for and in connection with specific products or compilations that
+contain the covered work, unless you entered into that arrangement,
+or that patent license was granted, prior to 28 March 2007.
+
+  Nothing in this License shall be construed as excluding or limiting
+any implied license or other defenses to infringement that may
+otherwise be available to you under applicable patent law.
+
+  12. No Surrender of Others' Freedom.
+
+  If conditions are imposed on you (whether by court order, agreement or
+otherwise) that contradict the conditions of this License, they do not
+excuse you from the conditions of this License.  If you cannot convey a
+covered work so as to satisfy simultaneously your obligations under this
+License and any other pertinent obligations, then as a consequence you may
+not convey it at all.  For example, if you agree to terms that obligate you
+to collect a royalty for further conveying from those to whom you convey
+the Program, the only way you could satisfy both those terms and this
+License would be to refrain entirely from conveying the Program.
+
+  13. Use with the GNU Affero General Public License.
+
+  Notwithstanding any other provision of this License, you have
+permission to link or combine any covered work with a work licensed
+under version 3 of the GNU Affero General Public License into a single
+combined work, and to convey the resulting work.  The terms of this
+License will continue to apply to the part which is the covered work,
+but the special requirements of the GNU Affero General Public License,
+section 13, concerning interaction through a network will apply to the
+combination as such.
+
+  14. Revised Versions of this License.
+
+  The Free Software Foundation may publish revised and/or new versions of
+the GNU General Public License from time to time.  Such new versions will
+be similar in spirit to the present version, but may differ in detail to
+address new problems or concerns.
+
+  Each version is given a distinguishing version number.  If the
+Program specifies that a certain numbered version of the GNU General
+Public License "or any later version" applies to it, you have the
+option of following the terms and conditions either of that numbered
+version or of any later version published by the Free Software
+Foundation.  If the Program does not specify a version number of the
+GNU General Public License, you may choose any version ever published
+by the Free Software Foundation.
+
+  If the Program specifies that a proxy can decide which future
+versions of the GNU General Public License can be used, that proxy's
+public statement of acceptance of a version permanently authorizes you
+to choose that version for the Program.
+
+  Later license versions may give you additional or different
+permissions.  However, no additional obligations are imposed on any
+author or copyright holder as a result of your choosing to follow a
+later version.
+
+  15. Disclaimer of Warranty.
+
+  THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
+APPLICABLE LAW.  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT
+HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM "AS IS" WITHOUT WARRANTY
+OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM
+IS WITH YOU.  SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF
+ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
+
+  16. Limitation of Liability.
+
+  IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING
+WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS
+THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY
+GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE
+USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF
+DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD
+PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS),
+EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGES.
+
+  17. Interpretation of Sections 15 and 16.
+
+  If the disclaimer of warranty and limitation of liability provided
+above cannot be given local legal effect according to their terms,
+reviewing courts shall apply local law that most closely approximates
+an absolute waiver of all civil liability in connection with the
+Program, unless a warranty or assumption of liability accompanies a
+copy of the Program in return for a fee.
+
+                     END OF TERMS AND CONDITIONS
+
+======================================================================
+Текст лицензии 7
+
+(The MIT License)
+
+Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+======================================================================
+Текст лицензии 8
+
+Copyright (c) 2012 Barnesandnoble.com, llc, Donavon West, Domenic Denicola, Brian Cavalier
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+======================================================================
+Текст лицензии 9
+
+Copyright (c) 2012 Barnesandnoble.com, llc, Donavon West, and Domenic Denicola
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+======================================================================
+Текст лицензии 10
+
+Node.js is licensed for use as follows:
+
+"""
+Copyright Node.js contributors. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to
+deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+"""
+
+This license applies to parts of Node.js originating from the
+https://github.com/joyent/node repository:
+
+"""
+Copyright Joyent, Inc. and other Node contributors. All rights reserved.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to
+deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+"""
+
+======================================================================
+Текст лицензии 11
+
+Copyright Node.js contributors. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to
+deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+
+======================================================================
+Текст лицензии 12
+
+The ISC License
+
+Copyright (c) Isaac Z. Schlueter
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+
+======================================================================
+Текст лицензии 13
+
+The MIT License (MIT)
+
+Copyright (c) Feross Aboukhadijeh
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+======================================================================
+Текст лицензии 14
+
+(The MIT License)
+
+Copyright (c) 2014 Nathan Rajlich <nathan@tootallnate.net>
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+======================================================================
+Текст лицензии 15
+
+Vex Flow - A JavaScript library for rendering music notation.
+Copyright (c) 2010 Mohit Muthanna Cheppudira
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+======================================================================
+Текст лицензии 16
+
 Copyright (C) Jonas Schievink <jonasschievink@gmail.com>
 
 Permission to use, copy, modify, and/or distribute this software for
@@ -1501,7 +2503,7 @@ AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT
 OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ======================================================================
-Текст лицензии 5
+Текст лицензии 17
 
 Apache License
                         Version 2.0, January 2004
@@ -1706,7 +2708,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ======================================================================
-Текст лицензии 6
+Текст лицензии 18
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -1733,14 +2735,14 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 7
+Текст лицензии 19
 
 This project is dual-licensed under the Unlicense and MIT licenses.
 
 You may use this code under the terms of either license.
 
 ======================================================================
-Текст лицензии 8
+Текст лицензии 20
 
 The MIT License (MIT)
 
@@ -1765,7 +2767,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 9
+Текст лицензии 21
 
 Copyright (c) 2016 Dropbox, Inc.
 All rights reserved.
@@ -1781,7 +2783,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ======================================================================
-Текст лицензии 10
+Текст лицензии 22
 
 Apache License
                         Version 2.0, January 2004
@@ -1986,7 +2988,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ======================================================================
-Текст лицензии 11
+Текст лицензии 23
 
 The MIT License (MIT)
 
@@ -2011,7 +3013,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 12
+Текст лицензии 24
 
 Copyright (c) 2023 The Rust Project Developers
 
@@ -2040,7 +3042,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 13
+Текст лицензии 25
 
 Copyright (c) 2014 The Rust Project Developers
 
@@ -2069,7 +3071,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 14
+Текст лицензии 26
 
 Copyright (c) 2018-2025 The RustCrypto Project Developers
 
@@ -2098,7 +3100,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 15
+Текст лицензии 27
 
 Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.
 
@@ -2121,7 +3123,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 16
+Текст лицензии 28
 
 Copyright (c) 2018 Carl Lerche
 
@@ -2150,7 +3152,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 17
+Текст лицензии 29
 
 MIT License
 
@@ -2175,7 +3177,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 18
+Текст лицензии 30
 
 Copyright (c) 2014 Alex Crichton
 
@@ -2204,7 +3206,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 19
+Текст лицензии 31
 
 Copyright (c) 2020-2026 The RustCrypto Project Developers
 
@@ -2233,7 +3235,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 20
+Текст лицензии 32
 
 Apache License
                         Version 2.0, January 2004
@@ -2439,7 +3441,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ======================================================================
-Текст лицензии 21
+Текст лицензии 33
 
 Copyright (c) 2017 Sergio Benitez
 Copyright (c) 2014 Alex Crichton
@@ -2469,7 +3471,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 22
+Текст лицензии 34
 
 Apache License
                            Version 2.0, January 2004
@@ -2674,7 +3676,7 @@ Apache License
    limitations under the License.
 
 ======================================================================
-Текст лицензии 23
+Текст лицензии 35
 
 MIT License
 
@@ -2699,7 +3701,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 24
+Текст лицензии 36
 
 The MIT License (MIT)
 
@@ -2730,7 +3732,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 25
+Текст лицензии 37
 
 ===============================================================================
 
@@ -3327,7 +4329,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ======================================================================
-Текст лицензии 26
+Текст лицензии 38
 
 Copyright (c) 2021-2026 RustCrypto Developers
 
@@ -3356,7 +4358,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 27
+Текст лицензии 39
 
 Mozilla Public License Version 2.0
 ==================================
@@ -3733,7 +4735,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   defined by the Mozilla Public License, v. 2.0.
 
 ======================================================================
-Текст лицензии 28
+Текст лицензии 40
 
 MIT License
 
@@ -3758,7 +4760,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 29
+Текст лицензии 41
 
 Apache License
                            Version 2.0, January 2004
@@ -3963,7 +4965,7 @@ Apache License
    limitations under the License.
 
 ======================================================================
-Текст лицензии 30
+Текст лицензии 42
 
 Copyright (c) 2024 Jacob Pratt et al.
 
@@ -3986,7 +4988,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 31
+Текст лицензии 43
 
 The MIT License (MIT)
 
@@ -4011,7 +5013,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 32
+Текст лицензии 44
 
 Copyright (c) 2017-2025 RustCrypto Developers
 Copyright (c) 2017 Artyom Pavlov
@@ -4041,7 +5043,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 33
+Текст лицензии 45
 
 Apache License
                         Version 2.0, January 2004
@@ -4219,7 +5221,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
    of your accepting any such warranty or additional liability.
 
 ======================================================================
-Текст лицензии 34
+Текст лицензии 46
 
 Copyright (c) 2018-2019 dirs-rs contributors
 
@@ -4242,7 +5244,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 35
+Текст лицензии 47
 
 MIT License
 
@@ -4273,7 +5275,7 @@ derived from the "nipper" project (https://github.com/importcjj/nipper),
 developed by Chen Jiaju, licensed under the MIT License and the Apache License 2.0 (dual licensed).
 
 ======================================================================
-Текст лицензии 36
+Текст лицензии 48
 
 rust-lang/libm as a whole is available for use under the MIT license:
 
@@ -4328,7 +5330,7 @@ have been licensed under extremely permissive terms.
 ------------------------------------------------------------------------------
 
 ======================================================================
-Текст лицензии 37
+Текст лицензии 49
 
 Creative Commons Legal Code
 
@@ -4453,7 +5455,7 @@ express Statement of Purpose.
     this CC0 or use of the Work.
 
 ======================================================================
-Текст лицензии 38
+Текст лицензии 50
 
 Copyright (c) 2016--2023
 
@@ -4482,7 +5484,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 39
+Текст лицензии 51
 
 MIT License
 
@@ -4511,7 +5513,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 40
+Текст лицензии 52
 
 Copyright (c) 2014-2026 Alex Crichton
 
@@ -4540,7 +5542,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 41
+Текст лицензии 53
 
 Copyright (c) 2017 Contributors
 
@@ -4569,7 +5571,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 42
+Текст лицензии 54
 
 Copyright (c) 2024 Orson Peters
 
@@ -4592,7 +5594,7 @@ the following restrictions:
 3. This notice may not be removed or altered from any source distribution.
 
 ======================================================================
-Текст лицензии 43
+Текст лицензии 55
 
 Copyright (c) 2013-2016 The rust-url developers
 
@@ -4621,7 +5623,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 44
+Текст лицензии 56
 
 Apache License
                         Version 2.0, January 2004
@@ -4826,37 +5828,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ======================================================================
-Текст лицензии 45
-
-Copyright (c) 2018-2026 The rust-random Project Developers
-Copyright (c) 2014 The Rust Project Developers
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-
-======================================================================
-Текст лицензии 46
+Текст лицензии 57
 
 Copyright (c) 2018-2025 The rust-random Project Developers
 Copyright (c) 2014 The Rust Project Developers
@@ -4886,7 +5858,37 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 47
+Текст лицензии 58
+
+Copyright (c) 2018-2026 The rust-random Project Developers
+Copyright (c) 2014 The Rust Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+======================================================================
+Текст лицензии 59
 
 Copyright (c) 2016 Amanieu d'Antras
 
@@ -4915,7 +5917,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 48
+Текст лицензии 60
 
 Copyright (c) 2015 The Rust Project Developers
 
@@ -4944,7 +5946,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 49
+Текст лицензии 61
 
 Copyright (c) 2014 The html5ever Project Developers
 
@@ -4973,7 +5975,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 50
+Текст лицензии 62
 
 Apache License
                         Version 2.0, January 2004
@@ -5178,7 +6180,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ======================================================================
-Текст лицензии 51
+Текст лицензии 63
 
 Copyright (c) 2017 http-rs authors
 
@@ -5207,7 +6209,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 52
+Текст лицензии 64
 
 Copyright (c) 2022-2026 The RustCrypto Project Developers
 
@@ -5236,7 +6238,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 53
+Текст лицензии 65
 
 MIT License
 
@@ -5261,7 +6263,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 54
+Текст лицензии 66
 
 UNICODE LICENSE V3
 
@@ -5311,7 +6313,7 @@ Portions of ICU4X may have been adapted from ICU4C and/or ICU4J.
 ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation and others.
 
 ======================================================================
-Текст лицензии 55
+Текст лицензии 67
 
 Copyright (c) 2013-2025 The rust-url developers
 
@@ -5340,7 +6342,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 56
+Текст лицензии 68
 
 Copyright (c) The rust-url developers
 
@@ -5369,7 +6371,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 57
+Текст лицензии 69
 
 Copyright (c) 2016--2017
 
@@ -5398,7 +6400,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 58
+Текст лицензии 70
 
 MIT License
 
@@ -5423,7 +6425,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 59
+Текст лицензии 71
 
 MIT License
 
@@ -5448,7 +6450,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 60
+Текст лицензии 72
 
 Apache License
                            Version 2.0, January 2004
@@ -5653,7 +6655,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ======================================================================
-Текст лицензии 61
+Текст лицензии 73
 
 MIT License
 
@@ -5678,7 +6680,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 62
+Текст лицензии 74
 
 Copyright (c) 2017 Pyfisch
 
@@ -5701,7 +6703,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 63
+Текст лицензии 75
 
 Copyright (c) The Rust Project Developers
 
@@ -5730,7 +6732,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 64
+Текст лицензии 76
 
 Copyright (c) 2016 The Rust Project Developers
 
@@ -5759,7 +6761,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 65
+Текст лицензии 77
 
 The MIT License (MIT)
 
@@ -5784,7 +6786,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 66
+Текст лицензии 78
 
 Copyright (c) 2014 Sean McArthur
 
@@ -5807,7 +6809,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 67
+Текст лицензии 79
 
 MIT License
 
@@ -5836,7 +6838,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 68
+Текст лицензии 80
 
 Copyright 2013-2014 RAD Game Tools and Valve Software
 Copyright 2010-2014 Rich Geldreich and Tenacious Software LLC
@@ -5854,7 +6856,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 
 ======================================================================
-Текст лицензии 69
+Текст лицензии 81
 
 Copyright (c) 2014 Carl Lerche and other MIO contributors
 
@@ -5877,7 +6879,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 70
+Текст лицензии 82
 
 MIT License
 
@@ -5902,7 +6904,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 71
+Текст лицензии 83
 
 SPDXVersion: SPDX-2.1
 DataLicense: CC0-1.0
@@ -5925,7 +6927,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/muda.git
 Creator: Person: Daniel Thompson-Yvetot
 
 ======================================================================
-Текст лицензии 72
+Текст лицензии 84
 
 Copyright (c) 2015 Jonathan Reem
 
@@ -5954,7 +6956,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 73
+Текст лицензии 85
 
 Copyright (c) Jacob Pratt
 
@@ -5977,7 +6979,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 74
+Текст лицензии 86
 
 Mozilla Public License Version 2.0
 ==================================
@@ -6354,7 +7356,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   defined by the Mozilla Public License, v. 2.0.
 
 ======================================================================
-Текст лицензии 75
+Текст лицензии 87
 
 The MIT License (MIT)
 
@@ -6378,7 +7380,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 76
+Текст лицензии 88
 
 Copyright (c) 2015 Edward Barnard
 
@@ -6401,7 +7403,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 77
+Текст лицензии 89
 
 Copyright (c) 2015 nwin
 
@@ -6430,7 +7432,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 78
+Текст лицензии 90
 
 Apache License
                            Version 2.0, January 2004
@@ -6635,7 +7637,7 @@ Apache License
    limitations under the License.
 
 ======================================================================
-Текст лицензии 79
+Текст лицензии 91
 
 Copyright (c) 2023 Jacob Pratt et al.
 
@@ -6658,7 +7660,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 80
+Текст лицензии 92
 
 MIT License
 
@@ -6683,7 +7685,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 81
+Текст лицензии 93
 
 The MIT License (MIT)
 
@@ -6710,7 +7712,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 82
+Текст лицензии 94
 
 MIT License
 
@@ -6735,7 +7737,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 83
+Текст лицензии 95
 
 Copyright (c) 2020 Osspial
 
@@ -6750,7 +7752,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 
 ======================================================================
-Текст лицензии 84
+Текст лицензии 96
 
 The MIT License (MIT)
 
@@ -6775,7 +7777,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 85
+Текст лицензии 97
 
 MIT License
 
@@ -6800,7 +7802,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 86
+Текст лицензии 98
 
 Copyright (c) 2016-2019 Ulrik Sverdrup "bluss" and scopeguard developers
 
@@ -6829,7 +7831,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 87
+Текст лицензии 99
 
 Apache License
                            Version 2.0, January 2004
@@ -7034,7 +8036,7 @@ Apache License
    limitations under the License.
 
 ======================================================================
-Текст лицензии 88
+Текст лицензии 100
 
 Copyright (c) Individual contributors
 
@@ -7057,7 +8059,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 89
+Текст лицензии 101
 
 Copyright (c) 2015
 
@@ -7086,7 +8088,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 90
+Текст лицензии 102
 
 MIT License
 
@@ -7111,7 +8113,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 91
+Текст лицензии 103
 
 Copyright (c) 2016-2026 The RustCrypto Project Developers
 Copyright (c) 2016 Artyom Pavlov
@@ -7143,7 +8145,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 92
+Текст лицензии 104
 
 MIT License
 
@@ -7168,7 +8170,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 93
+Текст лицензии 105
 
 Copyright 2012-2016 The Rust Project Developers.
 Copyright 2016-2026 Frank Denis.
@@ -7179,7 +8181,7 @@ http://www.apache.org/licenses/LICENSE-2.0> or the MIT license
 option.
 
 ======================================================================
-Текст лицензии 94
+Текст лицензии 106
 
 Copyright (c) 2018 The Servo Project Developers
 
@@ -7208,7 +8210,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 95
+Текст лицензии 107
 
 Copyright (c) 2017 Robert Grosse
 
@@ -7237,7 +8239,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 96
+Текст лицензии 108
 
 Copyright (c) 2012-2013 Mozilla Foundation
 
@@ -7266,7 +8268,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 97
+Текст лицензии 109
 
 The MIT License (MIT)
 
@@ -7293,7 +8295,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 98
+Текст лицензии 110
 
 Copyright 2016 Nika Layzell
 
@@ -7304,7 +8306,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 99
+Текст лицензии 111
 
 SPDXVersion: SPDX-2.1
 DataLicense: CC0-1.0
@@ -7326,7 +8328,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/tao.git
 Creator: Person: Daniel Thompson-Yvetot
 
 ======================================================================
-Текст лицензии 100
+Текст лицензии 112
 
 SPDXVersion: SPDX-2.1
 DataLicense: CC0-1.0
@@ -7350,7 +8352,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/tauri.git
 Creator: Person: Daniel Thompson-Yvetot
 
 ======================================================================
-Текст лицензии 101
+Текст лицензии 113
 
 MIT License
 
@@ -7375,7 +8377,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 102
+Текст лицензии 114
 
 Copyright (c) 2015 Keegan McAllister
 
@@ -7404,7 +8406,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 103
+Текст лицензии 115
 
 Copyright (c) Jacob Pratt et al.
 
@@ -7427,7 +8429,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 104
+Текст лицензии 116
 
 MIT License
 
@@ -7452,7 +8454,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 105
+Текст лицензии 117
 
 Copyright (c) 2019 Tokio Contributors
 
@@ -7481,7 +8483,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 106
+Текст лицензии 118
 
 SPDXVersion: SPDX-2.1
 DataLicense: CC0-1.0
@@ -7504,12 +8506,12 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/tray-icon.git
 Creator: Person: Daniel Thompson-Yvetot
 
 ======================================================================
-Текст лицензии 107
+Текст лицензии 119
 
 MIT OR Apache-2.0
 
 ======================================================================
-Текст лицензии 108
+Текст лицензии 120
 
 Apache License
                         Version 2.0, January 2004
@@ -7714,7 +8716,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ======================================================================
-Текст лицензии 109
+Текст лицензии 121
 
 The MIT License (MIT)
 
@@ -7739,7 +8741,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 110
+Текст лицензии 122
 
 UNICODE LICENSE V3
 
@@ -7782,7 +8784,7 @@ dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 
 ======================================================================
-Текст лицензии 111
+Текст лицензии 123
 
 MIT License
 
@@ -7807,7 +8809,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 112
+Текст лицензии 124
 
 Copyright Mozilla Foundation
 
@@ -7836,7 +8838,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 113
+Текст лицензии 125
 
 Copyright (c) 2014 The Rust Project Developers
 Copyright (c) 2018 Ashley Mannix, Christopher Armstrong, Dylan DPC, Hunar Roop Kahlon
@@ -7866,7 +8868,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ======================================================================
-Текст лицензии 114
+Текст лицензии 126
 
 Apache License
                            Version 2.0, January 2004
@@ -8071,7 +9073,7 @@ Apache License
    limitations under the License.
 
 ======================================================================
-Текст лицензии 115
+Текст лицензии 127
 
 MIT License
 
@@ -8096,7 +9098,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 116
+Текст лицензии 128
 
 MIT License
 
@@ -8121,7 +9123,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 117
+Текст лицензии 129
 
 SPDXVersion: SPDX-2.1
 DataLicense: CC0-1.0
@@ -8144,7 +9146,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/window-vibrancy.git
 Creator: Person: Daniel Thompson-Yvetot
 
 ======================================================================
-Текст лицензии 118
+Текст лицензии 130
 
 MIT License
 
@@ -8169,7 +9171,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ======================================================================
-Текст лицензии 119
+Текст лицензии 131
 
 SPDXVersion: SPDX-2.1
 DataLicense: CC0-1.0
@@ -8193,7 +9195,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/wry.git
 Creator: Person: Daniel Thompson-Yvetot
 
 ======================================================================
-Текст лицензии 120
+Текст лицензии 132
 
 (C) 2024 Trifecta Tech Foundation 
 

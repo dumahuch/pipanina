@@ -18,15 +18,26 @@ export interface SessionRecord {
   feeling: string | null;
   finished: boolean;
 }
+/** Ноты, которые человек добавил сам. Лежат только здесь, в приложение не входят. */
+export interface StoredPiece {
+  id: string;
+  title: string;
+  author: string;
+  /** MusicXML */
+  xml: string;
+  addedAt: number;
+}
 export interface Backup {
   app: 'pipanina';
   version: 1;
   savedAt: string;
   sessions: SessionRecord[];
   settings: Record<string, unknown>;
+  /** в копиях до версии 0.4 нот нет */
+  pieces?: StoredPiece[];
 }
 
-const memory = { sessions: new Map<string, SessionRecord>(), settings: new Map<string, unknown>() };
+const memory = { sessions: new Map<string, SessionRecord>(), settings: new Map<string, unknown>(), pieces: new Map<string, StoredPiece>() };
 let db: IDBDatabase | null = null;
 
 const wrap = <T>(r: IDBRequest<T>) =>
@@ -38,11 +49,14 @@ const wrap = <T>(r: IDBRequest<T>) =>
 /** Возвращает false, если браузер не дал хранилище: тогда всё живёт до закрытия страницы. */
 export async function openStore(): Promise<boolean> {
   try {
-    const request = indexedDB.open('pipanina', 1);
+    const request = indexedDB.open('pipanina', 2);
     const slow = new Promise<never>((_, no) => setTimeout(() => no(new Error('Хранилище не отвечает')), 4000));
-    request.onupgradeneeded = () => {
-      request.result.createObjectStore('sessions', { keyPath: 'id' });
-      request.result.createObjectStore('settings');
+    request.onupgradeneeded = (e) => {
+      if (e.oldVersion < 1) {
+        request.result.createObjectStore('sessions', { keyPath: 'id' });
+        request.result.createObjectStore('settings');
+      }
+      if (e.oldVersion < 2) request.result.createObjectStore('pieces', { keyPath: 'id' });
     };
     db = await Promise.race([wrap(request), slow]);
     // другая вкладка с новой версией не должна ждать эту
@@ -53,7 +67,7 @@ export async function openStore(): Promise<boolean> {
     return false;
   }
 }
-const at = (name: 'sessions' | 'settings', mode: IDBTransactionMode) => db!.transaction(name, mode).objectStore(name);
+const at = (name: 'sessions' | 'settings' | 'pieces', mode: IDBTransactionMode) => db!.transaction(name, mode).objectStore(name);
 
 export async function saveSession(s: SessionRecord) {
   const plain = structuredClone(s);
@@ -76,8 +90,21 @@ export async function loadSettings(): Promise<Record<string, unknown>> {
   return Object.fromEntries(names.map((k, i) => [String(k), values[i]]));
 }
 
+export async function allPieces(): Promise<StoredPiece[]> {
+  const list = db ? ((await wrap(at('pieces', 'readonly').getAll())) as StoredPiece[]) : [...memory.pieces.values()];
+  return list.sort((a, b) => a.addedAt - b.addedAt);
+}
+export async function savePiece(p: StoredPiece) {
+  if (db) await wrap(at('pieces', 'readwrite').put(p));
+  else memory.pieces.set(p.id, p);
+}
+export async function removePiece(id: string) {
+  if (db) await wrap(at('pieces', 'readwrite').delete(id));
+  else memory.pieces.delete(id);
+}
+
 export async function makeBackup(): Promise<Backup> {
-  return { app: 'pipanina', version: 1, savedAt: new Date().toISOString(), sessions: await allSessions(), settings: await loadSettings() };
+  return { app: 'pipanina', version: 1, savedAt: new Date().toISOString(), sessions: await allSessions(), settings: await loadSettings(), pieces: await allPieces() };
 }
 export function parseBackup(text: string): Backup {
   let b: Partial<Backup>;
@@ -91,9 +118,11 @@ export function parseBackup(text: string): Backup {
   const good = (s: SessionRecord) =>
     typeof s?.id === 'string' && [s.startedAt, s.sec, s.step].every(Number.isFinite) && (s.feeling === null || typeof s.feeling === 'string') && Array.isArray(s.parts);
   if (!Array.isArray(b.sessions) || !b.sessions.every(good)) throw new Error('Копия повреждена.');
-  return { ...(b as Backup), settings: b.settings ?? {} };
+  const whole = (p: StoredPiece) => [p?.id, p?.title, p?.author, p?.xml].every((x) => typeof x === 'string') && Number.isFinite(p.addedAt);
+  if (b.pieces !== undefined && !(Array.isArray(b.pieces) && b.pieces.every(whole))) throw new Error('Копия повреждена.');
+  return { ...(b as Backup), settings: b.settings ?? {}, pieces: b.pieces ?? [] };
 }
-const PORTABLE = ['german', 'minutes', 'step', 'variant', 'tight', 'piano'];
+const PORTABLE = ['play', 'german', 'minutes', 'step', 'variant', 'tight', 'piano'];
 /**
  * Добавляет занятия из копии. Те, что уже есть, не удваиваются. Настройки и шаг берутся,
  * только если копия свежее того, что здесь: старый файл не откатывает обучение назад.
@@ -105,6 +134,8 @@ export async function restore(b: Backup): Promise<number> {
   const newest = Math.max(0, ...b.sessions.map((s) => s.startedAt));
   const fresh = b.sessions.filter((s) => !have.has(s.id));
   for (const s of fresh) await saveSession(s);
+  const known = new Set((await allPieces()).map((p) => p.id));
+  for (const p of b.pieces ?? []) if (!known.has(p.id)) await savePiece(p);
   if (newest > (own[0]?.startedAt ?? 0) || !own.length)
     for (const [k, v] of Object.entries(b.settings)) if (PORTABLE.includes(k)) await saveSetting(k, v);
   return fresh.length;

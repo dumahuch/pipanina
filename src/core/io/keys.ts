@@ -5,6 +5,8 @@ export type KeyEvent =
   | { type: 'off'; n: number; t: number; src: Source }
   | { type: 'pedal'; down: boolean; value: number; t: number; src: Source };
 /** Клавиша, которую показывает программа: это не нажатие человека. */
+/** вместо номера клавиши: отпустить всё, что нажала программа */
+export const ALL = -1;
 export interface Ghost {
   n: number;
   ms: number;

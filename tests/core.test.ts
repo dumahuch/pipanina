@@ -7,6 +7,8 @@ import { judgeRhythm, parsePattern } from '../src/core/music/rhythm';
 import { STEPS } from '../src/features/session/steps';
 import { parseMidi } from '../src/core/io/keys';
 import { parseBackup } from '../src/core/io/store';
+import { evenness, TempoRun, WaitRun } from '../src/features/pieces/rules';
+import { barAt, easyTempo, shiftFor, stepsOf, type PieceNote, type Score } from '../src/features/pieces/score';
 import { LENGTHS, METER, PULSE } from '../src/features/lessons/ritm';
 
 describe('ноты', () => {
@@ -145,4 +147,44 @@ it('чужой файл не принимается за копию', () => {
   expect(() => parseBackup('{}')).toThrow('не копия');
   expect(() => parseBackup('{"app":"pipanina","version":1,"sessions":[{}]}')).toThrow('повреждена');
   expect(parseBackup('{"app":"pipanina","version":1,"sessions":[]}').settings).toEqual({});
+});
+
+describe('пьесы', () => {
+  const note = (id: number, n: number, at: number, len = 1): PieceNote => ({ id, n, name: '', at, len, hand: n < 60 ? 'l' : 'r', bar: Math.floor(at / 4) });
+  const line = [note(0, 64, 0), note(1, 48, 0, 4), note(2, 64, 1), note(3, 65, 2)];
+  it('ноты вместе это один шаг', () => expect(stepsOf(line).map((s) => s.notes.map((x) => x.n))).toEqual([[48, 64], [64], [65]]));
+  it('ждёт все ноты шага, порядок любой, ошибку помнит', () => {
+    const w = new WaitRun(stepsOf(line));
+    expect(w.hit(64)).toEqual({ kind: 'part', missed: false });
+    expect(w.hit(64).kind).toBe('part');
+    expect(w.hit(50).kind).toBe('bad');
+    expect(w.hit(48)).toEqual({ kind: 'done', missed: true });
+    expect(w.hit(64)).toEqual({ kind: 'done', missed: false });
+    expect(w.hit(65).kind).toBe('done');
+    expect([w.first, w.clean, w.step]).toEqual([2, false, undefined]);
+  });
+  it('по счёту: повтор той же клавиши достаётся ближайшей ноте', () => {
+    const t = new TempoRun(line, (at) => at * 1000, 350);
+    expect(t.hit(64, 940)?.id).toBe(2);
+    expect(t.hit(64, 100)?.id).toBe(0);
+    expect(t.hit(65, 1500)).toBeNull();
+    expect(t.extra).toBe(1);
+    expect(t.late(400).map((x) => x.id)).toEqual([1]);
+    expect(t.late(2300)).toEqual([]);
+    expect(t.late(2400).map((x) => x.id)).toEqual([3]);
+  });
+  it('постоянное опоздание не портит ровность, неровность видна', () => {
+    expect(evenness([0, 1, 2, 3, 4].map((x) => [x, x * 600 + 90]))).toEqual({ ms: 0, bpm: 100 });
+    expect(evenness([0, 1, 2, 3].map((x) => [x, x * 600 + (x % 2 ? 120 : 0)]))!.ms).toBeGreaterThan(45);
+    expect(evenness([[0, 0]])).toBeNull();
+  });
+  it('низкая пьеса сдвигает экран на октаву, обычная нет', () => {
+    expect(shiftFor(line, 48, 83)).toBe(0);
+    expect(shiftFor([note(0, 36, 0), note(1, 60, 0)], 48, 83)).toBe(-12);
+  });
+  it('такт по времени, в том числе с затактом', () => {
+    const s = { bars: [{ at: 0, len: 3 }, { at: 3, len: 4 }, { at: 7, len: 4 }] } as Score;
+    expect([0, 2.9, 3, 6.99, 7, 50].map((t) => barAt(s, t))).toEqual([0, 0, 1, 1, 2, 2]);
+  });
+  it('разучивать начинаем медленнее', () => expect([126, 100, 60, 35].map(easyTempo)).toEqual([75, 60, 40, 35]));
 });

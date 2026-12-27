@@ -4,14 +4,14 @@
   import { HIGH, LOW } from './geometry';
 
   /** Вся клавиатура: светлым показан кусок, который виден крупно. outside: нажата клавиша за его пределами. */
-  const { outside }: { outside: number | null } = $props();
+  const { outside, shift = 0 }: { outside: number | null; shift?: number } = $props();
   const first = $derived(isWhite(app.range[0]) ? app.range[0] : app.range[0] - 1);
   const keys = $derived.by(() => {
     let w = 0;
     return Array.from({ length: app.range[1] - first + 1 }, (_, i) => first + i).map((n) => ({ n, white: isWhite(n), x: isWhite(n) ? w++ * 6 : w * 6 - 2.5 }));
   });
   const width = $derived(keys.filter((k) => k.white).length * 6 - 1);
-  const fill = (n: number, white: boolean) => (n === outside ? 'var(--light)' : white ? (n >= LOW && n <= HIGH ? '#f5f3ee' : '#ffffff3d') : '#0b0c0e');
+  const fill = (n: number, white: boolean) => (n === outside ? 'var(--light)' : white ? (n >= LOW + shift && n <= HIGH + shift ? '#f5f3ee' : '#ffffff3d') : '#0b0c0e');
 </script>
 
 <svg class="map" viewBox="0 0 {width} 18" role="img" aria-label="Три октавы на экране, где они на полной клавиатуре">

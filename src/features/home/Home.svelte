@@ -36,6 +36,7 @@
     {#if !app.keeps}<p class="warn">Браузер не разрешил хранить историю. После закрытия страницы она пропадёт.</p>{/if}
   </div>
   <nav class="foot words">
+    <button onclick={() => app.go({ name: 'pieces' })}>Пьесы</button>
     <button onclick={() => app.go({ name: 'path' })}>Весь путь</button>
     <button onclick={() => app.go({ name: 'history' })}>Прошлые занятия</button>
     <button onclick={() => app.go({ name: 'settings' })}>Настройки</button>

@@ -2,7 +2,7 @@
   "license": "MIT",
   "name": "pipanina",
   "private": true,
-  "version": "0.3.1",
+  "version": "0.4.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -28,6 +28,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@tauri-apps/api": "^2.13.0"
+    "@tauri-apps/api": "^2.13.0",
+    "opensheetmusicdisplay": "^3.0.0"
   }
 }

@@ -6,6 +6,7 @@
   import Path from './features/home/Path.svelte';
   import Settings from './features/home/Settings.svelte';
   import { LESSONS, LessonScreen } from './features/lessons';
+  import { Pieces, PieceScreen } from './features/pieces';
   import { Session } from './features/session';
 </script>
 
@@ -22,6 +23,8 @@
     {:else if app.route.name === 'path'}<Path />
     {:else if app.route.name === 'settings'}<Settings />
     {:else if app.route.name === 'lesson' && LESSONS.includes(app.route.id)}{#key app.route.id}<LessonScreen id={app.route.id} />{/key}
+    {:else if app.route.name === 'pieces'}<Pieces />
+    {:else if app.route.name === 'piece'}{#key app.route.id}<PieceScreen id={app.route.id} />{/key}
     {:else}<Home />{/if}
     {#snippet failed(_error, reset)}
       <main class="page">

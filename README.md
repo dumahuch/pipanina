@@ -13,4 +13,6 @@
 - Записи рояля: Salamander Grand Piano V3, Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Укорочены, сведены в моно и сжаты.
 - Нотные знаки: шрифт Bravura, Steinberg, SIL OFL 1.1.
 - Шрифт Commissioner, SIL OFL 1.1, текст лицензии в `src/core/assets/fonts`.
+- Ноты рисует [OpenSheetMusicDisplay](https://opensheetmusicdisplay.org) (BSD-3-Clause) на основе VexFlow (MIT).
+- «Ода к радости»: мелодия Бетховена в общественном достоянии, облегчённое переложение своё.
 - Картинки рояля и клавиш свои: модель построена и просчитана в Blender для этого приложения.

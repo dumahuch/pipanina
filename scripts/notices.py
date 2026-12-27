@@ -14,9 +14,11 @@ def add(title,d,extra=''):
 for f,t in [('Bravura','Нотные знаки Bravura, Steinberg, SIL OFL 1.1'),('Commissioner','Шрифт Commissioner, SIL OFL 1.1')]:
     out.append(f"\n{'='*70}\n{t}\n\n"+open(f'src/core/assets/fonts/{f}-LICENSE.txt').read())
 missing=[]; texts={}
-for n in ['svelte','@tauri-apps/api']:
+for n in ['svelte','@tauri-apps/api','opensheetmusicdisplay','typescript-collections','jszip','pako','lie','immediate','setimmediate','readable-stream','core-util-is','inherits','isarray','process-nextick-args','safe-buffer','string_decoder','util-deprecate']:
     p=json.load(open(f'node_modules/{n}/package.json'))
     if not add(f"{n} {p['version']} ({p.get('license')})",f'node_modules/{n}'): missing.append(n)
+# VexFlow вшит внутрь OpenSheetMusicDisplay, отдельного пакета нет
+if not add('vexflow 1.2.93 (MIT)','scripts/licenses/vexflow'): missing.append('vexflow')
 m=json.loads(subprocess.check_output(['cargo','metadata','--format-version','1','--filter-platform','x86_64-pc-windows-gnu','--manifest-path','src-tauri/Cargo.toml']))
 ids={p['id']:p for p in m['packages']}; nodes={n['id']:n for n in m['resolve']['nodes']}
 seen=set(); todo=[m['resolve']['root']]

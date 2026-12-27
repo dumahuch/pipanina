@@ -69,7 +69,7 @@ const clash = () => {
     return r.getBoundingClientRect();
   };
   const box = (e) => (/^(H1|P)$/.test(e.tagName) ? text(e) : e.getBoundingClientRect());
-  const all = [...document.querySelectorAll('.say h1, .say p, .say button, .say .staff, .say .lane, .say .force, .ends button, .seat .top button, .now, .map')].filter((e) => box(e).width);
+  const all = [...document.querySelectorAll('.say h1, .say p, .say button:not(.bars *), .say .staff, .say .lane, .say .sheet, .say .bars, .say .force, .ends button, .seat .top button:not(.now *), .top .now, .map')].filter((e) => box(e).width);
   const bad = [];
   const keys = document.querySelector('.keys [data-n]').getBoundingClientRect().top;
   for (const [i, a] of all.entries()) {
@@ -497,8 +497,199 @@ async function testPhone() {
   await d.screenshot({ path: `${shots}/glavnaya.png`, fullPage: true });
 }
 
+/** Две руки, затакт, бемоль при ключе, лига, аккорд, украшение и бас ниже экрана. */
+const TRICKY = `<?xml version="1.0"?><score-partwise version="4.0"><work><work-title>Проба &lt;b&gt;</work-title></work><part-list><score-part id="V"><part-name>Voice</part-name></score-part><score-part id="P"><part-name>Piano</part-name></score-part></part-list>
+<part id="V"><measure number="0" implicit="yes"><attributes><divisions>2</divisions><key><fifths>-1</fifths></key><time><beats>3</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes><note><pitch><step>A</step><octave>5</octave></pitch><duration>2</duration><type>quarter</type></note></measure><measure number="1"><note><rest/><duration>6</duration></note></measure><measure number="2"><note><rest/><duration>6</duration></note></measure></part>
+<part id="P"><measure number="0" implicit="yes"><attributes><divisions>2</divisions><key><fifths>-1</fifths></key><time><beats>3</beats><beat-type>4</beat-type></time><staves>2</staves><clef number="1"><sign>G</sign><line>2</line></clef><clef number="2"><sign>F</sign><line>4</line></clef></attributes><sound tempo="120"/>
+<note><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><staff>1</staff></note><backup><duration>2</duration></backup><note><rest/><duration>2</duration><voice>2</voice><type>quarter</type><staff>2</staff></note></measure>
+<measure number="1"><note><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><tie type="start"/><voice>1</voice><type>half</type><staff>1</staff><notations><tied type="start"/></notations></note><note><chord/><pitch><step>C</step><octave>5</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><staff>1</staff></note><note><grace/><pitch><step>G</step><octave>4</octave></pitch><voice>1</voice><type>eighth</type><staff>1</staff></note><note><pitch><step>F</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><staff>1</staff></note><backup><duration>6</duration></backup><note><pitch><step>F</step><octave>1</octave></pitch><duration>6</duration><voice>2</voice><type>half</type><dot/><staff>2</staff></note></measure>
+<measure number="2"><note><pitch><step>F</step><octave>4</octave></pitch><duration>6</duration><voice>1</voice><type>half</type><dot/><staff>1</staff></note><backup><duration>6</duration></backup><note><pitch><step>F</step><octave>2</octave></pitch><duration>6</duration><voice>2</voice><type>half</type><dot/><staff>2</staff></note></measure></part></score-partwise>`;
+const RIGHT = [64, 64, 65, 67, 67, 65, 64, 62, 60, 60, 62, 64, 64, 62, 62];
+const RIGHT_AT = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13.5, 14];
+const pieceFile = (name, body) => ({ name, mimeType: 'application/xml', buffer: Buffer.from(body) });
+
+async function testPieces() {
+  const p = await open(DESK);
+  await p.tap('Подключить пианино');
+  await p.tap('Подключить');
+  await p.play(28, 60, 20);
+  await p.play(103, 60, 110);
+  await p.evaluate(() => window.piano.pedal(127));
+  await p.tap('Да, из пианино');
+  await p.tap('Сыграть');
+  await p.waitForTimeout(1700);
+  await p.tap('Слышно из пианино');
+  await p.waitForTimeout(2300);
+  await p.goto(`${url}#piesy`);
+  await p.locator('.piece').first().click();
+  await p.waitForSelector('.bars');
+  ok('пьеса: зовёт обе руки', (await p.big()) === 'До левой и ми правой', await p.big());
+  // у штилей нет заливки, их видно только по обводке
+  ok('ноты: ни одной чёрной линии на чёрном лаке', await p.evaluate(() => [...document.querySelectorAll('.ink path')].every((e) => !/^rgb\(0, 0, 0\)|^none/.test(getComputedStyle(e).stroke))));
+  ok('пьеса: пальцы на клавишах', (await p.locator('.fing').count()) === 2);
+  await p.play(64);
+  ok('ждёт вторую руку', (await p.big()) === 'До', await p.big());
+  await p.play(48);
+  ok('обе взяты, идёт дальше', (await p.big()) === 'Ми', await p.big());
+  await p.play(66);
+  ok('неверная: сказано, куда идти', (await p.big()) === 'Не эта' && (await p.small()) === 'Ми левее.', await p.small());
+  await p.play(52);
+  ok('та же нота в другой октаве', (await p.small()).includes('октава ниже'), await p.small());
+  await p.play(64);
+  ok('ошибка отмечена у такта и в нотах', (await p.locator('.bars .bad').count()) === 1 && (await p.locator('.ink .miss').count()) === 1);
+  await p.play(103);
+  ok('правая крайняя клавиша: сначала', (await p.big()) === 'До левой и ми правой' && !(await p.locator('.ink .miss').count()), await p.big());
+
+  // одна рука, повтор тактов, чистый круг
+  await p.tap('Правая');
+  await p.tap('Такт 1');
+  await p.tap('Такт 2');
+  for (const n of RIGHT.slice(0, 8)) await p.play(n, 30);
+  ok('повтор двух тактов: чистый круг посчитан', (await p.small()).startsWith('Чисто 1 раз подряд'), await p.small());
+  await p.tap('Вся пьеса');
+
+  // по счёту: играем вместе с программой точно по её часам
+  await p.tap('Такт 1');
+  await p.tap('Такт 4');
+  await p.tap('По счёту');
+  for (let i = 0; i < 12; i++) await p.tap('Быстрее');
+  const count = await p.locator('.controls output').innerText();
+  ok('темп меняется', count === 'Темп 120', count);
+  const run = async (view, shift = () => 0) => {
+    await p.evaluate(({ notes, at, shifts }) => {
+      const big = () => document.querySelector('.phrase h1').textContent;
+      window.finished = new Promise((done) => {
+        const seen = () => {
+          if (big() !== '1') return requestAnimationFrame(seen);
+          const zero = performance.now() + 4 * 500;
+          notes.forEach((n, i) => {
+            setTimeout(() => window.piano.on(n + shifts[i]), zero + at[i] * 500 - performance.now());
+            setTimeout(() => window.piano.off(n + shifts[i]), zero + at[i] * 500 + 200 - performance.now());
+          });
+          setTimeout(done, zero + 17 * 500 - performance.now());
+        };
+        seen();
+      });
+      [...document.querySelectorAll('.ends button')].at(-1).click();
+    }, { notes: RIGHT, at: RIGHT_AT, shifts: RIGHT.map((_, i) => shift(i)) });
+    await p.waitForTimeout(6000);
+    await p.screenshot({ path: `${shots}/p-schet-${view}.png` });
+    await p.evaluate(() => window.finished);
+  };
+  await run('noty');
+  ok('по счёту: все ноты верные', (await p.big()) === 'Все ноты верные' && /ровно|Ровно/.test(await p.small()), `${await p.big()} ${await p.small()}`);
+  await p.tap('Падающие');
+  await run('struny', (i) => (i === 5 ? 1 : 0));
+  ok('по счёту в струнах: ошибка поймана', (await p.big()) === 'Верно 14 из 15' && (await p.small()).includes('Лишних нажатий: 1'), `${await p.big()} ${await p.small()}`);
+  await p.tap('Ждать меня');
+  await p.play(64);
+  ok('струны: во время игры настройки убраны', (await p.locator('.flow').count()) === 1 && (await p.getByRole('button', { name: 'Остановить' }).isVisible()));
+  await p.tap('Остановить');
+  await p.tap('Послушать');
+  await p.waitForTimeout(700);
+  ok('послушать: клавиши играют сами', (await p.locator('.board img.down').count()) > 0);
+  await p.tap('Остановить');
+  await p.waitForTimeout(400);
+  ok('остановка снимает звук', !(await p.locator('.board img.down').count()));
+  await p.reload();
+  await p.waitForSelector('.bars');
+  ok('вид, рука и темп запомнены', (await p.locator('.top [aria-pressed=true]').innerText()) === 'Падающие' && (await p.locator('.controls output').innerText()) === 'Темп 120');
+  ok('игра пьес без ошибок в консоли', !p.errors.length, p.errors.join('; '));
+}
+
+async function testOwnPieces() {
+  const p = await open(DESK);
+  await p.tap('Подключить пианино');
+  await p.tap('Подключить');
+  await p.goto(`${url}#piesy`);
+  await p.locator('input[type=file]').setInputFiles([pieceFile('a.musicxml', TRICKY), pieceFile('b.pdf', '%PDF-1.4'), pieceFile('c.xml', '<html></html>')]);
+  await p.waitForFunction(() => document.querySelector('[role=status]').textContent.includes('c.xml'));
+  ok('чужие файлы объяснены, нужный добавлен', (await p.locator('.piece').count()) === 2 && (await p.locator('.piece').last().innerText()).startsWith('Проба <b>'), await p.locator('[role=status]').innerText());
+  await p.screenshot({ path: `${shots}/p-polka.png` });
+  await p.locator('.piece').last().click();
+  await p.waitForSelector('.bars');
+  ok('затакт и бемоль: си-бемоль', (await p.big()) === 'Си-бемоль', await p.big());
+  await p.screenshot({ path: `${shots}/p-svoi.png` });
+  await p.play(70);
+  ok('бас ниже экрана назван', (await p.big()) === 'Фа левой и ля, до правой' && (await p.small()).includes('левее'), `${await p.big()} ${await p.small()}`);
+  for (const n of [69, 72, 29]) await p.play(n);
+  ok('аккорд взят', (await p.big()) === 'Фа', await p.big());
+  await p.play(67);
+  ok('украшение ошибкой не считается', (await p.big()) === 'Фа', await p.big());
+  for (const n of [65, 65, 41]) await p.play(n);
+  ok('пьеса до конца', (await p.big()) === 'Без единой ошибки', await p.big());
+  await p.goto(`${url}#piesy`);
+  await p.waitForFunction(() => document.querySelectorAll('.piece').length === 2);
+  await p.getByRole('button', { name: /^Убрать/ }).click();
+  await p.getByRole('button', { name: /^Убрать/ }).click();
+  await p.waitForFunction(() => document.querySelectorAll('.piece').length === 1);
+  ok('своя пьеса убирается со второго нажатия', true);
+  await p.goto(`${url}#piesa-net`);
+  ok('нет такой пьесы: сказано', (await p.big()) === 'Такой пьесы здесь нет.' || (await p.waitForTimeout(300), (await p.big()) === 'Такой пьесы здесь нет.'));
+  ok('пьесы без ошибок в консоли', !p.errors.length, p.errors.join('; '));
+}
+
+async function testPieceFits() {
+  // подсказка выключена: приходит, когда человек застрял
+  const q = await open(DESK, {}, true);
+  await q.goto(`${url}#piesa-oda`);
+  await q.waitForSelector('.bars');
+  await q.tap('Подсказка');
+  const hidden = await q.locator('.fing').count();
+  await q.clock.runFor(4200);
+  ok('подсказка приходит после заминки', hidden === 0 && (await q.locator('.fing').count()) === 2);
+  for (const size of [DESK, LOW, { width: 1920, height: 1000 }, { width: 1366, height: 600 }, { width: 1280, height: 860 }]) {
+    await q.setViewportSize(size);
+    await q.waitForTimeout(80);
+    const bad = await q.clash();
+    ok(`пьеса ${size.width}×${size.height}: ничего не налезает`, !bad.length, bad.join('; '));
+  }
+}
+
+/** Человек пришёл с версии 0.3: база первой версии, занятия должны остаться. */
+async function testMove() {
+  const p = await open(DESK);
+  await p.goto('about:blank');
+  const old = await p.context().newPage();
+  await old.route('**/*', (r) => r.continue());
+  await old.goto(new URL('../LICENSE', import.meta.url).href);
+  await old.evaluate(
+    () =>
+      new Promise((ok, no) => {
+        const drop = indexedDB.deleteDatabase('pipanina');
+        drop.onerror = no;
+        drop.onsuccess = () => {
+          const r = indexedDB.open('pipanina', 1);
+          r.onupgradeneeded = () => {
+            r.result.createObjectStore('sessions', { keyPath: 'id' }).put({ id: 'a', startedAt: 1766500000000, minutes: 20, step: 2, variant: 0, sec: 600, parts: [], tight: false, feeling: null, finished: true });
+            r.result.createObjectStore('settings').put(2, 'step');
+          };
+          r.onsuccess = () => (r.result.close(), ok());
+        };
+      }),
+  );
+  await old.close();
+  await p.goto(`${url}#istoriya`);
+  await p.waitForSelector('.history li');
+  ok('занятия из версии 0.3 на месте', (await p.locator('.history li').count()) === 1);
+  await p.goto(`${url}#piesy`);
+  await p.locator('input[type=file]').setInputFiles(pieceFile('a.musicxml', TRICKY));
+  await p.waitForFunction(() => document.querySelectorAll('.piece').length === 2);
+  await p.goto(`${url}#istoriya`);
+  const [file] = await Promise.all([p.waitForEvent('download'), p.tap('Сохранить копию')]);
+  const path = `${shots}/kopiya-noty.json`;
+  await file.saveAs(path);
+  const q = await open(DESK);
+  await q.goto(`${url}#istoriya`);
+  await q.locator('input[type=file]').setInputFiles(path);
+  await q.waitForSelector('.history li');
+  await q.goto(`${url}#piesy`);
+  ok('свои ноты переезжают вместе с копией', await q.waitForFunction(() => document.querySelectorAll('.piece').length === 2, null, { timeout: 3000 }).then(() => true, () => false));
+  ok('перенос без ошибок', ![...p.errors, ...q.errors].length, [...p.errors, ...q.errors].join('; '));
+}
+
 const only = process.argv[2];
-const all = { check: testCheck, lessons: testLessons, session: testSession, steps: testSteps, sturdy: testSturdy, phone: testPhone };
+const all = { check: testCheck, lessons: testLessons, session: testSession, steps: testSteps, sturdy: testSturdy, phone: testPhone, pieces: testPieces, own: testOwnPieces, fits: testPieceFits, move: testMove };
 await Promise.all(Object.entries(all).filter(([k]) => !only || only.split(',').includes(k)).map(([k, f]) => f().catch((e) => ok(`${k}: прогон дошёл до конца`, false, (e.stack ?? e.message).slice(0, 900)))));
 await browser.close();
 console.log(failed ? `Не прошло: ${failed}` : 'Всё прошло');

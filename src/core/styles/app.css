@@ -135,6 +135,58 @@ button:disabled { opacity: 0.4; cursor: default; }
 .lane s { top: calc(58% - 20px); width: 6px; height: 40px; margin-left: -3px; border-radius: 3px; background: var(--steel); }
 .lane i { top: 6%; bottom: 20%; left: 0; width: 3px; background: #fff; box-shadow: 0 0 16px 4px #fff8; will-change: transform; }
 
+/* пьесы: полка */
+.shelf .side { gap: clamp(8px, 1.8vh, 18px); top: 66px; bottom: 16px; }
+.shelf ul { width: 100%; overflow: auto; scrollbar-width: thin; }
+.shelf li { display: flex; justify-content: space-between; align-items: center; gap: 18px; border-bottom: 1px solid var(--sheen); }
+.shelf .piece { flex: 1; padding: 9px 0; line-height: 1.25; }
+.shelf .piece b { display: block; font-weight: 450; }
+.shelf li > .soft { flex: none; }
+.sheet-table { position: absolute; width: 1200px; height: 0; overflow: hidden; visibility: hidden; }
+
+/* игра по нотам: фраза с кнопками по краям, настройки, такты, ноты */
+.play .ends, .play .say { top: clamp(68px, 11vh, 130px); }
+.play .ends { bottom: auto; }
+.play .phrase { flex: none; }
+.play .phrase p { white-space: nowrap; }
+.play .now { max-width: 100%; display: flex; align-items: center; gap: 22px; }
+.play .now button { flex: none; min-height: 32px; }
+.play .name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.controls > div { display: flex; gap: 0 18px; align-items: center; }
+.controls { gap: 0 44px; }
+.controls output { font-variant-numeric: tabular-nums; color: var(--light); }
+.controls [aria-label='Темп'] button { min-width: 36px; text-align: center; font-size: 1.4em; line-height: 1; }
+.controls[inert], .bars[inert] { opacity: 0.45; }
+.say > .bars { display: flex; width: 100%; max-width: none; flex: none; }
+.bars button { flex: 1 1 0; min-height: 26px; position: relative; font-size: 13px; line-height: 1; text-align: center; color: var(--light-soft); border-bottom: 3px solid #ffffff2e; margin-right: 2px; font-variant-numeric: tabular-nums; }
+.bars button:hover { color: var(--light); border-color: #ffffff80; }
+.bars .here { color: var(--light); border-color: var(--light); }
+.bars [aria-pressed='true'] { background: #ffffff1f; color: var(--light); }
+.bars .slow::after, .bars .bad::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--light-soft); }
+.bars .bad::after { background: var(--miss); }
+.say > .sheet { position: relative; flex: 1 1 0; min-height: 0; width: 100vw; max-width: none; overflow: hidden; cursor: pointer; }
+.sheet.hidden { visibility: hidden; }
+.sheet .strip { position: absolute; inset: 0 auto 0 14px; transition: transform 0.45s var(--glide); }
+.sheet .ink { transform-origin: 0 0; }
+.sheet .ink svg { display: block; overflow: visible; }
+.sheet .strip i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 4px; }
+.sheet .chosen { background: #ffffff0f; }
+.sheet .band { background: var(--score-now); }
+.sheet .clefs { position: absolute; left: 0; top: 0; background: linear-gradient(90deg, #131417 70%, #13141700); }
+.ink { --ink: var(--score-note); }
+.ink .done { --ink: var(--score-done); }
+.ink .r.due { --ink: var(--steel); }
+.ink .l.due { --ink: var(--copper); }
+.ink .miss { --ink: var(--miss); }
+.ink .dim { opacity: 0.4; }
+.ink :is(path, rect, text) { stroke: var(--ink); }
+.ink :is(path, rect, text):not([fill='none']) { fill: var(--ink); }
+/* падающие струны */
+.strings { position: absolute; left: 50%; translate: -50% 0; top: 0; width: var(--k); bottom: calc(var(--k) * (0.249 + var(--low))); z-index: 1; pointer-events: none; }
+.strings canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.flow .say { opacity: 0; pointer-events: none; }
+.flow .say > * { pointer-events: none; }
+
 /* невысокое окно: ноутбук с масштабом 125-150 % */
 @media (min-aspect-ratio: 19/10) and (max-height: 720px) {
   :root { --xl: 9.2vh; --m: 17px; --l: 30px; }
@@ -145,6 +197,12 @@ button:disabled { opacity: 0.4; cursor: default; }
   .ends { bottom: calc(var(--k) * 0.272); }
   .staff { min-height: 76px; }
   .lane { min-height: 84px; }
+  .play .ends, .play .say { top: 58px; }
+  .play .ends { bottom: auto; }
+  .play .phrase { --xl: 26px; }
+  .play .say > .words button { min-height: 28px; }
+  .play .say { gap: 4px; }
+  .bars button { min-height: 22px; }
   .press { padding: 7px 26px 14px; min-height: 48px; }
   .above { --xl: 10vh; }
   .home .pic, .done .pic { top: 54%; }

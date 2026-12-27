@@ -1,4 +1,4 @@
-import { ghosts } from './keys';
+import { ALL, ghosts } from './keys';
 import { midi } from './midi.svelte';
 
 /**
@@ -126,6 +126,7 @@ export function hush() {
   timers.forEach(clearTimeout);
   timers.clear();
   midi.hush();
+  ghosts.emit({ n: ALL, ms: 0 });
   if (!ctx) return;
   const old = group;
   old.gain.setTargetAtTime(0, ctx.currentTime, 0.02);

@@ -60,6 +60,10 @@ export class Stage {
   fingers = $state.raw<Finger[]>([]);
   /** чья рука играет; null: до первой октавы левая, от неё правая */
   hand = $state<Hand | null>(null);
+  /** на сколько полутонов сдвинуты три октавы экрана: пьеса может лежать ниже или выше */
+  shift = $state(0);
+  /** чья рука берёт клавишу, если это решает не место, а пьеса */
+  owner: ((n: number) => Hand) | null = null;
   /** свет погашен: отдых */
   dim = $state(false);
   /** крайние клавиши пианино сейчас работают как кнопки */
@@ -109,6 +113,8 @@ export class Stage {
     this.bricks = [];
     this.fingers = [];
     this.hand = null;
+    this.shift = 0;
+    this.owner = null;
     this.dim = false;
     this.free = true;
     this.outside = null;
