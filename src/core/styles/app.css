@@ -29,9 +29,9 @@ button:disabled { opacity: 0.4; cursor: default; }
 .trouble { position: fixed; inset: 12px var(--gap) auto; z-index: 9; display: flex; align-items: center; gap: 20px; padding: 8px 18px; background: #2a1216; border-left: 4px solid var(--miss); }
 .trouble p { flex: 1; }
 
-/* рояль сверху */
+/* рояль сверху. Левая треть снимка тёмная, на ней стоит текст: ширина снимка равна ширине окна, поэтому рояль под текст не заходит */
 .above { position: relative; height: 100dvh; min-height: 480px; overflow: clip; }
-.pic { position: absolute; aspect-ratio: 2400/1350; background-size: 100% 100%; --w: max(100vw, 177.78vh); width: var(--w); right: calc((100vw - var(--w)) * 0.35); top: 50%; translate: 0 -50%; }
+.pic { position: absolute; aspect-ratio: 2400/1350; background-size: 100% 100%; --w: 100vw; width: var(--w); right: 0; top: 50%; translate: 0 -50%; }
 .pic svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pic path { stroke-linecap: round; }
 .top { position: absolute; inset: clamp(8px, 2vh, 22px) var(--gap) auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: var(--s); min-height: 44px; z-index: 4; }
@@ -42,7 +42,7 @@ button:disabled { opacity: 0.4; cursor: default; }
 .stages button[aria-pressed='true'] { color: var(--light); font-weight: 560; }
 .pick { display: none; }
 /* весь путь: рояль меньше и выше, под ним рассказ о ступени */
-.path .pic { --w: min(88vw, 150vh); right: 0; top: 0; translate: 0 0; mask-image: linear-gradient(90deg, transparent, #000 14%), linear-gradient(#000 82%, transparent); mask-composite: intersect; }
+.path .pic { --w: min(88vw, 150vh); right: 0; top: 0; translate: 0 0; mask-image: linear-gradient(90deg, transparent, #000 5%), linear-gradient(#000 82%, transparent); mask-composite: intersect; }
 .about { position: absolute; left: 32vw; right: var(--gap); bottom: clamp(8px, 2.6vh, 40px); height: calc(100vh - min(88vw, 150vh) * 0.468); display: grid; align-content: start; gap: clamp(2px, 1vh, 10px); z-index: 3; }
 .about .words { font-size: var(--s); gap: 0 20px; align-items: baseline; }
 .about .words button { min-height: 32px; }
@@ -212,6 +212,17 @@ button:disabled { opacity: 0.4; cursor: default; }
   .seat { --k: 210vh; }
   .board { mask-image: linear-gradient(transparent 6%, #000 40%), linear-gradient(90deg, transparent, #000 4% 96%, transparent); mask-composite: intersect; }
 }
+/* окно выше, чем 16:9: снимок не достаёт до верха и низа, его края уходят в темноту */
+@media (max-aspect-ratio: 16/9) and (min-width: 761px) {
+  .pic { mask-image: linear-gradient(transparent, #000 12%, #000 84%, transparent); }
+  .path { --pw: min(88vw, 150vh); --drop: max(0px, (100vh - 62vw) * 0.4); }
+  .path .pic { top: var(--drop); mask-image: linear-gradient(90deg, transparent, #000 5%), linear-gradient(transparent, #000 12%, #000 82%, transparent); }
+  .about { top: calc(var(--drop) + var(--pw) * 0.475); bottom: auto; height: auto; }
+}
+/* сверхширокое окно: рояль помещается по высоте и не заходит под верхнюю строку */
+@media (min-aspect-ratio: 41/20) and (min-width: 761px) and (min-height: 481px) {
+  .home .pic, .done .pic, .shelf .pic { --w: min(100vw, 205vh); mask-image: linear-gradient(90deg, transparent, #000 14%); }
+}
 @media (max-width: 760px) {
   .above { height: auto; min-height: 100dvh; display: grid; align-content: end; padding: 38vh var(--gap) 20px; gap: 18px; }
   .pic { --w: 150vh; right: auto; left: -34vh; top: 0; translate: 0 0; opacity: 0.95; }
@@ -261,7 +272,8 @@ button:disabled { opacity: 0.4; cursor: default; }
   .above { --xl: 34px; height: auto; min-height: 100dvh; display: block; padding: 0; }
   .above::after { display: none; }
   .home .side, .done .side { position: relative; inset: auto; width: 36vw; margin: 0 0 0 var(--gap); padding: 46px 0 44px; min-height: 100dvh; gap: 6px; }
-  .home .pic, .done .pic { --w: max(100vw, 177.78vh); right: -7vw; left: auto; top: 0; translate: 0 0; opacity: 1; }
+  .home .pic, .done .pic { --w: max(100vw, 177.78vh); right: -7vw; left: auto; top: -8vh; translate: 0 0; opacity: 1; mask-image: linear-gradient(90deg, transparent, #000 12%); }
+  .foot { gap: 0 16px; }
   .path .pic { --w: 150vh; right: 0; left: auto; }
   .stages { display: block; }
   .stages button { font-size: 14px; padding: 0; }

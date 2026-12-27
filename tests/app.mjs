@@ -688,8 +688,89 @@ async function testMove() {
   ok('перенос без ошибок', ![...p.errors, ...q.errors].length, [...p.errors, ...q.errors].join('; '));
 }
 
+/** Надписи экрана: где стоят, каким цветом. */
+const labels = () => {
+  const found = [];
+  const walk = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const e = walk.currentNode.parentElement;
+    if (!walk.currentNode.textContent.trim() || e.closest('.press, .sr')) continue;
+    const range = document.createRange();
+    range.selectNodeContents(walk.currentNode);
+    const css = getComputedStyle(e);
+    for (const { x, y, width, height } of range.getClientRects()) {
+      if (width > 2) found.push({ text: e.textContent.trim().slice(0, 24), x, y, width, height, color: css.color.match(/[\d.]+/g).map(Number), need: parseFloat(css.fontSize) >= 24 ? 3 : 4.5 });
+    }
+  }
+  return found;
+};
+/** Контраст надписей с тем, что нарисовано под ними. shot: снимок экрана без текста, берём худшие 2 % точек. */
+const faint = async ({ shot, found }) => {
+  const image = new Image();
+  image.src = `data:image/png;base64,${shot}`;
+  await image.decode();
+  const canvas = Object.assign(document.createElement('canvas'), { width: image.width, height: image.height });
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(image, 0, 0);
+  const line = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  const light = ([r, g, b]) => 0.2126 * line(r) + 0.7152 * line(g) + 0.0722 * line(b);
+  return found.flatMap(({ text, x, y, width, height, color, need }) => {
+    const left = Math.max(0, Math.floor(x));
+    const top = Math.max(0, Math.floor(y));
+    const w = Math.min(image.width - left, Math.ceil(width));
+    const h = Math.min(image.height - top, Math.ceil(height));
+    if (w < 1 || h < 1) return [];
+    const { data } = ctx.getImageData(left, top, w, h);
+    const ratios = [];
+    for (let i = 0; i < data.length; i += 4) {
+      const [a, b] = [light(color), light(data.subarray(i, i + 3))];
+      ratios.push((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05));
+    }
+    const worst = ratios.sort((a, b) => a - b)[Math.floor(ratios.length * 0.02)];
+    return worst < need ? [`${text} ${worst.toFixed(1)}`] : [];
+  });
+};
+/** Текст поверх снимка рояля читается в окне любой формы. */
+async function testReads() {
+  const sizes = [[1366, 768], [1093, 534], [1920, 1000], [1366, 600], [2560, 1080], [1024, 768], [900, 700], [1278, 1305], [1917, 1957], [800, 1000], [390, 844], [844, 390]];
+  const run = async (some) => {
+    const p = await open(DESK);
+    const tool = await p.context().newPage();
+    const look = async (where) => {
+      for (const [width, height] of some) {
+        await p.setViewportSize({ width, height });
+        await p.waitForTimeout(120);
+        const found = await p.evaluate(labels);
+        const style = await p.addStyleTag({ content: 'main * { color: transparent !important; text-decoration-color: transparent !important; transition: none !important; }' });
+        const shot = (await p.screenshot()).toString('base64');
+        await style.evaluate((e) => e.remove());
+        const bad = await tool.evaluate(faint, { shot, found });
+        // на телефоне страница прокручивается, на компьютере всё должно быть видно сразу
+        if (width > 760 && height > 480) bad.push(...found.filter((f) => f.x < 0 || f.y < 0 || f.x + f.width > width || f.y + f.height > height).map((f) => `за краем ${f.text}`));
+        // названия ступеней лежат внутри снимка, его левый край уходит в темноту вместе с ними
+        bad.push(...(await p.evaluate(() => {
+          const pic = document.querySelector('.path .pic')?.getBoundingClientRect();
+          return pic ? [...document.querySelectorAll('.stages button')].filter((b) => b.offsetWidth && b.getBoundingClientRect().left < pic.left + pic.width * 0.04).map((b) => `гаснет у края ${b.textContent}`) : [];
+        })));
+        ok(`${where} ${width}×${height}: текст читается`, !bad.length, bad.join('; '));
+      }
+    };
+    await look('главная');
+    await p.goto(`${url}#piesy`);
+    await look('пьесы');
+    await p.goto(`${url}#put`);
+    await look('путь');
+    await p.goto(`${url}#`);
+    await p.locator('.press').first().click();
+    await p.waitForSelector('.seat');
+    for (let i = 0; i < 25 && !(await p.locator('.summary').count()); i++) await p.locator('.onward').click();
+    await look('итог');
+  };
+  await Promise.all([run(sizes.slice(0, 4)), run(sizes.slice(4, 8)), run(sizes.slice(8))]);
+}
+
 const only = process.argv[2];
-const all = { check: testCheck, lessons: testLessons, session: testSession, steps: testSteps, sturdy: testSturdy, phone: testPhone, pieces: testPieces, own: testOwnPieces, fits: testPieceFits, move: testMove };
+const all = { check: testCheck, lessons: testLessons, session: testSession, steps: testSteps, sturdy: testSturdy, phone: testPhone, pieces: testPieces, own: testOwnPieces, fits: testPieceFits, move: testMove, reads: testReads };
 await Promise.all(Object.entries(all).filter(([k]) => !only || only.split(',').includes(k)).map(([k, f]) => f().catch((e) => ok(`${k}: прогон дошёл до конца`, false, (e.stack ?? e.message).slice(0, 900)))));
 await browser.close();
 console.log(failed ? `Не прошло: ${failed}` : 'Всё прошло');
