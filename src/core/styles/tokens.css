@@ -71,17 +71,10 @@
   --r-bar:4px;
   --lip:8px;
   --shadow-press:0 14px 30px #0009;
-  /* нажимаемое: наименьшая высота на вид и высота полосы, которая отзывается на нажатие */
+  /* наименьшая высота всего, что нажимают */
   --touch:44px;
-  --reach:44px;
-  /* зазор между строками переключателей, чтобы полосы нажатия не наезжали */
-  --row:0px;
   --glide:cubic-bezier(.2,.75,.2,1)}
 
-/* телефон и любой сенсорный экран */
-@media (pointer: coarse), (max-width: 760px) {
-  :root { --reach: 48px; --row: var(--sp-tight); }
-}
 /* длинная фраза и страницы текста */
 .phrase.long, .page { --xl: var(--l); }
 /* итог занятия: фраза меньше */
@@ -92,20 +85,11 @@
   .above { --xl: 10vh; }
   .play .phrase { --xl: 26px; }
 }
-/* телефон */
+/* узкое окно: половина экрана */
 @media (max-width: 760px) {
   .phrase { --xl: 38px; }
 }
 @media (max-width: 760px) and (max-height: 760px) {
   .phrase { --xl: 34px; }
   .phrase.long { --xl: 25px; }
-}
-/* телефон на боку */
-@media (min-width: 561px) and (max-height: 480px) {
-  :root { --s: 14px; --page-top: 46px; }
-  .above { --xl: 34px; }
-  .phrase, .phrase.long { --xl: 25px; }
-}
-@media (min-width: 561px) and (max-height: 370px) {
-  .phrase, .phrase.long { --xl: 21px; }
 }

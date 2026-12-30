@@ -37,7 +37,7 @@ const ok = (what, pass, extra = '') => {
 };
 
 async function open(size, opts = {}, clock = false) {
-  const ctx = await browser.newContext({ viewport: size, hasTouch: size.width < 500, isMobile: size.width < 500, acceptDownloads: true });
+  const ctx = await browser.newContext({ viewport: size, acceptDownloads: true });
   const page = await ctx.newPage();
   page.errors = [];
   page.on('pageerror', (e) => page.errors.push(e.message));

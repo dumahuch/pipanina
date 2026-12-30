@@ -26,7 +26,7 @@ fn main() {
             WebviewWindowBuilder::new(app, "main", WebviewUrl::default())
                 .title("Пипанина")
                 .inner_size(1240.0, 860.0)
-                .min_inner_size(380.0, 480.0)
+                .min_inner_size(640.0, 520.0)
                 .prevent_overflow()
                 .background_color(tauri::window::Color(16, 13, 16, 255))
                 .on_permission_request(|_, kind| match kind {
