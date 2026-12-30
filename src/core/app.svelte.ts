@@ -29,10 +29,10 @@ export interface PlayChoice {
   /** свой темп для каждой пьесы */
   bpm: Record<string, number>;
 }
-export type Route = { name: 'home' } | { name: 'check' } | { name: 'session' } | { name: 'history' } | { name: 'path' } | { name: 'settings' } | { name: 'pieces' } | { name: 'lesson' | 'piece'; id: string };
+export type Route = { name: 'home' } | { name: 'check' } | { name: 'session' } | { name: 'history' } | { name: 'path' } | { name: 'settings' } | { name: 'pieces' } | { name: 'showcase' } | { name: 'lesson' | 'piece'; id: string };
 
-const SCREENS = { proverka: 'check', zanyatie: 'session', istoriya: 'history', put: 'path', nastroiki: 'settings', piesy: 'pieces' } as const;
-/** Адрес экрана: #proverka, #zanyatie, #istoriya, #put, #nastroiki, #piesy, #urok-puls, #piesa-oda. Незнакомый адрес ведёт на главную. */
+const SCREENS = { proverka: 'check', zanyatie: 'session', istoriya: 'history', put: 'path', nastroiki: 'settings', piesy: 'pieces', vitrina: 'showcase' } as const;
+/** Адрес экрана: #proverka, #zanyatie, #istoriya, #put, #nastroiki, #piesy, #vitrina, #urok-puls, #piesa-oda. Незнакомый адрес ведёт на главную. */
 export function parseHash(hash: string): Route {
   const h = hash.replace(/^#/, '');
   if (h.startsWith('urok-')) return { name: 'lesson', id: h.slice(5) };

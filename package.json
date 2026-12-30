@@ -6,10 +6,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "build:page": "vite build --mode page",
+    "build": "node scripts/theme-check.mjs && vite build",
+    "build:page": "node scripts/theme-check.mjs && vite build --mode page",
     "check": "svelte-check --tsconfig ./tsconfig.json",
-    "lint": "oxlint src tests",
+    "lint": "oxlint src tests scripts/theme-check.mjs && node scripts/theme-check.mjs",
     "test": "vitest run",
     "test:app": "node tests/app.mjs",
     "tauri": "tauri"

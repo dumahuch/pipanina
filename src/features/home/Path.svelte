@@ -1,6 +1,5 @@
 <script lang="ts">
   import { app } from '../../core/app.svelte';
-  import { STRINGS } from '../../core/stage/geometry';
   import Royal from '../../core/stage/Royal.svelte';
   import { LESSONS, makeLesson } from '../lessons';
   import { STEPS } from '../session';
@@ -9,7 +8,6 @@
   let at = $state(0);
   const stage = $derived(PATH[at]!);
   const lessons = LESSONS.map((id) => ({ id, tab: makeLesson(id).tab }));
-  const height = ([a, b]: readonly [number, number]) => (STRINGS[a]![0]![1] + STRINGS[b - 1]![0]![1]) / 2;
   function pick(id: number) {
     app.set('step', id);
     app.set('variant', 0);
@@ -18,14 +16,13 @@
 </script>
 
 <main class="above path">
-  <Royal lit={stage.strings}>
-    <div class="stages">
-      {#each PATH as s, i (s.title)}<button aria-pressed={i === at} style:top="{height(s.strings) * 100}%" onclick={() => (at = i)}>{s.title}</button>{/each}
-    </div>
-  </Royal>
+  <Royal lit={stage.strings} />
   <div class="top">
     <div class="words"><button onclick={() => app.go({ name: 'home' })}>Назад</button></div>
     <span class="soft">Ты на первой ступени, шаг {app.step} из {STEPS.length}</span>
+  </div>
+  <div class="stages">
+    {#each PATH as s, i (s.title)}<button aria-pressed={i === at} onclick={() => (at = i)}>{s.title}</button>{/each}
   </div>
   <div class="about">
     <div class="pick words">{#each PATH as s, i (s.title)}<button aria-pressed={i === at} onclick={() => (at = i)}>{s.title}</button>{/each}</div>

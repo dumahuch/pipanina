@@ -1,32 +1,111 @@
-/* Открытый рояль. Числа из design-tokens.json. */
+/* Открытый рояль. Все цвета, размеры букв, отступы и скругления объявлены здесь, остальное берёт их по роли.
+   Проверяет это scripts/theme-check.mjs: число или цвет мимо темы останавливает сборку. */
 @font-face{font-family:Commissioner;src:url(../assets/fonts/Commissioner.woff2) format("woff2");font-weight:200 700;font-display:swap}
 :root{
+  /* лак: фон, его середина и место, куда падает свет */
   --lacquer:#050506;
+  --lacquer-mid:#131417;
   --lacquer-lit:#26282d;
-  --sheen:#ffffff1f;
+  /* свет: текст и блики */
   --light:#f5f3ee;
   --light-soft:#b4b2ad;
+  --white:#fff;
+  --veil-faint:#ffffff14;
+  --sheen:#ffffff1f;
+  --veil:#ffffff4d;
+  --veil-strong:#ffffff80;
+  /* кнопка-клавиша и надписи на белых клавишах */
+  --ivory-top:#fbf8f1;
   --ivory:#efeae0;
   --ivory-lip:#bdb6a8;
+  --ivory-base:#a59e90;
   --ink:#17161a;
+  --ink-soft:#3a362f;
   /* левая рука медь, правая сталь; -key для белых клавиш */
   --copper:#f2935c;
   --copper-key:#c24f1a;
   --steel:#b9d9f0;
   --steel-key:#2d6fa3;
-  --felt:#7c1420;
   --miss:#e79aa6;
   --miss-key:#a8283f;
-  --score-line:#ffffff8c;
+  --miss-bg:#2a1216;
+  --score-line:var(--veil-strong);
   --score-note:var(--light);
   --score-right:var(--steel);
   --score-left:var(--copper);
-  --score-done:#ffffff70;
-  --score-now:#ffffff14;
+  --score-done:var(--veil-strong);
+  --score-now:var(--veil-faint);
+
+  /* буквы: фраза, длинная фраза, подзаголовок, текст, подпись, мелкая метка */
   --xl:clamp(40px,min(7.4vw,12vh),104px);
   --l:clamp(26px,min(3.3vw,5.6vh),50px);
+  --h:clamp(22px,2vw,28px);
   --m:clamp(17px,min(1.6vw,2.7vh),22px);
   --s:clamp(15px,1.15vw,17px);
+  --xs:13px;
+  --w-hero:260;
+  --w-title:380;
+  --w-text:400;
+  --w-mid:450;
+  --w-bold:560;
+  --w-strong:650;
+  --font:Commissioner,"Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,monospace;
+
+  /* отступы: волосок между знаком и подписью, тесно внутри элемента, малый и средний между соседями,
+     большой между блоками; --gap поле у краёв окна */
+  --sp-hair:2px;
+  --sp-tight:4px;
+  --sp-s:8px;
+  --sp-m:12px;
+  --sp-l:16px;
+  --sp-xl:24px;
+  --sp-xxl:32px;
   --gap:clamp(16px,3.4vw,56px);
-  --glide:cubic-bezier(.2,.75,.2,1);
-  --font:Commissioner,"Segoe UI",system-ui,sans-serif}
+  /* от верха страницы до заголовка, ниже верхней строки */
+  --page-top:clamp(80px,14vh,130px);
+
+  /* форма: верх и низ клавиши, полоса ноты */
+  --r-back:2px;
+  --r-front:7px;
+  --r-bar:4px;
+  --lip:8px;
+  --shadow-press:0 14px 30px #0009;
+  /* нажимаемое: наименьшая высота на вид и высота полосы, которая отзывается на нажатие */
+  --touch:44px;
+  --reach:44px;
+  /* зазор между строками переключателей, чтобы полосы нажатия не наезжали */
+  --row:0px;
+  --glide:cubic-bezier(.2,.75,.2,1)}
+
+/* телефон и любой сенсорный экран */
+@media (pointer: coarse), (max-width: 760px) {
+  :root { --reach: 48px; --row: var(--sp-tight); }
+}
+/* длинная фраза и страницы текста */
+.phrase.long, .page { --xl: var(--l); }
+/* итог занятия: фраза меньше */
+.done { --xl: clamp(36px, min(5vw, 9vh), 76px); }
+/* невысокое окно: ноутбук с масштабом 125-150 % */
+@media (min-aspect-ratio: 19/10) and (max-height: 720px) {
+  :root { --xl: 9.2vh; --m: 17px; --l: 30px; }
+  .above { --xl: 10vh; }
+  .play .phrase { --xl: 26px; }
+}
+/* телефон */
+@media (max-width: 760px) {
+  .phrase { --xl: 38px; }
+}
+@media (max-width: 760px) and (max-height: 760px) {
+  .phrase { --xl: 34px; }
+  .phrase.long { --xl: 25px; }
+}
+/* телефон на боку */
+@media (min-width: 561px) and (max-height: 480px) {
+  :root { --s: 14px; --page-top: 46px; }
+  .above { --xl: 34px; }
+  .phrase, .phrase.long { --xl: 25px; }
+}
+@media (min-width: 561px) and (max-height: 370px) {
+  .phrase, .phrase.long { --xl: 21px; }
+}

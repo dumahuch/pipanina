@@ -1,9 +1,8 @@
 <script lang="ts">
-  import type { Snippet } from 'svelte';
   import { grandUrl, STRINGS } from './geometry';
 
   /** Вид сверху в открытый рояль. lit: какие струны горят. */
-  const { lit, children }: { lit: readonly [number, number]; children?: Snippet } = $props();
+  const { lit }: { lit: readonly [number, number] } = $props();
 </script>
 
 <div class="pic" style:background-image="url({grandUrl})">
@@ -13,5 +12,4 @@
       <path {d} stroke="#fff3df" stroke-width="13" opacity=".16" /><path {d} stroke="#fffaf0" stroke-width="3.4" />
     {/each}
   </svg>
-  {@render children?.()}
 </div>

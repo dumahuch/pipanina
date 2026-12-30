@@ -747,11 +747,6 @@ async function testReads() {
         const bad = await tool.evaluate(faint, { shot, found });
         // на телефоне страница прокручивается, на компьютере всё должно быть видно сразу
         if (width > 760 && height > 480) bad.push(...found.filter((f) => f.x < 0 || f.y < 0 || f.x + f.width > width || f.y + f.height > height).map((f) => `за краем ${f.text}`));
-        // названия ступеней лежат внутри снимка, его левый край уходит в темноту вместе с ними
-        bad.push(...(await p.evaluate(() => {
-          const pic = document.querySelector('.path .pic')?.getBoundingClientRect();
-          return pic ? [...document.querySelectorAll('.stages button')].filter((b) => b.offsetWidth && b.getBoundingClientRect().left < pic.left + pic.width * 0.04).map((b) => `гаснет у края ${b.textContent}`) : [];
-        })));
         ok(`${where} ${width}×${height}: текст читается`, !bad.length, bad.join('; '));
       }
     };
@@ -769,8 +764,66 @@ async function testReads() {
   await Promise.all([run(sizes.slice(0, 4)), run(sizes.slice(4, 8)), run(sizes.slice(8))]);
 }
 
+/** Кнопки, у которых полоса нажатия ниже need: пробуем точки у верхнего и нижнего края этой полосы. */
+const small = (need) => {
+  const bad = [];
+  for (const b of document.querySelectorAll('button, .button')) {
+    if (b.disabled || b.closest('[inert]') || !b.offsetWidth) continue;
+    b.scrollIntoView({ block: 'center', inline: 'center' });
+    const r = b.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const at = (v) => (v < 0 || v >= innerHeight ? b : document.elementFromPoint(x, v));
+    let [up, down] = [0, 0];
+    while (up < need && b.contains(at(y - up - 1))) up++;
+    while (down < need && b.contains(at(y + down + 1))) down++;
+    // высота сплошной полосы, которая отзывается именно этой кнопкой
+    if (up + down + 1 < need - 1) {
+      const over = at(up < down ? y - up - 1 : y + down + 1);
+      bad.push(`${b.textContent.trim().slice(0, 20) || b.getAttribute('aria-label')} ${up + down + 1}, мешает ${over?.tagName}.${over?.getAttribute('class') ?? ''} «${over?.textContent?.trim().slice(0, 14) ?? ''}»`);
+    }
+  }
+  window.scrollTo(0, 0);
+  return bad;
+};
+/** Всё, что нажимают, не ниже 44 точек, на телефоне 48; названия ступеней нажимаются в окне любой формы. */
+async function testTouch() {
+  for (const [size, need] of [[DESK, 44], [PHONE, 48]]) {
+    const p = await open(size);
+    // переход между экранами на время перекрывает нажатия
+    await p.emulateMedia({ reducedMotion: 'reduce' });
+    const look = async (where) => {
+      await p.waitForTimeout(150);
+      const bad = await p.evaluate(small, need);
+      ok(`${where} ${size.width}: нажимаемое не ниже ${need}`, !bad.length, bad.join('; '));
+    };
+    for (const [where, hash] of [['главная', ''], ['путь', '#put'], ['пьесы', '#piesy'], ['прошлые', '#istoriya'], ['настройки', '#nastroiki'], ['урок', '#urok-puls'], ['витрина', '#vitrina']]) {
+      await p.goto(`${url}${hash || '#'}`);
+      await p.waitForSelector('main');
+      await look(where);
+    }
+    await p.goto(`${url}#piesa-oda`);
+    await p.waitForSelector('.sheet .ink svg');
+    await look('пьеса');
+    await p.goto(`${url}#`);
+    await p.locator('.press').first().click();
+    await p.waitForSelector('.seat');
+    await look('занятие');
+    ok(`нажатия ${size.width}: без ошибок`, !p.errors.length, p.errors.join('; '));
+  }
+  for (const [width, height] of [[1366, 768], [1366, 600], [1093, 534], [1024, 768], [1917, 1957], [844, 390], [390, 844]]) {
+    const p = await open({ width, height });
+    await p.goto(`${url}#put`);
+    await p.waitForSelector('.about');
+    const names = p.locator('.stages button:visible, .pick button:visible');
+    let hit = 0;
+    for (let i = 0; i < (await names.count()); i++) if (await names.nth(i).click({ timeout: 1000 }).then(() => true, () => false)) hit++;
+    ok(`путь ${width}×${height}: все десять ступеней нажимаются`, hit === 10, `нажалось ${hit}`);
+  }
+}
+
 const only = process.argv[2];
-const all = { check: testCheck, lessons: testLessons, session: testSession, steps: testSteps, sturdy: testSturdy, phone: testPhone, pieces: testPieces, own: testOwnPieces, fits: testPieceFits, move: testMove, reads: testReads };
+const all = { check: testCheck, lessons: testLessons, session: testSession, steps: testSteps, sturdy: testSturdy, phone: testPhone, pieces: testPieces, own: testOwnPieces, fits: testPieceFits, move: testMove, reads: testReads, touch: testTouch };
 await Promise.all(Object.entries(all).filter(([k]) => !only || only.split(',').includes(k)).map(([k, f]) => f().catch((e) => ok(`${k}: прогон дошёл до конца`, false, (e.stack ?? e.message).slice(0, 900)))));
 await browser.close();
 console.log(failed ? `Не прошло: ${failed}` : 'Всё прошло');

@@ -8,6 +8,7 @@
   import { LESSONS, LessonScreen } from './features/lessons';
   import { Pieces, PieceScreen } from './features/pieces';
   import { Session } from './features/session';
+  import Showcase from './features/showcase/Showcase.svelte';
 </script>
 
 {#if app.trouble}
@@ -24,6 +25,7 @@
     {:else if app.route.name === 'settings'}<Settings />
     {:else if app.route.name === 'lesson' && LESSONS.includes(app.route.id)}{#key app.route.id}<LessonScreen id={app.route.id} />{/key}
     {:else if app.route.name === 'pieces'}<Pieces />
+    {:else if app.route.name === 'showcase'}<Showcase />
     {:else if app.route.name === 'piece'}{#key app.route.id}<PieceScreen id={app.route.id} />{/key}
     {:else}<Home />{/if}
     {#snippet failed(_error, reset)}

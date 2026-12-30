@@ -31,7 +31,7 @@
 </script>
 
 {#snippet edge()}
-  <svg class="edge" viewBox="0 0 34 30" aria-hidden="true"><path d="M1 1h9v28h-9z" fill="#fff" /><path d="M12.5 1h9v28h-9zM24 1h9v28h-9z" fill="#ffffff59" /></svg>
+  <svg class="edge" viewBox="0 0 34 30" aria-hidden="true"><path d="M1 1h9v28h-9z" fill="var(--white)" /><path d="M12.5 1h9v28h-9zM24 1h9v28h-9z" fill="var(--veil)" /></svg>
 {/snippet}
 
 <svelte:window onkeydown={arrow} />

@@ -11,7 +11,7 @@
 - `stage/stage.svelte.ts` состояние сцены; `Seat` вид с места пианиста, `Board` клавиши, `StageView` фраза и кнопки, `Staff` ноты, `Lane` ритм, `Overview` карта 88 клавиш
 - `stage/Royal` рояль сверху; `stage/geometry.ts` места клавиш и струн на картинках; `stage/glow.ts` свет в лаке; `stage/edges.ts` крайние клавиши пианино как кнопки
 - `assets/royal/` картинки: рояль, клавиши, по одной на каждую нажатую клавишу, `geometry.json`
-- `styles/tokens.css` цвета и размеры (числа из `design-tokens.json`), `styles/app.css` вид экранов
+- `styles/tokens.css` все цвета и размеры, `styles/app.css` вид экранов; `scripts/theme-check.mjs` не даёт вписать значение мимо темы
 
 ## Публичные функции
 - `app.go(route)`, `app.set(ключ, значение)`, `app.keep(занятие)`
