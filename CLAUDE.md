@@ -34,6 +34,8 @@
 - `docs/PROJECT.md` что строим, экраны, объём
 - `docs/ARCHITECTURE.md` части и путь данных
 - `docs/DECISIONS.md` решения и причины
+- `docs/PLAN.md` цель, шаги и «готово, когда»
+- `docs/DESIGN.md` дизайн-код: роли, элементы, «не предлагать»
 - `docs/PROGRESS.md` состояние работы
 - `docs/modules/core.md` нажатия, звук, хранение, общая сцена
 - `docs/modules/session.md` занятие и упражнения для рук
