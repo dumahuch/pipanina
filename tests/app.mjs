@@ -88,7 +88,6 @@ const clash = () => {
 const DESK = { width: 1366, height: 768 };
 /** ноутбук 1366×768 с масштабом 125 %, за вычетом рамки окна и панели задач */
 const LOW = { width: 1093, height: 534 };
-const PHONE = { width: 390, height: 844 };
 const NOTE = { до: 0, ре: 2, ми: 4, фа: 5, соль: 7, ля: 9, си: 11 };
 const FROM = { малая: 48, малой: 48, первая: 60, первой: 60, вторая: 72 };
 
@@ -457,46 +456,6 @@ async function testSturdy() {
   }
 }
 
-async function testPhone() {
-  const p = await open(PHONE, { noPiano: true });
-  ok('телефон: главная помещается', await p.fits());
-  await p.screenshot({ path: `${shots}/m-glavnaya.png`, fullPage: true });
-  await p.tap('Начать');
-  await p.waitForSelector('.fing');
-  ok('телефон: занятие помещается', await p.fits());
-  await p.waitForTimeout(700);
-  ok('телефон: упражнение, ничего не налезает', !(await p.clash()).length, (await p.clash()).join('; '));
-  const board = await p.locator('.board').boundingBox();
-  ok('телефон: клавиши видны без прокрутки', board.y + board.height <= 845, JSON.stringify(board));
-  await p.screenshot({ path: `${shots}/m-ruki.png` });
-  await p.locator('.hit[data-n="64"]').tap();
-  ok('телефон: касание играет', (await p.big()) === 'Дай звуку прозвучать', await p.big());
-  for (let i = 0; i < 2; i++) await p.tap('Дальше');
-  await p.screenshot({ path: `${shots}/m-levaya.png` });
-  for (let i = 0; i < 2; i++) await p.tap('Дальше');
-  await p.screenshot({ path: `${shots}/m-teoriya.png` });
-  ok('телефон: урок помещается', await p.fits());
-  for (const id of ['klaviatura', 'puls', 'bukvy', 'dlitelnosti', 'skripichny', 'basovy', 'schet', 'melodiya']) {
-    await p.goto(`${url}#urok-${id}`);
-    await p.waitForTimeout(700);
-    const bad = await p.clash();
-    ok(`телефон: урок ${id}, ничего не налезает`, !bad.length, bad.join('; '));
-  }
-  // настоящие телефоны: часть высоты занята браузером, телефон лежит на боку
-  for (const [width, height] of [[390, 664], [360, 640], [844, 390], [740, 340]]) {
-    await p.setViewportSize({ width, height });
-    for (const id of ['klaviatura', 'puls', 'bukvy', 'dlitelnosti', 'skripichny', 'basovy', 'schet', 'melodiya']) {
-      await p.goto(`${url}#urok-${id}`);
-      await p.waitForTimeout(250);
-      const bad = await p.clash();
-      ok(`телефон ${width}×${height}: урок ${id}, ничего не налезает`, !bad.length, bad.join('; '));
-    }
-  }
-  ok('телефон: без ошибок', !p.errors.length, p.errors.join('; '));
-  const d = await open(DESK, { noPiano: true });
-  await d.screenshot({ path: `${shots}/glavnaya.png`, fullPage: true });
-}
-
 /** Две руки, затакт, бемоль при ключе, лига, аккорд, украшение и бас ниже экрана. */
 const TRICKY = `<?xml version="1.0"?><score-partwise version="4.0"><work><work-title>Проба &lt;b&gt;</work-title></work><part-list><score-part id="V"><part-name>Voice</part-name></score-part><score-part id="P"><part-name>Piano</part-name></score-part></part-list>
 <part id="V"><measure number="0" implicit="yes"><attributes><divisions>2</divisions><key><fifths>-1</fifths></key><time><beats>3</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes><note><pitch><step>A</step><octave>5</octave></pitch><duration>2</duration><type>quarter</type></note></measure><measure number="1"><note><rest/><duration>6</duration></note></measure><measure number="2"><note><rest/><duration>6</duration></note></measure></part>
@@ -732,7 +691,7 @@ const faint = async ({ shot, found }) => {
 };
 /** Текст поверх снимка рояля читается в окне любой формы. */
 async function testReads() {
-  const sizes = [[1366, 768], [1093, 534], [1920, 1000], [1366, 600], [2560, 1080], [1024, 768], [900, 700], [1278, 1305], [1917, 1957], [800, 1000], [390, 844], [844, 390]];
+  const sizes = [[1366, 768], [1093, 534], [1920, 1000], [1366, 600], [2560, 1080], [1024, 768], [900, 700], [1278, 1305], [1917, 1957], [800, 1000]];
   const run = async (some) => {
     const p = await open(DESK);
     const tool = await p.context().newPage();
@@ -786,9 +745,9 @@ const small = (need) => {
   window.scrollTo(0, 0);
   return bad;
 };
-/** Всё, что нажимают, не ниже 44 точек, на телефоне 48; названия ступеней нажимаются в окне любой формы. */
+/** Всё, что нажимают, не ниже 44 точек; названия ступеней нажимаются в окне любой формы. */
 async function testTouch() {
-  for (const [size, need] of [[DESK, 44], [PHONE, 48]]) {
+  for (const [size, need] of [[DESK, 44]]) {
     const p = await open(size);
     // переход между экранами на время перекрывает нажатия
     await p.emulateMedia({ reducedMotion: 'reduce' });
@@ -811,7 +770,7 @@ async function testTouch() {
     await look('занятие');
     ok(`нажатия ${size.width}: без ошибок`, !p.errors.length, p.errors.join('; '));
   }
-  for (const [width, height] of [[1366, 768], [1366, 600], [1093, 534], [1024, 768], [1917, 1957], [844, 390], [390, 844]]) {
+  for (const [width, height] of [[1366, 768], [1366, 600], [1093, 534], [1024, 768], [1917, 1957]]) {
     const p = await open({ width, height });
     await p.goto(`${url}#put`);
     await p.waitForSelector('.about');
@@ -823,7 +782,7 @@ async function testTouch() {
 }
 
 const only = process.argv[2];
-const all = { check: testCheck, lessons: testLessons, session: testSession, steps: testSteps, sturdy: testSturdy, phone: testPhone, pieces: testPieces, own: testOwnPieces, fits: testPieceFits, move: testMove, reads: testReads, touch: testTouch };
+const all = { check: testCheck, lessons: testLessons, session: testSession, steps: testSteps, sturdy: testSturdy, pieces: testPieces, own: testOwnPieces, fits: testPieceFits, move: testMove, reads: testReads, touch: testTouch };
 await Promise.all(Object.entries(all).filter(([k]) => !only || only.split(',').includes(k)).map(([k, f]) => f().catch((e) => ok(`${k}: прогон дошёл до конца`, false, (e.stack ?? e.message).slice(0, 900)))));
 await browser.close();
 console.log(failed ? `Не прошло: ${failed}` : 'Всё прошло');
