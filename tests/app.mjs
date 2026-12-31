@@ -1,12 +1,17 @@
 // Прогон собранной страницы с имитацией пианино. Запуск: npm run build:page && npm run test:app
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 
 const url = new URL('../dist-page/index.html', import.meta.url).href;
-const shots = process.env.SHOTS ?? '/tmp/shots';
+const shots = process.env.SHOTS ?? join(tmpdir(), 'shots');
 mkdirSync(shots, { recursive: true });
+// CHROME задаёт свой путь; без него берётся облачный Chromium, а если его нет, установленный Chrome.
+const cloud = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
+const path = process.env.CHROME ?? (existsSync(cloud) ? cloud : undefined);
 const browser = await chromium.launch({
-  executablePath: process.env.CHROME ?? '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',
+  ...(path ? { executablePath: path } : { channel: 'chrome' }),
   args: ['--autoplay-policy=no-user-gesture-required'],
 });
 
